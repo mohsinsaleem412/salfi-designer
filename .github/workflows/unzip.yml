@@ -1,0 +1,37 @@
+name: Unzip Salfi Designer
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    if: "!contains(github.event.head_commit.message, '[unzipped]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repository root
+        run: |
+          if [ ! -f salfi-designer.zip ]; then echo "No zip found"; exit 0; fi
+          rm -rf _extract
+          mkdir -p _extract
+          unzip -o salfi-designer.zip -d _extract
+          rm -rf _extract/__MACOSX
+          shopt -s dotglob nullglob
+          entries=(_extract/*)
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ] && [ ! -f _extract/index.html ]; then
+            cp -a "${entries[0]}/." .
+          else
+            cp -a _extract/. .
+          fi
+          rm -rf _extract salfi-designer.zip
+          ls -la
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
+          git commit -m "Unzip Salfi Designer [unzipped]"
+          git push
