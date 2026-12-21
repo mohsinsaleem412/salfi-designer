@@ -1,39 +1,103 @@
-<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Salfi Designer — اردو ڈیزائن ایڈیٹر</title><meta name="theme-color" content="#064e3b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css?v=1"></head>
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Salfi Designer — اردو ڈیزائن ایڈیٹر</title><meta name="theme-color" content="#064e3b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css?v=2"></head>
 <body>
 <header id="topbar">
  <div class="brand"><span class="logo">✦</span><div><b>Salfi Designer</b><small>اردو اسلامی ڈیزائن ایڈیٹر</small></div></div>
  <div class="top-actions">
-  <button id="homeBtn" title="ہوم">🏠</button><button id="undoBtn" title="واپس">↩</button><button id="redoBtn" title="آگے">↪</button>
-  <button id="openBtn" class="pill">📂 فائل کھولیں</button>
-  <button id="exportBtn" class="pill gold">⬇ ڈاؤن لوڈ</button>
+  <button id="homeBtn" title="ہوم">⌂</button>
+  <button id="openBtn" class="pill">فائل کھولیں</button>
+  <button id="exportBtn" class="pill gold">ڈاؤن لوڈ</button>
  </div>
 </header>
 
 <section id="home">
- <h1>نیا ڈیزائن بنائیں</h1>
- <p class="sub">ٹیمپلیٹ چنیں، یا اپنی <b>.udxz</b> ڈیزائن فائل کھول کر ایڈٹ کریں</p>
- <div class="home-actions">
-   <button id="homeOpen" class="big-btn">📂 .udxz / پروجیکٹ فائل کھولیں</button>
-   <button id="installBtn" class="big-btn ghost" hidden>📲 ایپ انسٹال کریں</button>
+ <div class="banner"><div><h1>اردو ڈیزائن ایڈیٹر</h1><p>محفل پوسٹر، اشتہار اور فلیکس — اپنے موبائل پر بنائیں اور ایڈٹ کریں</p></div><span class="banner-art">☾</span></div>
+
+ <div class="hero-grid">
+  <button class="hero" data-view="new"><span class="hero-ic gold-ic">＋</span><b>New Design</b><small>نیا ڈیزائن</small></button>
+  <button class="hero" data-view="online"><span class="hero-ic">▦</span><b>Online Designs</b><small>تیار ڈیزائن</small></button>
+  <button class="hero" data-view="my"><span class="hero-ic">▤</span><b>My Designs</b><small>میرے ڈیزائن</small></button>
+  <button class="hero" data-view="folder"><span class="hero-ic">🗀</span><b>My Folder</b><small>فائل کھولیں</small></button>
+  <button class="hero" data-view="fonts"><span class="hero-ic">ا</span><b>Fonts</b><small>اردو و انگلش فونٹ</small></button>
+  <button class="hero" data-view="help"><span class="hero-ic">؟</span><b>Tutorials</b><small>رہنمائی</small></button>
  </div>
- <div id="templates" class="tpl-grid"></div>
- <h2>خالی سائز</h2>
- <div id="sizes" class="size-grid"></div>
+
+ <div id="view-new" class="home-view">
+  <h2>نیا ڈیزائن — سائز چنیں</h2>
+  <div id="sizes" class="size-grid"></div>
+  <div class="home-actions">
+   <button id="homeOpen" class="big-btn">.udxz / پروجیکٹ فائل کھولیں</button>
+   <button id="installBtn" class="big-btn ghost" hidden>ایپ انسٹال کریں</button>
+  </div>
+ </div>
+ <div id="view-online" class="home-view" hidden>
+  <h2>Online Designs — تیار ٹیمپلیٹ</h2>
+  <div id="templates" class="tpl-grid"></div>
+ </div>
+ <div id="view-my" class="home-view" hidden>
+  <h2>My Designs — موبائل میں محفوظ</h2>
+  <div id="myDesigns" class="tpl-grid"></div>
+  <p id="myEmpty" class="sub">ابھی کوئی ڈیزائن محفوظ نہیں۔ ایڈیٹر میں Save دبائیں تو یہاں آ جائے گا۔</p>
+ </div>
+ <div id="view-folder" class="home-view" hidden>
+  <h2>My Folder</h2>
+  <p class="sub">اپنی .udxz، .udx یا پروجیکٹ JSON فائل کھول کر ایڈٹ کریں۔</p>
+  <button class="big-btn" onclick="document.querySelector('#fileInput').click()">فائل چنیں</button>
+ </div>
+ <div id="view-fonts" class="home-view" hidden>
+  <h2>Fonts — فونٹ لسٹ</h2>
+  <p class="sub" id="fontSummary">فونٹ لوڈ ہو رہے ہیں…</p>
+  <div id="homeFonts"></div>
+ </div>
+ <div id="view-help" class="home-view" hidden>
+  <h2>رہنمائی</h2>
+  <ol class="help">
+   <li>New Design سے سائز چنیں یا Online Designs سے ٹیمپلیٹ کھولیں۔</li>
+   <li>متن پر ٹیپ کریں، نیچے سے متن، فونٹ اور رنگ بدلیں۔</li>
+   <li>SVG گروپ منتخب کر کے Ungroup دبائیں تو ہر حصہ الگ ہو جائے گا۔</li>
+   <li>Save سے ڈیزائن My Designs میں محفوظ ہوگا، ڈاؤن لوڈ سے PNG بنے گی۔</li>
+  </ol>
+ </div>
  <p class="credit">Designed by Hafiz Mohsin Salfi • mohsinsaleem412@gmail.com</p>
 </section>
 
-<main id="editor" hidden>
- <div id="stageWrap"><div id="stage"><canvas id="c"></canvas></div></div>
- <div id="zoomBar"><button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">+</button><button id="zoomFit">فٹ</button></div>
+<nav id="bottomNav">
+ <button data-view="home" class="on"><span>⌂</span>Home</button>
+ <button data-view="online"><span>▦</span>Online</button>
+ <button data-view="new" class="plus" aria-label="New Design">＋</button>
+ <button data-view="my"><span>▤</span>My Designs</button>
+ <button data-view="fonts"><span>ا</span>Fonts</button>
+</nav>
 
+<main id="editor" hidden>
+ <div id="floatTop">
+  <button id="menuBtn" title="مینو">☰</button>
+  <button id="ftLayers">Layers</button>
+  <button id="ftPages">Pages</button>
+  <button id="ftAlign" hidden>Align</button>
+  <button id="ftMove" hidden>Move</button>
+  <button id="undoBtn" title="واپس">↩</button>
+  <button id="redoBtn" title="آگے">↪</button>
+  <button id="saveBtn" class="save">Save</button>
+ </div>
+ <div id="stageWrap"><div id="stage"><canvas id="c"></canvas></div>
+  <div id="canvasChips">
+   <button id="zoomFit">Reset Zoom</button>
+   <button id="canvasLock" title="کینوس لاک">🔓</button>
+   <button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">+</button>
+  </div>
+ </div>
+
+ <div id="layersPanel" hidden></div>
  <div id="panel" hidden>
-   <div class="panel-head"><b id="panelTitle">ترتیبات</b><button id="panelClose">✕</button></div>
+   <div class="panel-head"><span class="drag"></span><b id="panelTitle">ترتیبات</b><button id="panelClose">✕</button></div>
    <div id="panelBody"></div>
  </div>
 
  <nav id="toolbar">
+   <button data-tool="add" class="add-new"><span>＋</span>ADD NEW</button>
    <button data-tool="templates"><span>▦</span>ٹیمپلیٹ</button>
    <button data-tool="text"><span>T</span>متن</button>
+   <button data-tool="fonts"><span>ا</span>فونٹ</button>
    <button data-tool="image"><span>🖼</span>تصویر</button>
    <button data-tool="shape"><span>◆</span>شکلیں</button>
    <button data-tool="layers"><span>☰</span>لیئرز</button>
@@ -44,10 +108,12 @@
 
 <input type="file" id="fileInput" accept=".udxz,.udx,.json,.gz,application/zip" hidden>
 <input type="file" id="imgInput" accept="image/*" hidden>
+<input type="file" id="fontInput" accept=".ttf,.otf,.woff,.woff2,font/*" hidden>
 <div id="toast"></div>
 <div id="busy" hidden><div class="spin"></div><p id="busyText">کھل رہا ہے…</p></div>
 
 <script src="lib/jszip.min.js"></script>
 <script src="lib/fabric.min.js"></script>
-<script src="app.js?v=1"></script>
+<script src="fonts-registry.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body></html>

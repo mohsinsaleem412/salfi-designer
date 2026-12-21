@@ -1,7 +1,20 @@
 'use strict';
 const $=s=>document.querySelector(s);
 let canvas, W=540,H=675, zoom=1, history=[], hi=-1, restoring=false, saveTimer;
-const FONTS=['PDMS Kalam','Noto Nastaliq Urdu','Noto Naskh Arabic','Roboto'];
+const BUILTIN_FONTS=['PDMS Kalam','Noto Nastaliq Urdu','Noto Naskh Arabic','Roboto'];
+const FONT_REGISTRY=(window.FONT_REGISTRY||[]); // {name,lang,file,source,license} actual bundled files
+const installedFonts={}; // name -> dataURL uploaded by user, persisted
+try{Object.assign(installedFonts,JSON.parse(localStorage.getItem('salfi-installed-fonts')||'{}'))}catch(e){}
+function fontEntry(name){return FONT_REGISTRY.find(f=>f.name===name)}
+function fontAvailable(name){return BUILTIN_FONTS.includes(name)||!!installedFonts[name]||!!(fontEntry(name)&&fontEntry(name).file)}
+async function ensureFont(name){
+  if(BUILTIN_FONTS.includes(name)){try{await document.fonts.load('32px "'+name+'"')}catch(e){} return true}
+  const e=fontEntry(name); const src=installedFonts[name]||(e&&e.file);
+  if(!src)return false;
+  try{const ff=new FontFace(name,'url("'+src+'")');await ff.load();document.fonts.add(ff);return true}catch(err){console.warn('font fail',name,err);return false}
+}
+async function ensureAllFonts(){for(const f of FONT_REGISTRY)await ensureFont(f.name);for(const n in installedFonts)await ensureFont(n)}
+const FONTS=BUILTIN_FONTS;
 const FONT_MAP={'a-jameel-noori-nastaleeq':'Noto Nastaliq Urdu','alqalam-alvi-nastaleeq':'Noto Nastaliq Urdu','aslam':'PDMS Kalam','opensans-extrabold':'Roboto','coolvetica':'Roboto'};
 const COLORS=['#064e3b','#0b2e25','#14532d','#1e3a8a','#7c2d12','#581c87','#991b1b','#111827','#ffffff','#f8f3e3','#c9a227','#e8c85a','#0ea5e9','#ec4899'];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -76,8 +89,9 @@ const SIZES=[['پوسٹر 4:5',540,675],['مربع 1:1',540,540],['اسٹوری 
 /* ---------- canvas setup ---------- */
 function initCanvas(){
  canvas=new fabric.Canvas('c',{preserveObjectStacking:true,enableRetinaScaling:true});
- fabric.Object.prototype.set({cornerColor:'#c9a227',cornerStrokeColor:'#064e3b',borderColor:'#c9a227',cornerSize:26,transparentCorners:false,padding:6});
- canvas.on('selection:created',onSel);canvas.on('selection:updated',onSel);canvas.on('selection:cleared',()=>{if(panelMode==='sel')closePanel()});
+ fabric.Object.prototype.set({cornerColor:'#ffffff',cornerStrokeColor:'#064e3b',borderColor:'#7c3aed',cornerSize:24,transparentCorners:false,padding:8,borderScaleFactor:2});
+ canvas.on('selection:created',onSel);canvas.on('selection:updated',onSel);
+ canvas.on('selection:cleared',()=>{syncFloatTop();if(panelMode==='sel')closePanel()});
  canvas.on('object:modified',()=>{pushHistory();autosave()});
  canvas.on('text:changed',()=>{autosave()});
 }
@@ -89,7 +103,9 @@ $('#zoomOut').onclick=()=>{zoom=Math.max(zoom/1.2,.1);applyZoom()};
 $('#zoomFit').onclick=fitZoom;
 window.addEventListener('resize',()=>{if(!$('#editor').hidden)fitZoom()});
 
-function showEditor(){$('#home').hidden=true;$('#editor').hidden=false;requestAnimationFrame(fitZoom)}
+function showEditor(){$('#home').hidden=true;$('#editor').hidden=false;document.body.classList.add('editing');requestAnimationFrame(fitZoom)}
+function showHome(){$('#editor').hidden=true;$('#home').hidden=false;document.body.classList.remove('editing');renderMyDesigns()}
+function syncFloatTop(){const o=canvas&&canvas.getActiveObject();$('#ftLayers').hidden=!!o;$('#ftPages').hidden=!!o;$('#ftAlign').hidden=!o;$('#ftMove').hidden=!o}
 function loadDesign(data,w,h){
  return new Promise(res=>{
   setSize(w||data.width||540,h||data.height||675);
@@ -167,12 +183,12 @@ function closePanel(){$('#panel').hidden=true;panelMode='';document.querySelecto
 $('#panelClose').onclick=closePanel;
 function swatchesHTML(cur){return '<div class="swatches">'+COLORS.map(c=>`<button class="sw" data-color="${c}" style="background:${c}" title="${c}"></button>`).join('')+`<input type="color" id="colorPick" value="${/^#[0-9a-f]{6}$/i.test(cur||'')?cur:'#064e3b'}"></div>`}
 
-function onSel(){const o=canvas.getActiveObject();if(o)selectionPanel(o)}
+function onSel(){syncFloatTop();const o=canvas.getActiveObject();if(o)selectionPanel(o)}
 function selectionPanel(o){
  const isText=['textbox','text','i-text'].includes(o.type);
  let h='';
  if(isText)h+=`<label>متن</label><textarea id="pText" rows="3">${escapeHtml(o.text||'')}</textarea>
- <div class="row"><label>فونٹ</label><select id="pFont" style="flex:1">${FONTS.map(f=>`<option ${o.fontFamily===f?'selected':''}>${f}</option>`).join('')}</select></div>
+ <div class="row"><label>فونٹ</label><button class="chip" id="pFontBtn" style="flex:1">${escapeHtml(o.fontFamily||'فونٹ چنیں')} ▾</button></div>
  <div class="row"><label>سائز <span id="pSizeV">${Math.round(o.fontSize)}</span></label><input type="range" id="pSize" min="10" max="140" value="${o.fontSize}"></div>
  <div class="row"><button class="chip" id="pBold">موٹا</button><button class="chip" data-align="right">دائیں</button><button class="chip" data-align="center">درمیان</button><button class="chip" data-align="left">بائیں</button></div>`;
  h+=`<label>رنگ</label>${swatchesHTML(typeof o.fill==='string'?o.fill:'#064e3b')}
@@ -184,14 +200,18 @@ function selectionPanel(o){
   <button class="action light" id="pBack">نیچے لے جائیں</button>
   <button class="action light" id="pFlip">الٹائیں</button>
   <button class="action light" id="pLock">${o.lockMovementX?'کھولیں':'لاک کریں'}</button>
+  ${o.type==='group'?'<button class="action" id="pUngroup">Ungroup — گروپ کھولیں</button><button class="action light" id="pBreak">Break Apart — سب الگ کریں</button>':''}
+  ${o.type==='activeSelection'?'<button class="action" id="pGroup">Group — گروپ بنائیں</button>':''}
   <button class="action danger" id="pDel">حذف کریں</button>
+  <button class="action light" id="pMenu">☰ آبجیکٹ مینو / Effects</button>
+  <button class="action light" id="pSettings">⚙ Canvas Settings</button>
  </div>`;
  openPanel(nameOf(o),h,'sel');
  const done=()=>{canvas.requestRenderAll();pushHistory();autosave()};
  if(isText){
   $('#pText').oninput=e=>{o.set('text',e.target.value);canvas.requestRenderAll();autosave()};
   $('#pText').onchange=done;
-  $('#pFont').onchange=e=>{o.set('fontFamily',e.target.value);done()};
+  $('#pFontBtn').onclick=()=>fontSheet(o);
   $('#pSize').oninput=e=>{o.set('fontSize',+e.target.value);$('#pSizeV').textContent=e.target.value;canvas.requestRenderAll()};
   $('#pSize').onchange=done;
   $('#pBold').onclick=()=>{o.set('fontWeight',o.fontWeight==='bold'?'normal':'bold');done()};
@@ -207,6 +227,10 @@ function selectionPanel(o){
  $('#pBack').onclick=()=>{canvas.sendBackwards(o);done()};
  $('#pFlip').onclick=()=>{o.set('flipX',!o.flipX);done()};
  $('#pLock').onclick=()=>{const v=!o.lockMovementX;o.set({lockMovementX:v,lockMovementY:v,lockScalingX:v,lockScalingY:v,lockRotation:v});done();selectionPanel(o)};
+ $('#pMenu').onclick=()=>objectMenu(o);$('#pSettings').onclick=canvasSettings;
+ const ug=$('#pUngroup');if(ug)ug.onclick=()=>ungroupObject(o,false);
+ const br=$('#pBreak');if(br)br.onclick=()=>ungroupObject(o,true);
+ const gr=$('#pGroup');if(gr)gr.onclick=()=>{const g=o.toGroup();g._name='گروپ';canvas.requestRenderAll();pushHistory();autosave();selectionPanel(g)};
  $('#pDel').onclick=()=>{canvas.remove(o);closePanel();done();toast('حذف ہو گیا')};
 }
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -290,7 +314,7 @@ async function exportUdxz(){
  download(await zip.generateAsync({type:'blob'}),'salfi-design.udxz');
  busy(false);toast('.udxz فائل بن گئی');
 }
-$('#homeBtn').onclick=()=>{closePanel();$('#editor').hidden=true;$('#home').hidden=false};
+$('#homeBtn').onclick=()=>{closePanel();showHome()};
 $('#exportBtn').onclick=()=>{if($('#editor').hidden){toast('پہلے ڈیزائن کھولیں');return}tools.save()};
 
 /* ---------- home ---------- */
@@ -302,11 +326,371 @@ document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{const s=SIZ
 /* ---------- boot ---------- */
 initCanvas();
 (async()=>{await document.fonts.ready;
- const saved=localStorage.getItem('salfi-designer-autosave');
- if(saved){try{const d=JSON.parse(saved);if(d.objects&&d.objects.length>1){showEditor();await loadDesign(d,d.width,d.height);toast('پچھلا ڈیزائن واپس آ گیا')}}catch(e){}}
+ renderMyDesigns();renderHomeFonts();
 })();
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('#installBtn').hidden=false});
 $('#installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;$('#installBtn').hidden=true}};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-window.__salfi={get canvas(){return canvas},openTemplate,importFile,exportImage,serialize,TEMPLATES,loadDesign};
+window.__salfi={get canvas(){return canvas},openTemplate,importFile,exportImage,serialize,TEMPLATES,loadDesign,ungroupObject,ensureFont,ensureAllFonts,FONT_REGISTRY,fontSheet,saveToMyDesigns,blank};
+
+
+/* ===== v2: ungroup / break apart ===== */
+function ungroupObject(group,deep){
+  if(!group||group.type!=='group')return [];
+  const items=group.getObjects().slice();
+  group._restoreObjectsState();           // bake group transform into children
+  canvas.remove(group);
+  const out=[];
+  items.forEach(o=>{canvas.add(o);o.setCoords();
+    if(deep&&o.type==='group')out.push(...ungroupObject(o,true));else out.push(o)});
+  canvas.discardActiveObject();
+  if(out.length===1)canvas.setActiveObject(out[0]);
+  else if(out.length>1)canvas.setActiveObject(new fabric.ActiveSelection(out,{canvas}));
+  canvas.requestRenderAll();pushHistory();autosave();syncFloatTop();
+  toast(deep?'سب حصے الگ ہو گئے':'گروپ کھل گیا، '+out.length+' حصے');
+  const act=canvas.getActiveObject();if(act)selectionPanel(act);
+  return out;
+}
+
+/* ===== v2: font sheet (all listed fonts) ===== */
+let fontFilter='all',fontQuery='';
+function fontRowsHTML(preview){
+  const all=[...BUILTIN_FONTS.map(n=>({name:n,lang:/Roboto/.test(n)?'en':'ur',builtin:true})),...FONT_REGISTRY];
+  return all.filter(f=>(fontFilter==='all'||f.lang===fontFilter||(fontFilter==='installed'&&installedFonts[f.name]))
+    &&(!fontQuery||f.name.toLowerCase().includes(fontQuery)))
+   .map(f=>{const ok=f.builtin||installedFonts[f.name]||f.file;
+     const pv=f.lang==='en'?(preview&&/[A-Za-z]/.test(preview)?preview:'Salfi Designer'):(preview||'محفلِ ذکر و نعت');
+     return `<button class="font-row" data-font="${escapeHtml(f.name)}">
+       <span class="pv" style="font-family:'${escapeHtml(f.name)}','Noto Nastaliq Urdu',sans-serif">${escapeHtml(pv)}</span>
+       <span class="fn"><span>${escapeHtml(f.name)}</span>${ok?'<span class="badge">✓ شامل</span>':'<span class="badge up">فونٹ اپ لوڈ کریں</span>'}</span></button>`}).join('')
+   ||'<p>کوئی فونٹ نہیں ملا</p>';
+}
+function fontSheet(target){
+  const preview=target&&target.text?target.text.split('\n')[0].slice(0,30):'';
+  openPanel('Fonts — فونٹ چنیں',`
+   <input type="text" class="font-search" id="fontSearch" placeholder="Search fonts… فونٹ تلاش کریں" value="${escapeHtml(fontQuery)}">
+   <div class="font-chips">${[['all','All'],['ur','اردو'],['en','English'],['installed','Installed']].map(c=>`<button class="chip ${fontFilter===c[0]?'on':''}" data-ff="${c[0]}">${c[1]}</button>`).join('')}
+   <button class="chip" id="fontUploadBtn">＋ اپنا فونٹ اپ لوڈ کریں</button></div>
+   <div id="fontList">${fontRowsHTML(preview)}</div>`,'fonts');
+  const bind=()=>document.querySelectorAll('[data-font]').forEach(b=>b.onclick=async()=>{
+    const name=b.dataset.font;
+    if(!fontAvailable(name)){pendingFontName=name;toast(name+' کی فائل چنیں، پھر یہ فونٹ لگ جائے گا');$('#fontInput').click();return}
+    busy(true,'فونٹ لوڈ ہو رہا ہے…');const ok=await ensureFont(name);busy(false);
+    if(!ok){toast('یہ فونٹ لوڈ نہیں ہوا');return}
+    if(target){target.set('fontFamily',name);canvas.requestRenderAll();pushHistory();autosave();selectionPanel(target)}
+    toast(name+' لگ گیا')});
+  bind();
+  $('#fontSearch').oninput=e=>{fontQuery=e.target.value.toLowerCase();$('#fontList').innerHTML=fontRowsHTML(preview);bind()};
+  document.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.ff;fontSheet(target)});
+  $('#fontUploadBtn').onclick=()=>{pendingFontName=null;$('#fontInput').click()};
+}
+let pendingFontName=null;
+$('#fontInput').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const name=pendingFontName||f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  const data=await blobToDataURL(f);
+  installedFonts[name]=data;
+  try{localStorage.setItem('salfi-installed-fonts',JSON.stringify(installedFonts))}catch(err){toast('فونٹ بڑا ہے، اس سیشن میں چلے گا')}
+  const ok=await ensureFont(name);
+  toast(ok?name+' شامل ہو گیا':'یہ فونٹ فائل درست نہیں');
+  renderHomeFonts();
+  const o=canvas&&canvas.getActiveObject();
+  if(ok&&o&&['textbox','text','i-text'].includes(o.type)){o.set('fontFamily',name);canvas.requestRenderAll();pushHistory();autosave();selectionPanel(o)}
+};
+function renderHomeFonts(){
+  const el=$('#homeFonts');if(!el)return;
+  const total=FONT_REGISTRY.length,have=FONT_REGISTRY.filter(f=>f.file||installedFonts[f.name]).length;
+  $('#fontSummary').textContent='کل '+total+' فونٹ لسٹ میں ہیں، '+have+' اصل فائل کے ساتھ شامل، باقی اپنا فونٹ اپ لوڈ کر کے لگائیں۔';
+  el.innerHTML=fontRowsHTML('');
+  el.querySelectorAll('[data-font]').forEach(b=>b.onclick=async()=>{
+    const name=b.dataset.font;
+    if(!fontAvailable(name)){pendingFontName=name;$('#fontInput').click();return}
+    await ensureFont(name);toast(name+' تیار ہے، متن منتخب کر کے لگائیں')});
+}
+
+/* ===== v2: ADD NEW / align / move / pages ===== */
+tools.add=function(){
+  const items=[['متن','T','text'],['تصویر','🖼','image'],['شکلیں','◆','shape'],['فونٹ','ا','fonts'],
+   ['ٹیمپلیٹ','▦','templates'],['بارڈر','▣','border'],['پس منظر','🎨','design'],['لیئرز','☰','layers']];
+  openPanel('ADD NEW — نیا شامل کریں','<div class="add-grid">'+items.map(i=>`<button data-add="${i[2]}"><span>${i[1]}</span>${i[0]}</button>`).join('')+'</div>','add');
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.add==='border'){const r=new fabric.Rect({left:18,top:18,width:W-36,height:H-36,fill:'transparent',stroke:'#c9a227',strokeWidth:4});
+      r._name='بارڈر';canvas.add(r);canvas.setActiveObject(r);pushHistory();autosave();selectionPanel(r);return}
+    tools[b.dataset.add]()});
+};
+tools.fonts=function(){const o=canvas.getActiveObject();
+  fontSheet(o&&['textbox','text','i-text'].includes(o.type)?o:null)};
+function alignPanel(){
+  const o=canvas.getActiveObject();if(!o)return;
+  openPanel('Align & Arrange',`<div class="grid2">
+   <button class="action light" data-al="left">بائیں</button><button class="action light" data-al="cx">درمیان ↔</button>
+   <button class="action light" data-al="right">دائیں</button><button class="action light" data-al="top">اوپر</button>
+   <button class="action light" data-al="cy">درمیان ↕</button><button class="action light" data-al="bottom">نیچے</button>
+   <button class="action light" data-al="front">سب سے اوپر</button><button class="action light" data-al="back">سب سے نیچے</button></div>`,'align');
+  document.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{const r=o.getBoundingRect(true),a=b.dataset.al;
+    if(a==='left')o.left-=r.left;if(a==='right')o.left+=W-(r.left+r.width);
+    if(a==='cx')o.left+=W/2-(r.left+r.width/2);if(a==='top')o.top-=r.top;
+    if(a==='bottom')o.top+=H-(r.top+r.height);if(a==='cy')o.top+=H/2-(r.top+r.height/2);
+    if(a==='front')canvas.bringToFront(o);if(a==='back')canvas.sendToBack(o);
+    o.setCoords();canvas.requestRenderAll();pushHistory();autosave()});
+}
+function movePanel(){
+  const o=canvas.getActiveObject();if(!o)return;
+  openPanel('Move — ہلائیں',`<div class="grid2">
+   ${[['←',-5,0],['→',5,0],['↑',0,-5],['↓',0,5],['↺ گھماؤ',0,0,-5],['↻ گھماؤ',0,0,5]].map(m=>`<button class="action light" data-mv="${m[1]},${m[2]},${m[3]||0}">${m[0]}</button>`).join('')}</div>`,'move');
+  document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const[x,y,r]=b.dataset.mv.split(',').map(Number);
+    o.left+=x;o.top+=y;if(r)o.angle=(o.angle||0)+r;o.setCoords();canvas.requestRenderAll();pushHistory();autosave()});
+}
+
+/* ===== v2: layers panel ===== */
+function layersPanel(){
+  const objs=canvas.getObjects().slice().reverse(),act=canvas.getActiveObject();
+  $('#layersPanel').innerHTML=`
+   <div class="lp-head"><b>Layers ${objs.length}</b><button id="lpClose">✕</button></div>
+   <div class="lp-tools"><button id="lpFilter">FILTER</button><button id="lpLockAll">LOCK ALL</button>
+   <button id="lpHideAll">HIDE ALL</button><button id="lpSelAll">SELECT ALL</button></div>
+   <div style="padding:8px">${objs.map(o=>{const i=canvas.getObjects().indexOf(o);
+     const ic=o.type==='image'?'🖼':o.type==='group'?'▦':['textbox','text','i-text'].includes(o.type)?'T':'◆';
+     return `<div class="layer ${act===o?'sel':''}" data-i="${i}"><span class="thumb">${ic}</span>
+      <span class="nm">${escapeHtml(nameOf(o))}<br><small style="color:#789">${o.type}</small></span>
+      <button data-act="up">↑</button><button data-act="down">↓</button>
+      <button data-act="lock">${o.lockMovementX?'🔒':'🔓'}</button>
+      <button data-act="vis">${o.visible===false?'🚫':'👁'}</button>
+      <input type="checkbox" data-act="check"></div>`}).join('')||'<p style="padding:12px">کوئی لیئر نہیں</p>'}</div>`;
+  $('#layersPanel').hidden=false;
+  $('#lpClose').onclick=()=>$('#layersPanel').hidden=true;
+  $('#lpLockAll').onclick=()=>{canvas.getObjects().forEach(o=>o.set({lockMovementX:true,lockMovementY:true}));layersPanel();toast('سب لاک ہو گئے')};
+  $('#lpHideAll').onclick=()=>{canvas.getObjects().forEach(o=>o.set('visible',false));canvas.requestRenderAll();layersPanel()};
+  $('#lpSelAll').onclick=()=>{const all=canvas.getObjects().filter(o=>o.selectable!==false);
+    canvas.setActiveObject(new fabric.ActiveSelection(all,{canvas}));canvas.requestRenderAll();syncFloatTop()};
+  $('#lpFilter').onclick=()=>toast('کل '+objs.length+' لیئرز');
+  document.querySelectorAll('#layersPanel .layer').forEach(el=>{
+    const o=canvas.getObjects()[+el.dataset.i];
+    el.onclick=e=>{const a=e.target.dataset.act;
+      if(a==='check'){e.stopPropagation();return}
+      if(a==='up')canvas.bringForward(o);else if(a==='down')canvas.sendBackwards(o);
+      else if(a==='vis')o.set('visible',o.visible===false);
+      else if(a==='lock'){const v=!o.lockMovementX;o.set({lockMovementX:v,lockMovementY:v,lockScalingX:v,lockScalingY:v,lockRotation:v})}
+      else{canvas.setActiveObject(o);canvas.requestRenderAll();syncFloatTop();selectionPanel(o);return}
+      canvas.requestRenderAll();pushHistory();autosave();layersPanel()}});
+}
+tools.layers=layersPanel;
+
+/* ===== v2: My Designs ===== */
+function myDesigns(){try{return JSON.parse(localStorage.getItem('salfi-my-designs')||'[]')}catch(e){return[]}}
+function saveToMyDesigns(){
+  const list=myDesigns();
+  const thumb=canvas.toDataURL({format:'jpeg',quality:.75,multiplier:300/W});
+  list.unshift({id:Date.now(),name:'ڈیزائن '+new Date().toLocaleDateString('ur-PK'),date:Date.now(),thumb,data:serialize()});
+  try{localStorage.setItem('salfi-my-designs',JSON.stringify(list.slice(0,30)));toast('My Designs میں محفوظ ہو گیا')}
+  catch(e){toast('جگہ کم ہے، پرانا ڈیزائن حذف کریں')}
+  renderMyDesigns();
+}
+function renderMyDesigns(){
+  const list=myDesigns(),el=$('#myDesigns');if(!el)return;
+  $('#myEmpty').hidden=list.length>0;
+  el.innerHTML=list.map(d=>`<div class="tpl"><button data-my="${d.id}" style="padding:0;background:none;width:100%"><img src="${d.thumb}" alt=""><span>${escapeHtml(d.name)}</span></button>
+    <button data-mydel="${d.id}" class="chip" style="margin:0 0 10px">حذف</button></div>`).join('');
+  el.querySelectorAll('[data-my]').forEach(b=>b.onclick=async()=>{const d=myDesigns().find(x=>x.id==b.dataset.my);
+    if(d){showEditor();await loadDesign(d.data,d.data.width,d.data.height);toast('ڈیزائن کھل گیا')}});
+  el.querySelectorAll('[data-mydel]').forEach(b=>b.onclick=()=>{
+    localStorage.setItem('salfi-my-designs',JSON.stringify(myDesigns().filter(x=>x.id!=b.dataset.mydel)));renderMyDesigns()});
+}
+
+/* ===== v2: wiring ===== */
+function showView(v){
+  if(v==='home')v='new';
+  document.querySelectorAll('.home-view').forEach(x=>x.hidden=x.id!=='view-'+v);
+  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v||(v==='new'&&b.dataset.view==='new')));
+  if(v==='my')renderMyDesigns();if(v==='fonts')renderHomeFonts();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('#menuBtn').onclick=()=>{showHome()};
+$('#ftLayers').onclick=layersPanel;
+$('#ftPages').onclick=()=>openPanel('Pages — صفحہ',`<label>سائز</label><div class="row">${SIZES.map(s=>`<button class="chip" data-pgsize="${s[1]}x${s[2]}">${s[0]}</button>`).join('')}</div>
+ <label>پس منظر</label>${swatchesHTML(canvas.backgroundColor)}`,'pages')||bindPagePanel();
+function bindPagePanel(){
+  document.querySelectorAll('[data-pgsize]').forEach(b=>b.onclick=()=>{const[w,h]=b.dataset.pgsize.split('x').map(Number);setSize(w,h);pushHistory();autosave()});
+  document.querySelectorAll('#panelBody .sw').forEach(b=>b.onclick=()=>{canvas.backgroundColor=b.dataset.color;canvas.requestRenderAll();pushHistory();autosave()});
+}
+$('#ftAlign').onclick=alignPanel;
+$('#ftMove').onclick=movePanel;
+$('#saveBtn').onclick=saveToMyDesigns;
+let canvasLocked=false;
+$('#canvasLock').onclick=()=>{canvasLocked=!canvasLocked;
+  canvas.selection=!canvasLocked;canvas.getObjects().forEach(o=>o.selectable=!canvasLocked&&o._name!=='پس منظر');
+  $('#canvasLock').textContent=canvasLocked?'🔒':'🔓';toast(canvasLocked?'کینوس لاک ہو گیا':'کینوس کھل گیا')};
+
+/* ===== v2.1 screenshot features (own implementation) ===== */
+function selObj(){return canvas.getActiveObject()}
+function afterChange(){canvas.requestRenderAll();pushHistory();autosave()}
+function effectsPanel(o){
+  o=o||selObj();if(!o){toast('پہلے کوئی چیز منتخب کریں');return}
+  openPanel('Effects — ایفیکٹس',`<div class="grid2">
+   <button class="action light" data-fx="shadow">Shadow سایہ</button>
+   <button class="action light" data-fx="glow">Glow چمک</button>
+   <button class="action light" data-fx="outline">Outline خاکہ</button>
+   <button class="action light" data-fx="longshadow">Long Shadow</button>
+   <button class="action light" data-fx="bevel">Bevel & Emboss</button>
+   <button class="action light" data-fx="glass">Glass شیشہ</button>
+   <button class="action light" data-fx="blur">Blur دھندلا</button>
+   <button class="action light" data-fx="none">ایفیکٹ ہٹائیں</button></div>
+   <div class="row"><label>سایہ گہرائی</label><input type="range" id="fxBlur" min="0" max="60" value="${o.shadow?o.shadow.blur:12}"></div>
+   <div class="row"><label>سایہ فاصلہ</label><input type="range" id="fxOff" min="0" max="40" value="${o.shadow?o.shadow.offsetX:6}"></div>`,'effects');
+  const apply=fx=>{
+    if(fx==='none'){o.set('shadow',null);o.set('strokeWidth',o._oldStroke||0)}
+    else if(fx==='shadow')o.set('shadow',new fabric.Shadow({color:'rgba(0,0,0,.45)',blur:14,offsetX:6,offsetY:8}));
+    else if(fx==='glow')o.set('shadow',new fabric.Shadow({color:'#e8c85a',blur:34,offsetX:0,offsetY:0}));
+    else if(fx==='longshadow')o.set('shadow',new fabric.Shadow({color:'rgba(0,0,0,.55)',blur:0,offsetX:18,offsetY:18}));
+    else if(fx==='outline'){o._oldStroke=o.strokeWidth||0;o.set({stroke:'#064e3b',strokeWidth:2,paintFirst:'stroke'})}
+    else if(fx==='bevel')o.set('shadow',new fabric.Shadow({color:'rgba(255,255,255,.8)',blur:2,offsetX:-3,offsetY:-3}));
+    else if(fx==='glass')o.set({opacity:.72,shadow:new fabric.Shadow({color:'rgba(255,255,255,.7)',blur:18,offsetX:0,offsetY:0})});
+    else if(fx==='blur'){if(o.type==='image'){o.filters=[new fabric.Image.filters.Blur({blur:.18})];o.applyFilters()}else o.set('shadow',new fabric.Shadow({color:o.fill||'#333',blur:22,offsetX:0,offsetY:0}))}
+    afterChange()};
+  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>apply(b.dataset.fx));
+  const upd=()=>{if(o.shadow){o.shadow.blur=+$('#fxBlur').value;o.shadow.offsetX=o.shadow.offsetY=+$('#fxOff').value;canvas.requestRenderAll()}};
+  $('#fxBlur').oninput=upd;$('#fxOff').oninput=upd;$('#fxBlur').onchange=afterChange;$('#fxOff').onchange=afterChange;
+}
+function fillPanel(o){
+  o=o||selObj();if(!o){toast('پہلے کوئی چیز منتخب کریں');return}
+  openPanel('Colors / Gradient / Pattern',`<label>رنگ</label>${swatchesHTML(typeof o.fill==='string'?o.fill:'#064e3b')}
+   <label>Gradient</label><div class="row">${[['#064e3b','#e8c85a'],['#1e3a8a','#0ea5e9'],['#7c2d12','#f59e0b'],['#581c87','#ec4899'],['#111827','#6b7280']].map(g=>`<button class="chip" data-grad="${g[0]},${g[1]}" style="background:linear-gradient(90deg,${g[0]},${g[1]});color:#fff;border:0">Gradient</button>`).join('')}</div>
+   <label>Pattern</label><div class="row"><button class="chip" data-pat="dots">نقطے</button><button class="chip" data-pat="lines">لکیریں</button><button class="chip" data-pat="grid">گرڈ</button></div>
+   <div class="row"><label>Blend</label><select id="blendSel" style="flex:1">${['source-over','multiply','screen','overlay','darken','lighten'].map(m=>`<option ${o.globalCompositeOperation===m?'selected':''}>${m}</option>`).join('')}</select></div>
+   <div class="row"><label>Skew X</label><input type="range" id="skewX" min="-40" max="40" value="${o.skewX||0}"></div>
+   <div class="row"><label>Skew Y</label><input type="range" id="skewY" min="-40" max="40" value="${o.skewY||0}"></div>`,'fill');
+  document.querySelectorAll('#panelBody .sw').forEach(b=>b.onclick=()=>{o.set('fill',b.dataset.color);afterChange()});
+  $('#colorPick').oninput=e=>{o.set('fill',e.target.value);canvas.requestRenderAll()};$('#colorPick').onchange=afterChange;
+  document.querySelectorAll('[data-grad]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.grad.split(',');
+    o.set('fill',new fabric.Gradient({type:'linear',coords:{x1:0,y1:0,x2:o.width||200,y2:o.height||200},
+      colorStops:[{offset:0,color:a},{offset:1,color:c}]}));afterChange()});
+  document.querySelectorAll('[data-pat]').forEach(b=>b.onclick=()=>{
+    const c=document.createElement('canvas');c.width=c.height=36;const x=c.getContext('2d');
+    x.fillStyle='#f8f3e3';x.fillRect(0,0,36,36);x.fillStyle='#064e3b';x.strokeStyle='#064e3b';
+    if(b.dataset.pat==='dots'){x.beginPath();x.arc(9,9,4,0,7);x.arc(27,27,4,0,7);x.fill()}
+    else if(b.dataset.pat==='lines'){for(let i=-36;i<72;i+=10){x.beginPath();x.moveTo(i,36);x.lineTo(i+36,0);x.stroke()}}
+    else{x.strokeRect(0,0,36,36)}
+    o.set('fill',new fabric.Pattern({source:c,repeat:'repeat'}));afterChange()});
+  $('#blendSel').onchange=e=>{o.set('globalCompositeOperation',e.target.value);afterChange()};
+  $('#skewX').oninput=e=>{o.set('skewX',+e.target.value);canvas.requestRenderAll()};
+  $('#skewY').oninput=e=>{o.set('skewY',+e.target.value);canvas.requestRenderAll()};
+  $('#skewX').onchange=afterChange;$('#skewY').onchange=afterChange;
+}
+function textFormatPanel(o){
+  o=o||selObj();if(!o||!['textbox','text','i-text'].includes(o.type)){toast('متن منتخب کریں');return}
+  openPanel('Format / Spacing / Curve',`
+   <div class="row"><label>حروف فاصلہ</label><input type="range" id="tfChar" min="-50" max="400" value="${o.charSpacing||0}"></div>
+   <div class="row"><label>لائن فاصلہ</label><input type="range" id="tfLine" min="80" max="300" value="${Math.round((o.lineHeight||1.6)*100)}"></div>
+   <div class="row"><button class="chip" id="tfItalic">ترچھا</button><button class="chip" id="tfUnder">خط کشیدہ</button>
+   <button class="chip" id="tfCurve">Curve خم</button><button class="chip" id="tfStraight">سیدھا</button></div>
+   <label>Stroke خاکہ رنگ</label>${swatchesHTML(o.stroke||'#064e3b')}
+   <div class="row"><label>Stroke موٹائی</label><input type="range" id="tfStroke" min="0" max="8" step=".5" value="${o.strokeWidth||0}"></div>`,'format');
+  $('#tfChar').oninput=e=>{o.set('charSpacing',+e.target.value);canvas.requestRenderAll()};
+  $('#tfLine').oninput=e=>{o.set('lineHeight',+e.target.value/100);canvas.requestRenderAll()};
+  $('#tfChar').onchange=afterChange;$('#tfLine').onchange=afterChange;
+  $('#tfItalic').onclick=()=>{o.set('fontStyle',o.fontStyle==='italic'?'normal':'italic');afterChange()};
+  $('#tfUnder').onclick=()=>{o.set('underline',!o.underline);afterChange()};
+  $('#tfCurve').onclick=()=>{o.set('path',new fabric.Path('M 0 60 Q '+(o.width/2)+' -40 '+o.width+' 60'));afterChange()};
+  $('#tfStraight').onclick=()=>{o.set('path',null);afterChange()};
+  document.querySelectorAll('#panelBody .sw').forEach(b=>b.onclick=()=>{o.set({stroke:b.dataset.color,paintFirst:'stroke'});afterChange()});
+  $('#tfStroke').oninput=e=>{o.set({strokeWidth:+e.target.value,paintFirst:'stroke'});canvas.requestRenderAll()};
+  $('#tfStroke').onchange=afterChange;
+}
+function objectMenu(o){
+  o=o||selObj();if(!o){toast('پہلے کوئی چیز منتخب کریں');return}
+  const items=[['Ungroup','ungroup'],['Break Apart','break'],['Effects','fx'],['Colors/Gradient/Pattern','fill'],
+   ['Format/Spacing/Curve','format'],['Align','align'],['Move','move'],['Flip','flip'],['Convert to Image','toimg'],
+   ['Repeat Pattern','repeat'],['Join Paths (Group)','group'],['Lock Movement','lock'],['Delete','del']];
+  openPanel('آبجیکٹ مینو','<div class="grid2">'+items.map(i=>`<button class="action light" data-om="${i[1]}">${i[0]}</button>`).join('')+'</div>','objmenu');
+  document.querySelectorAll('[data-om]').forEach(b=>b.onclick=()=>{const a=b.dataset.om;
+    if(a==='ungroup')o.type==='group'?ungroupObject(o,false):toast('یہ گروپ نہیں ہے');
+    else if(a==='break')o.type==='group'?ungroupObject(o,true):toast('یہ گروپ نہیں ہے');
+    else if(a==='fx')effectsPanel(o);else if(a==='fill')fillPanel(o);else if(a==='format')textFormatPanel(o);
+    else if(a==='align')alignPanel();else if(a==='move')movePanel();
+    else if(a==='flip'){o.set('flipX',!o.flipX);afterChange()}
+    else if(a==='lock'){const v=!o.lockMovementX;o.set({lockMovementX:v,lockMovementY:v});afterChange();toast(v?'لاک ہو گیا':'کھل گیا')}
+    else if(a==='del'){canvas.remove(o);closePanel();afterChange()}
+    else if(a==='group'){if(o.type==='activeSelection'){const g=o.toGroup();g._name='گروپ';afterChange();selectionPanel(g)}else toast('کئی چیزیں منتخب کریں')}
+    else if(a==='toimg'){const url=o.toDataURL({format:'png',multiplier:3});
+      fabric.Image.fromURL(url,img=>{img.set({left:o.left,top:o.top});img._name='تصویر';canvas.remove(o);canvas.add(img);canvas.setActiveObject(img);afterChange();selectionPanel(img)})}
+    else if(a==='repeat'){o.clone(cl=>{for(let r=0;r<3;r++)for(let c=0;c<3;c++){if(!r&&!c)continue;
+      cl.clone(cc=>{cc.set({left:o.left+c*(o.getScaledWidth()+14),top:o.top+r*(o.getScaledHeight()+14)});canvas.add(cc)},['_name'])}
+      afterChange()},['_name'])}});
+}
+function canvasSettings(){
+  openPanel('Canvas Settings',`
+   <div class="row"><button class="chip" id="csGrid">Grid آن/آف</button><button class="chip" id="csSnap">Snap آن/آف</button>
+   <button class="chip" id="csTrans">Transparent BG</button></div>
+   <label>Page Color — صفحے کا رنگ</label>${swatchesHTML(canvas.backgroundColor)}
+   <label>Resize Paper</label><div class="row">${SIZES.map(s=>`<button class="chip" data-cs-size="${s[1]}x${s[2]}">${s[0]}</button>`).join('')}</div>
+   <div class="grid2"><button class="action light" id="csMulti">Multi-Select سب منتخب</button>
+   <button class="action light" id="csUpdateTexts">Update All Texts</button>
+   <button class="action danger" id="csDeleteAll">Delete All سب حذف</button>
+   <button class="action light" id="csSave">Save محفوظ</button></div>`,'settings');
+  $('#csGrid').onclick=()=>{const w=$('#stageWrap');w.style.backgroundImage=w.style.backgroundImage==='none'?'':'none';toast('گرڈ بدل گیا')};
+  $('#csSnap').onclick=()=>{snapOn=!snapOn;toast(snapOn?'Snap آن':'Snap آف')};
+  $('#csTrans').onclick=()=>{canvas.backgroundColor=null;canvas.requestRenderAll();afterChange();toast('پس منظر شفاف ہو گیا، PNG میں شفاف رہے گا')};
+  document.querySelectorAll('#panelBody .sw').forEach(b=>b.onclick=()=>{canvas.backgroundColor=b.dataset.color;canvas.requestRenderAll();afterChange()});
+  document.querySelectorAll('[data-cs-size]').forEach(b=>b.onclick=()=>{const[w,h]=b.dataset.csSize.split('x').map(Number);setSize(w,h);afterChange()});
+  $('#csMulti').onclick=()=>{const all=canvas.getObjects().filter(o=>o.selectable!==false);
+    canvas.setActiveObject(new fabric.ActiveSelection(all,{canvas}));canvas.requestRenderAll();syncFloatTop();closePanel()};
+  $('#csUpdateTexts').onclick=()=>{canvas.getObjects().forEach(o=>{if(o.type==='textbox')o.set('dirty',true)});canvas.requestRenderAll();toast('تمام متن تازہ ہو گئے')};
+  $('#csDeleteAll').onclick=()=>{canvas.getObjects().slice().forEach(o=>canvas.remove(o));afterChange();closePanel();toast('سب حذف ہو گیا')};
+  $('#csSave').onclick=saveToMyDesigns;
+}
+let snapOn=true;
+function drawPanel(){
+  openPanel('Draw / Pen Tool',`<p style="color:#567">کینوس پر انگلی یا ماؤس سے لکیریں بنائیں۔</p>
+   <label>قلم کا رنگ</label>${swatchesHTML('#064e3b')}
+   <div class="row"><label>موٹائی</label><input type="range" id="penW" min="1" max="30" value="5"></div>
+   <div class="grid2"><button class="action" id="penOn">ڈرائنگ شروع</button><button class="action light" id="penOff">ڈرائنگ بند</button></div>`,'draw');
+  const setBrush=()=>{canvas.freeDrawingBrush=new fabric.PencilBrush(canvas);
+    canvas.freeDrawingBrush.width=+$('#penW').value};
+  setBrush();
+  document.querySelectorAll('#panelBody .sw').forEach(b=>b.onclick=()=>{canvas.freeDrawingBrush.color=b.dataset.color});
+  $('#penW').oninput=setBrush;
+  $('#penOn').onclick=()=>{canvas.isDrawingMode=true;closePanel();toast('اب کینوس پر بنائیں')};
+  $('#penOff').onclick=()=>{canvas.isDrawingMode=false;afterChange()};
+}
+function tablePanel(){
+  openPanel('Table — جدول',`<div class="row"><label>قطاریں</label><input type="range" id="tbR" min="1" max="8" value="3"><span id="tbRv">3</span></div>
+   <div class="row"><label>کالم</label><input type="range" id="tbC" min="1" max="6" value="3"><span id="tbCv">3</span></div>
+   <button class="action" id="tbAdd">جدول لگائیں</button>`,'table');
+  $('#tbR').oninput=e=>$('#tbRv').textContent=e.target.value;
+  $('#tbC').oninput=e=>$('#tbCv').textContent=e.target.value;
+  $('#tbAdd').onclick=()=>{const R=+$('#tbR').value,C=+$('#tbC').value,cw=Math.min(130,(W-80)/C),ch=52,objs=[];
+    for(let r=0;r<R;r++)for(let c=0;c<C;c++){
+      objs.push(new fabric.Rect({left:c*cw,top:r*ch,width:cw,height:ch,fill:r===0?'#064e3b':'#ffffff',stroke:'#c9a227',strokeWidth:1.5}));
+      objs.push(new fabric.Textbox(r===0?'عنوان':'متن',{left:c*cw+6,top:r*ch+8,width:cw-12,fontSize:19,
+        fill:r===0?'#f2d57e':'#123',fontFamily:'PDMS Kalam',textAlign:'center',direction:'rtl'}))}
+    const g=new fabric.Group(objs,{left:40,top:H/2-R*ch/2});g._name='جدول';
+    canvas.add(g);canvas.setActiveObject(g);afterChange();selectionPanel(g)};
+}
+function backgroundsPanel(){
+  const bgs=[['#064e3b','زمردی'],['#f8f3e3','کریم'],['#1e3a8a','نیلا'],['#581c87','جامنی'],['#7c2d12','بھورا'],['#111827','سیاہ'],['#ffffff','سفید'],['#0f766e','فیروزی']];
+  openPanel('Backgrounds — پس منظر','<div class="add-grid">'+bgs.map(b=>`<button data-bg="${b[0]}"><span style="background:${b[0]};width:44px;height:44px;border-radius:12px;border:1.5px solid #ccc"></span>${b[1]}</button>`).join('')+'</div>','backgrounds');
+  document.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>{canvas.backgroundColor=b.dataset.bg;canvas.requestRenderAll();afterChange()});
+}
+/* richer ADD NEW */
+tools.add=function(){
+  const items=[['متن','T','text'],['تصویر','🖼','image'],['شکلیں','◆','shape'],['فونٹ','ا','fonts'],
+   ['ٹیمپلیٹ','▦','templates'],['بارڈر','▣','border'],['پس منظر','🎨','backgrounds'],['Draw','✎','draw'],
+   ['Table','▥','table'],['Effects','✦','fx'],['Gradient','◐','fill'],['Settings','⚙','settings']];
+  openPanel('ADD NEW — نیا شامل کریں','<div class="add-grid">'+items.map(i=>`<button data-add="${i[2]}"><span>${i[1]}</span>${i[0]}</button>`).join('')+'</div>','add');
+  document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const a=b.dataset.add;
+    if(a==='border'){const r=new fabric.Rect({left:18,top:18,width:W-36,height:H-36,fill:'transparent',stroke:'#c9a227',strokeWidth:4});
+      r._name='بارڈر';canvas.add(r);canvas.setActiveObject(r);afterChange();selectionPanel(r)}
+    else if(a==='backgrounds')backgroundsPanel();
+    else if(a==='draw')drawPanel();else if(a==='table')tablePanel();
+    else if(a==='fx')effectsPanel();else if(a==='fill')fillPanel();else if(a==='settings')canvasSettings();
+    else tools[a]()});
+};
+/* snap + drawing finish hooks (canvas exists at boot) */
+canvas.on('object:moving',e=>{if(!snapOn)return;const o=e.target;
+  if(Math.abs(o.left+o.getScaledWidth()/2-W/2)<8)o.left=W/2-o.getScaledWidth()/2;
+  if(Math.abs(o.top+o.getScaledHeight()/2-H/2)<8)o.top=H/2-o.getScaledHeight()/2});
+canvas.on('path:created',e=>{e.path._name='ڈرائنگ';canvas.isDrawingMode=false;afterChange();toast('ڈرائنگ بن گئی')});
+window.__salfi.effectsPanel=effectsPanel;window.__salfi.objectMenu=objectMenu;
+window.__salfi.canvasSettings=canvasSettings;window.__salfi.fillPanel=fillPanel;
