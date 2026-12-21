@@ -1,0 +1,53 @@
+<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Salfi Designer — اردو ڈیزائن ایڈیٹر</title><meta name="theme-color" content="#064e3b"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css?v=1"></head>
+<body>
+<header id="topbar">
+ <div class="brand"><span class="logo">✦</span><div><b>Salfi Designer</b><small>اردو اسلامی ڈیزائن ایڈیٹر</small></div></div>
+ <div class="top-actions">
+  <button id="homeBtn" title="ہوم">🏠</button><button id="undoBtn" title="واپس">↩</button><button id="redoBtn" title="آگے">↪</button>
+  <button id="openBtn" class="pill">📂 فائل کھولیں</button>
+  <button id="exportBtn" class="pill gold">⬇ ڈاؤن لوڈ</button>
+ </div>
+</header>
+
+<section id="home">
+ <h1>نیا ڈیزائن بنائیں</h1>
+ <p class="sub">ٹیمپلیٹ چنیں، یا اپنی <b>.udxz</b> ڈیزائن فائل کھول کر ایڈٹ کریں</p>
+ <div class="home-actions">
+   <button id="homeOpen" class="big-btn">📂 .udxz / پروجیکٹ فائل کھولیں</button>
+   <button id="installBtn" class="big-btn ghost" hidden>📲 ایپ انسٹال کریں</button>
+ </div>
+ <div id="templates" class="tpl-grid"></div>
+ <h2>خالی سائز</h2>
+ <div id="sizes" class="size-grid"></div>
+ <p class="credit">Designed by Hafiz Mohsin Salfi • mohsinsaleem412@gmail.com</p>
+</section>
+
+<main id="editor" hidden>
+ <div id="stageWrap"><div id="stage"><canvas id="c"></canvas></div></div>
+ <div id="zoomBar"><button id="zoomOut">−</button><span id="zoomPct">100%</span><button id="zoomIn">+</button><button id="zoomFit">فٹ</button></div>
+
+ <div id="panel" hidden>
+   <div class="panel-head"><b id="panelTitle">ترتیبات</b><button id="panelClose">✕</button></div>
+   <div id="panelBody"></div>
+ </div>
+
+ <nav id="toolbar">
+   <button data-tool="templates"><span>▦</span>ٹیمپلیٹ</button>
+   <button data-tool="text"><span>T</span>متن</button>
+   <button data-tool="image"><span>🖼</span>تصویر</button>
+   <button data-tool="shape"><span>◆</span>شکلیں</button>
+   <button data-tool="layers"><span>☰</span>لیئرز</button>
+   <button data-tool="design"><span>🎨</span>ڈیزائن</button>
+   <button data-tool="save"><span>💾</span>محفوظ</button>
+ </nav>
+</main>
+
+<input type="file" id="fileInput" accept=".udxz,.udx,.json,.gz,application/zip" hidden>
+<input type="file" id="imgInput" accept="image/*" hidden>
+<div id="toast"></div>
+<div id="busy" hidden><div class="spin"></div><p id="busyText">کھل رہا ہے…</p></div>
+
+<script src="lib/jszip.min.js"></script>
+<script src="lib/fabric.min.js"></script>
+<script src="app.js?v=1"></script>
+</body></html>
