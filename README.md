@@ -34,3 +34,6 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 
 - Save Image dialog like the reference screenshots, own emerald/gold style: file name, file type JPG/PNG/PDF (PDF free, no premium, no video/GIF), quality Low Res 500px / Social 1080px / Print 3000px, exact size W × H with slider, Close/Save. Exports are rendered at the exact chosen pixel size and format; PDF is a real full-page PDF. More save options keeps My Designs, all-pages PNG, .udxz, project file and Share.
 - Feature icons redrawn modern and recognisable (two-tone detailed glyphs in tinted tiles) across home, bottom nav, editor top bar, toolbars, ADD NEW, Tools, Text Effects and menus — own style, each icon shows its feature. Cache v8.
+
+## v9 (22 Dec 2026)
+- Layers panel rebuilt to screenshot arrangement (dark drag header with count, FILTER/LOCK ALL/HIDE ALL/SELECT ALL row, drag-handle thumbnail type lock eye checkbox rows, scroll, drag reorder). Cache v9.

@@ -176,27 +176,36 @@ input[type=color]{width:44px;height:44px;border:0;padding:0;background:none}
 .align-grid button{background:#f0f6f3;border:1px solid var(--line);border-radius:15px;padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--em2)}
 .align-grid svg{width:21px;height:21px}
 .align-grid button.on{background:#e7f4ee;border-color:var(--em3)}
-/* layers */
-#layersPanel{position:fixed;top:74px;inset-inline-start:10px;z-index:85;width:min(320px,82vw);max-height:calc(100dvh - 210px);display:flex;flex-direction:column;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);border-radius:22px;box-shadow:0 20px 48px rgba(5,59,46,.3);border:1px solid var(--line);overflow:hidden;animation:rise .2s ease}
-.layers-head{background:linear-gradient(145deg,var(--em),var(--em2));color:#fff;padding:13px 15px;display:flex;align-items:center;gap:8px}
-.layers-head b{flex:1;font-family:Roboto}
-.layers-head .count{background:rgba(255,255,255,.2);border-radius:999px;padding:1px 10px;font-family:Roboto;font-weight:700}
-.layers-head button{color:#fff;width:32px;height:32px;display:grid;place-items:center}
-.layers-actions{display:flex;gap:6px;padding:10px 12px 4px;flex-wrap:wrap}
-.layers-actions button{font-size:11.5px;font-family:Roboto;font-weight:700;background:#eef5f1;color:var(--em2);border-radius:999px;padding:7px 11px}
-.layers-search{padding:8px 12px}
-.layers-search input{width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:#f7faf8;outline:none}
-#layersList{overflow-y:auto;padding:4px 8px 12px}
-.layer-row{display:flex;align-items:center;gap:8px;padding:7px 7px;border-radius:14px;border:1px solid transparent;width:100%;text-align:start}
-.layer-row.sel{background:#e7f4ee;border-color:#bfe0d1}
-.layer-thumb{width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:#12211c;display:grid;place-items:center;overflow:hidden;color:#fff;font-size:12px}
-.layer-thumb img{max-width:100%;max-height:100%}
-.layer-name{flex:1;min-width:0}
-.layer-name b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
-.layer-name small{color:var(--mut);font-size:11.5px;font-family:Roboto}
-.layer-ic{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;color:var(--mut);border-radius:9px}
-.layer-ic svg{width:18px;height:18px}
+/* layers — screenshot arrangement, own emerald style */
+#layersPanel{position:fixed;top:74px;inset-inline-start:10px;z-index:85;width:min(340px,62vw);max-height:calc(100dvh - 190px);display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 22px 50px rgba(4,40,30,.35);border:1px solid var(--line);overflow:hidden;animation:rise .2s ease}
+.layers-head{background:linear-gradient(145deg,#07392c,#0a5c46);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.layers-head b{flex:1;font-family:Roboto;font-size:17px}
+.layers-head .count{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-family:Roboto;font-weight:700;font-size:14px}
+.layers-head button{color:#fff;width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px}
+.layers-head button svg{width:19px;height:19px}
+#lpDrag{cursor:grab;touch-action:none;color:#cfe8dc}
+.layers-actions{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);flex:0 0 auto;background:#fff}
+.layers-actions button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 8px;font-size:10.5px;font-family:Roboto;font-weight:700;letter-spacing:.02em;color:#33413b;white-space:nowrap}
+.layers-actions button svg{width:20px;height:20px}
+.layers-actions button.on{color:var(--em3)}
+#layersList{overflow-y:auto;padding:2px 0 8px;overscroll-behavior:contain}
+.layer-row{display:flex;align-items:center;gap:7px;padding:8px 10px;border-bottom:1px solid #eef2f0;width:100%;text-align:start;background:#fff;position:relative}
+.layer-row.sel{background:#e7f4ee}
+.layer-row.hidden-layer .layer-thumb,.layer-row.hidden-layer .layer-name{opacity:.4}
+.layer-row.dragging{box-shadow:0 10px 24px rgba(4,40,30,.25);border-radius:12px}
+.layer-row.drop{box-shadow:inset 0 2px 0 var(--gold)}
+.layer-grip{width:24px;height:44px;flex:0 0 24px;display:grid;place-items:center;color:#5b6a63;cursor:grab;touch-action:none}
+.layer-grip svg{width:19px;height:19px}
+.layer-thumb{width:52px;height:52px;flex:0 0 52px;border-radius:12px;background:#101b17;display:grid;place-items:center;overflow:hidden;color:#fff;font-size:12px;border:1px solid #dfe7e2}
+.layer-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.layer-name{flex:1;min-width:0;font-size:15px;font-family:Roboto;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layer-ic{width:32px;height:40px;flex:0 0 32px;display:grid;place-items:center;color:#c3ccc7;border-radius:9px}
+.layer-ic svg{width:20px;height:20px}
 .layer-ic.on{color:var(--em3)}
+.layer-check{width:24px;height:24px;flex:0 0 24px;border:2px solid #d5ddd9;border-radius:6px;display:grid;place-items:center;color:#fff;background:#fff}
+.layer-check svg{width:15px;height:15px}
+.layer-check.on{background:var(--em3);border-color:var(--em3)}
+@media(max-width:420px){#layersPanel{width:62vw}.layer-thumb{width:46px;height:46px;flex-basis:46px}.layer-name{font-size:13.5px}.layer-ic{width:27px;flex-basis:27px}}
 /* fonts */
 .font-row{display:flex;align-items:center;gap:11px;width:100%;text-align:start;padding:11px 12px;border-radius:16px;border:1px solid var(--line);background:#fff;margin-bottom:9px}
 .font-row.sel{background:#e9f6ef;border-color:var(--em3)}
@@ -287,7 +296,6 @@ input[type=color]{width:44px;height:44px;border:0;padding:0;background:none}
 .om-top button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--em2);padding:6px 2px;border-radius:14px}
 .om-top svg{width:23px;height:23px}
 #floatTop button.on{background:#e7f4ee;color:var(--em)}
-#layersPanel{width:min(340px,62vw)}
 @media(min-width:700px){
  #sheet{left:50%;right:auto;transform:translateX(-50%);width:min(620px,94vw)}
  #sheet.mode-popover{left:50%;width:min(640px,94vw)}

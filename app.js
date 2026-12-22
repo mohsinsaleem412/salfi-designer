@@ -13,7 +13,9 @@ folder:['M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2.3 2.6h7A2.5 2.5 0 0 1 21 10.1V18a2 2 0
 font:['M4.5 19.5 9 5.5h1.6l4.5 14h-2.5l-1-3.4H8.9l-1 3.4zM9.7 13.8h2.2L10.8 9.4zM16.5 19.5c2.8-.3 4.7-2 4.7-4.4 0-1.9-1.4-3.1-3.2-3.1-1.5 0-2.7.9-3.3 2.3','M18 12.6c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8z'],
 play:['M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z','M10 8.5v7l6-3.5z'],
 menu:['M4 7h16M4 12h16M4 17h16','M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z'],
-layers:['M12 3.5 21 8l-9 4.5L3 8zM3.5 12.5 12 16.7l8.5-4.2M3.5 16.5 12 20.7l8.5-4.2','M12 5.7 17.6 8 12 10.3 6.4 8z'],
+filter:['M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z'],
+ grip:['M4 7h16M4 12h16M4 17h16'],
+ layers:['M12 3.5 21 8l-9 4.5L3 8zM3.5 12.5 12 16.7l8.5-4.2M3.5 16.5 12 20.7l8.5-4.2','M12 5.7 17.6 8 12 10.3 6.4 8z'],
 pages:['M8 3.5h7L19.5 8v12.5h-11.5zM15 3.5V8h4.5M11 12h5M11 15.5h5M5 7v13.5h2.5','M11 11h5v1.8h-5zM11 14.6h5v1.8h-5z'],
 align:['M5 4v16M8.5 7h8M8.5 12h11M8.5 17h6','M8.5 6h8v2h-8zM8.5 11h11v2h-11zM8.5 16h6v2h-6z'],
 move:['M12 3v18M3 12h18M12 3 8.8 6.2M12 3l3.2 3.2M12 21l-3.2-3.2M12 21l3.2-3.2M3 12l3.2-3.2M3 12l3.2 3.2M21 12l-3.2-3.2M21 12l-3.2 3.2','M10.8 10.8h2.4v2.4h-2.4z'],
@@ -1595,51 +1597,63 @@ function layersPanel(){$('#layersPanel').hidden=false;renderLayers()}
 function layerThumb(o){
  try{return`<img src="${o.toDataURL({format:'png',multiplier:.25})}" alt="">`}catch(e){return esc(nameOf(o).slice(0,2))}
 }
+function layerType(o){return {textbox:'Text',text:'Text',path:'Path',group:'Group',image:'Image',rect:'Shape',circle:'Shape',triangle:'Shape',line:'Line',polygon:'Shape',polyline:'Path'}[o.type]||o.type}
 function renderLayers(){
  const objs=canvas.getObjects().filter(o=>!o._fxOf).slice().reverse();
  const list=objs.filter(o=>!layerQuery||o.type===layerQuery||nameOf(o).toLowerCase().includes(layerQuery));
+ const hideable=objs.filter(o=>o.selectable!==false);const allHidden=hideable.length&&hideable.every(o=>!o.visible);
  $('#layersPanel').innerHTML=`
- <div class="layers-head"><button id="lpDrag" title="Drag panel" aria-label="Drag panel"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="8" cy="6" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="8" cy="12" r="1.8"/><circle cx="16" cy="12" r="1.8"/><circle cx="8" cy="18" r="1.8"/><circle cx="16" cy="18" r="1.8"/></svg></button><b>Layers</b><span class="count">${objs.length}</span>
- <button id="lpExport" title="Export">${ic('download')}</button><button id="lpGroup" title="Group">${ic('group')}</button>
- <button id="lpUngroup" title="Ungroup">${ic('ungroup')}</button><button id="lpClose" title="Close">${ic('x')}</button></div>
- <div class="layers-actions"><button id="lpFilter">FILTER</button><button id="lpLockAll">LOCK ALL</button>
- <button id="lpHideAll">HIDE ALL</button><button id="lpShowAll">SHOW ALL</button><button id="lpSelAll">SELECT ALL</button></div>
- <div class="layers-search"><input id="lpQ" type="search" placeholder="Search layers…" value="${esc(layerQuery)}"></div>
+ <div class="layers-head"><button id="lpDrag" title="Drag panel" aria-label="Drag panel">${ic('move')}</button><b>Layers</b><span class="count">${objs.length}</span>
+ <button id="lpClose" title="Close" aria-label="Close">${ic('x')}</button></div>
+ <div class="layers-actions">
+  <button id="lpFilter" class="${layerQuery?'on':''}">${ic('filter')}<span>FILTER</span></button>
+  <button id="lpLockAll">${ic('lock')}<span>LOCK ALL</span></button>
+  <button id="lpHideAll">${ic(allHidden?'eye':'eyeOff')}<span>${allHidden?'SHOW ALL':'HIDE ALL'}</span></button>
+  <button id="lpSelAll">${ic('check')}<span>SELECT ALL</span></button></div>
  <div id="layersList">${list.map(o=>{const i=canvas.getObjects().indexOf(o);const active=sel()===o||(sel()&&sel().type==='activeSelection'&&sel().getObjects().includes(o));
-  return`<div class="layer-row ${active?'sel':''}" data-layer="${i}">
+  return`<div class="layer-row ${active?'sel':''} ${o.visible?'':'hidden-layer'}" data-layer="${i}">
+   <button class="layer-grip" data-grip title="Drag to reorder" aria-label="Drag to reorder">${ic('grip')}</button>
    <span class="layer-thumb">${layerThumb(o)}</span>
-   <span class="layer-name"><b>${esc(nameOf(o))}</b><small>${esc(o.type)}</small></span>
-   <button class="layer-ic" data-act="up" title="Up">${ic('back')}</button>
-   <button class="layer-ic" data-act="down" title="Down">${ic('back')}</button>
-   <button class="layer-ic ${o._locked?'on':''}" data-act="lock" title="Lock">${ic(o._locked?'lock':'unlock')}</button>
-   <button class="layer-ic ${o.visible?'on':''}" data-act="eye" title="Show/Hide">${ic(o.visible?'eye':'eyeOff')}</button>
-   <button class="layer-ic ${active?'on':''}" data-act="check" title="Select">${ic('check')}</button></div>`}).join('')||'<p class="sub" style="padding:10px">No layers.</p>'}
- <div class="layer-row"><span class="layer-thumb" style="background:${typeof canvas.backgroundColor==='string'?canvas.backgroundColor:'#fff'}"></span>
-  <span class="layer-name"><b>BACKGROUND</b><small>page</small></span><span class="layer-ic on">${ic('lock')}</span></div>
+   <span class="layer-name">${esc(layerType(o))}</span>
+   <button class="layer-ic ${o._locked?'on':''}" data-act="lock" title="${o._locked?'Unlock':'Lock'}">${ic(o._locked?'lock':'unlock')}</button>
+   <button class="layer-ic ${o.visible?'':'on'}" data-act="eye" title="${o.visible?'Hide':'Show'}">${ic(o.visible?'eye':'eyeOff')}</button>
+   <button class="layer-check ${active?'on':''}" data-act="check" title="Select" aria-label="Select layer">${active?ic('check'):''}</button></div>`}).join('')||'<p class="sub" style="padding:14px">No layers.</p>'}
  </div>`;
  const el=$('#layersPanel');makeDraggable(el,el.querySelector('#lpDrag'));
  el.querySelector('#lpClose').onclick=()=>el.hidden=true;
- el.querySelector('#lpQ').oninput=e=>{layerQuery=e.target.value.trim().toLowerCase();renderLayers();const n=$('#lpQ');n.focus()};
  el.querySelector('#lpFilter').onclick=()=>{const types=['','textbox','path','image','group','rect'];
   const cur=types.indexOf(layerQuery);layerQuery=types[(cur+1)%types.length];
   renderLayers();toast(layerQuery?'Showing: '+layerQuery:'Showing all layers')};
- el.querySelector('#lpLockAll').onclick=()=>{canvas.getObjects().forEach(o=>{o._locked=true;o.set({lockMovementX:true,lockMovementY:true,lockScalingX:true,lockScalingY:true,lockRotation:true})});renderLayers();afterChange();toast('All locked')};
- el.querySelector('#lpHideAll').onclick=()=>{canvas.getObjects().forEach(o=>{if(o.selectable!==false)o.visible=false});canvas.discardActiveObject();renderLayers();afterChange()};
- el.querySelector('#lpShowAll').onclick=()=>{canvas.getObjects().forEach(o=>o.visible=true);renderLayers();afterChange()};
+ el.querySelector('#lpLockAll').onclick=()=>{const unlock=objs.length&&objs.every(o=>o._locked);
+  canvas.getObjects().forEach(o=>{o._locked=!unlock;o.set({lockMovementX:!unlock,lockMovementY:!unlock,lockScalingX:!unlock,lockScalingY:!unlock,lockRotation:!unlock})});
+  renderLayers();afterChange();toast(unlock?'All unlocked':'All locked')};
+ el.querySelector('#lpHideAll').onclick=()=>{canvas.getObjects().forEach(o=>{if(o.selectable!==false)o.visible=allHidden});
+  if(!allHidden)canvas.discardActiveObject();renderLayers();afterChange();toast(allHidden?'All shown':'All hidden')};
  el.querySelector('#lpSelAll').onclick=()=>{const all=canvas.getObjects().filter(o=>o.selectable!==false&&o.visible);
   if(all.length){canvas.setActiveObject(new fabric.ActiveSelection(all,{canvas}));canvas.requestRenderAll();syncToolbar()}renderLayers()};
- el.querySelector('#lpGroup').onclick=()=>{const o=sel();if(o&&o.type==='activeSelection'){const g=o.toGroup();g._name='Group';afterChange();renderLayers();toast('Group created')}else toast('Select several layers first')};
- el.querySelector('#lpUngroup').onclick=async()=>{const o=sel();if(o){if(isText(o))await breakApartText(o);else ungroupObject(o,false)}renderLayers()};
- el.querySelector('#lpExport').onclick=()=>{const o=sel();if(!o){toast('Select a layer first');return}
-  fetch(o.toDataURL({format:'png',multiplier:2})).then(r=>r.blob()).then(b=>download(b,nameOf(o)+'.png'));toast('Layer downloaded')};
  el.querySelectorAll('[data-layer]').forEach(row=>{
   const o=canvas.getObjects()[+row.dataset.layer];
+  const grip=row.querySelector('[data-grip]');
+  grip.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();grip.setPointerCapture(e.pointerId);
+   const rows=[...el.querySelectorAll('[data-layer]')];const startY=e.clientY;let target=null;
+   row.classList.add('dragging');
+   const startIdx=rows.indexOf(row),rowH=row.offsetHeight||68;
+   const move=ev=>{const dy=ev.clientY-startY;row.style.transform=`translateY(${dy}px)`;row.style.zIndex=5;
+     const idx=Math.max(0,Math.min(rows.length-1,startIdx+Math.round(dy/rowH)));
+     target=idx===startIdx?null:rows[idx];
+     rows.forEach(r=>r.classList.toggle('drop',r===target))};
+   const up=()=>{grip.removeEventListener('pointermove',move);grip.removeEventListener('pointerup',up);
+     row.classList.remove('dragging');row.style.transform='';rows.forEach(r=>r.classList.remove('drop'));
+     if(target){const t=canvas.getObjects()[+target.dataset.layer];
+       /* list is top-first: dropping on a row puts dragged just above it in canvas order */
+       o.moveTo(canvas.getObjects().indexOf(t));canvas.requestRenderAll();afterChange();toast('Layer moved')}
+     renderLayers()};
+   grip.addEventListener('pointermove',move);grip.addEventListener('pointerup',up)});
   row.onclick=e=>{
    const act=e.target.closest('[data-act]')?.dataset.act;
+   if(e.target.closest('[data-grip]'))return;
    if(act==='eye'){o.visible=!o.visible;if(!o.visible&&sel()===o)canvas.discardActiveObject()}
    else if(act==='lock'){o._locked=!o._locked;o.set({lockMovementX:o._locked,lockMovementY:o._locked,lockScalingX:o._locked,lockScalingY:o._locked,lockRotation:o._locked})}
-   else if(act==='up')canvas.bringForward(o);
-   else if(act==='down')canvas.sendBackwards(o);
    else if(act==='check'){
      const cur=sel();
      if(cur&&cur.type==='activeSelection'){const set=cur.getObjects().slice();
@@ -1648,6 +1662,7 @@ function renderLayers(){
        if(next.length===1)canvas.setActiveObject(next[0]);
        else if(next.length)canvas.setActiveObject(new fabric.ActiveSelection(next,{canvas}));}
      else if(cur&&cur!==o)canvas.setActiveObject(new fabric.ActiveSelection([cur,o],{canvas}));
+     else if(cur===o)canvas.discardActiveObject();
      else canvas.setActiveObject(o);
    }
    else if(o.selectable!==false&&o.visible)canvas.setActiveObject(o);
