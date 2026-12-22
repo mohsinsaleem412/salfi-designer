@@ -6,6 +6,9 @@ Designed by Hafiz Mohsin Salfi.
 Home: New Design / Online Designs / My Designs + bottom nav with centre +. Editor: centred page on grid workspace, floating top/bottom bars, layers panel, ADD NEW grid, effects, gradient/pattern/blend/skew, text format/spacing/curve, draw/pen, table, backgrounds, canvas settings, align/move, SVG group Ungroup/Break Apart (nested). No AI image/video.
 Fonts: all 127 listed names in font sheet; 24 actual font files bundled from lawful sources (Google Fonts OFL, CRULP, CC BY-SA Mehr with attribution, NooreHidayat EULA) and render-verified; remaining are commercial/personal-use with no redistribution grant — user can upload own font file in-app (Installed). No APK files copied.
 
+## v4 (22 Dec 2026)
+- New Urdu Editor app icon (second icon chosen by Mohsin) in all sizes, favicon, maskable icons; cache v4.
+
 ## v3 (22 Dec 2026)
 Rebuilt after Mohsin rebuke: every visible button genuinely works (automated tap-through test), premium liquid-glass UI (own style, feature placement like reference), home New/Online/My + centre +, ADD NEW 16 items (no Video/Audio/AI), albums with search/categories, text effects, multi-style, curve, layers/pages, table/draw/pen, tools, borders/backgrounds/shapes/special text/logos/PNG elements (own generated), .udxz open/edit/export, SVG ungroup nested. Totally free: no premium/ads/locked features.
 

@@ -1,5 +1,5 @@
 'use strict';
-/* Urdu Editor v3 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
+/* Urdu Editor v4 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
