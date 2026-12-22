@@ -68,3 +68,6 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 - ADD NEW Draw/Tools/Pen Tool icons replaced with clean Lucide (ISC) paintbrush, crossed wrench+hammer, straight pen-tool in box.
 - Added 50 real free fonts (Google Fonts, OFL): 20 Urdu, 10 Arabic (Amiri/Scheherazade Naskh, Aref Ruqaa, Rakkas/Mirza display-cursive, Kufi; closest free Thuluth/Diwani-style faces, existing Katibeh retained), 20 English. Arabic chip added. All Urdu fonts verified to contain Urdu-specific letters.
 - Fast/lazy: fonts load only when their row is near screen or used in design (no loading all fonts), Break Apart libs (opentype/HarfBuzz) load on first use, scripts deferred, service worker precaches shell only; new fonts runtime-cached after first use. Cache v14.
+
+## v18 (22 Dec 2026)
+- ADD NEW Logos icon: clean white flower badge with centre hole on teal tile, like supplied reference; cache v18.

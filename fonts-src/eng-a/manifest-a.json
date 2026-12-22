@@ -1,0 +1,623 @@
+{
+  "task": "Salfi Designer English fonts 1-25 lawful sourcing (eng-a)",
+  "source_list": "~/workspace/your_files/salfi-designer-font-list.txt (ENGLISH FONTS 1-25)",
+  "date": "2026-12-21",
+  "criteria": "Downloaded only where an open/free licence explicitly permits redistribution/embedding (SIL OFL 1.1 or CC0), from Google Fonts/GitHub (google/fonts) or the author's official package. Personal-use, desktop-only, demo, proprietary and ambiguous-licence fonts were not downloaded. Nothing taken from any APK.",
+  "verification": "Each obtained file parsed with fontTools (valid sfnt), name table, weight class, glyph count, cmap Latin A-Z/a-z/0-9 coverage and SHA-256 recorded below.",
+  "summary": {
+    "obtained_items": [
+      2,
+      3,
+      7,
+      15,
+      18,
+      19,
+      24
+    ],
+    "unavailable_items": [
+      1,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      20,
+      21,
+      22,
+      23,
+      25
+    ],
+    "obtained_count": 7,
+    "unavailable_count": 18,
+    "font_files": 10
+  },
+  "items": [
+    {
+      "n": 1,
+      "listed_name": "Coolvetica",
+      "status": "unavailable",
+      "reason": "Free Typodermic desktop licence covers static artwork only; web/app embedding and redistribution of the font file require a paid licence. No OFL/CC0/open release found.",
+      "evidence_url": "https://fontcompass.com/coolvetica-font-free-download"
+    },
+    {
+      "n": 2,
+      "listed_name": "Opensans Extrabold",
+      "status": "obtained",
+      "mapped_family": "Open Sans",
+      "style": "ExtraBold 800",
+      "license": "SIL OFL 1.1",
+      "license_file": "licenses/OFL-opensans.txt",
+      "source": "Google Fonts CSS API (fonts.googleapis.com) -> fonts.gstatic.com static TTF; OFL.txt from github.com/google/fonts",
+      "source_url": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgshZ1y4n.ttf",
+      "files": [
+        {
+          "file": "OpenSans-ExtraBold.ttf",
+          "bytes": 122536,
+          "sha256": "8e325b2fc46c5f9ca4f8d9bde772b0f46fc7cbfbff6bc19c9570d2cd965b0954",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Open Sans ExtraBold",
+          "subfamily": "Regular",
+          "full_name": "Open Sans ExtraBold",
+          "postscript_name": "OpenSans-ExtraBold",
+          "version": "Version 3.003",
+          "weight_class": 800,
+          "fs_type": 0,
+          "glyphs": 1086,
+          "cmap_codepoints": 1010,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "listed_name": "Roboto",
+      "status": "obtained",
+      "mapped_family": "Roboto",
+      "style": "Regular 400 + Bold 700",
+      "license": "SIL OFL 1.1",
+      "license_file": "licenses/OFL-roboto.txt",
+      "source": "Google Fonts CSS API (fonts.googleapis.com) -> fonts.gstatic.com static TTF; OFL.txt from github.com/google/fonts",
+      "source_urls": [
+        "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf",
+        "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf"
+      ],
+      "files": [
+        {
+          "file": "Roboto-Regular.ttf",
+          "bytes": 123720,
+          "sha256": "dece7c71bbe61710787f0839c722c65e87355dd2eb4a823e6b5488121ff81e4b",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Roboto",
+          "subfamily": "Regular",
+          "full_name": "Roboto Regular",
+          "postscript_name": "Roboto-Regular",
+          "version": "Version 3.015; 2026",
+          "weight_class": 400,
+          "fs_type": 0,
+          "glyphs": 1036,
+          "cmap_codepoints": 927,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        },
+        {
+          "file": "Roboto-Bold.ttf",
+          "bytes": 124292,
+          "sha256": "35757eaa996b3359022f47f164a67ee9eac04971af24c5b8fbd4b89e844ff190",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Roboto",
+          "subfamily": "Bold",
+          "full_name": "Roboto Bold",
+          "postscript_name": "Roboto-Bold",
+          "version": "Version 3.015; 2026",
+          "weight_class": 700,
+          "fs_type": 0,
+          "glyphs": 1036,
+          "cmap_codepoints": 927,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "listed_name": "ALPHAWOOD",
+      "status": "unavailable",
+      "reason": "AlphaWood by Claude M. Derieppe is listed free for personal use only; embedding rights restricted, no redistribution licence.",
+      "evidence_url": "https://www.pickafont.com/fonts/Alphawood.html"
+    },
+    {
+      "n": 5,
+      "listed_name": "Arialrounded",
+      "status": "unavailable",
+      "identity": "Arial Rounded MT (Monotype/Microsoft)",
+      "reason": "Proprietary Microsoft/Monotype font; bundled-font terms do not permit redistributing or embedding the file in an app without separate licensing.",
+      "evidence_url": "https://learn.microsoft.com/en-us/answers/questions/5928695/i-want-to-know-if-as-a-company-i-can-use-some-of-t"
+    },
+    {
+      "n": 6,
+      "listed_name": "Beautiful",
+      "status": "unavailable",
+      "reason": "Ambiguous name; the exact-name DaFont release 'Beautiful' by Design Vector10 is a personal-use sample, commercial use requires purchase. No open/redistributable release identified.",
+      "evidence_url": "https://www.dafont.com/beautiful-9.font"
+    },
+    {
+      "n": 7,
+      "listed_name": "BEBAS",
+      "status": "obtained",
+      "mapped_family": "Bebas Neue",
+      "mapping_note": "Bebas Neue is Dharma Type's maintained OFL redesign/successor of the original 2005 Bebas (same proportions, capitals-only); original Bebas has no explicit redistribution licence, so the OFL successor file is supplied instead and must be labelled Bebas Neue, not Bebas.",
+      "style": "Regular 400",
+      "license": "SIL OFL 1.1",
+      "license_file": "licenses/OFL-bebasneue.txt",
+      "source": "Google Fonts CSS API (fonts.googleapis.com) -> fonts.gstatic.com static TTF; OFL.txt from github.com/google/fonts",
+      "source_url": "https://fonts.gstatic.com/s/bebasneue/v16/JTUSjIg69CK48gW7PXooxW4.ttf",
+      "evidence_url": "https://bebasneue.com/",
+      "files": [
+        {
+          "file": "BebasNeue-Regular.ttf",
+          "bytes": 56136,
+          "sha256": "939fea723dad24504f40faadc34eeffadfbbee558754f70c3c736e13786b0ab6",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Bebas Neue",
+          "subfamily": "Regular",
+          "full_name": "Bebas Neue Regular",
+          "postscript_name": "BebasNeue-Regular",
+          "version": "Version 2.000",
+          "weight_class": 400,
+          "fs_type": 0,
+          "glyphs": 497,
+          "cmap_codepoints": 461,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "listed_name": "Befindisa",
+      "status": "unavailable",
+      "reason": "Commercial font (Creative Fabrica); free copies are personal-use only.",
+      "evidence_url": "https://www.whatfontis.com/CF_Befindisa.font"
+    },
+    {
+      "n": 9,
+      "listed_name": "Bernard",
+      "status": "unavailable",
+      "identity": "Bernard MT Condensed (Monotype/Microsoft)",
+      "reason": "Proprietary; supplied with Microsoft Office, not free to share or use as a web/app font.",
+      "evidence_url": "https://dafontfonts.com/bernard-mt-condensed-font/"
+    },
+    {
+      "n": 10,
+      "listed_name": "BIGNOODLE",
+      "status": "unavailable",
+      "identity": "Big Noodle Titling (Sentinel Type)",
+      "reason": "Licence texts conflict: font copyright line allows distribution, but the licence file in the official zip forbids uploading to internet sites without prior written consent, and DaFont tags it personal-use. No unambiguous redistribution right, so excluded.",
+      "evidence_url": "https://dafontonline.com/big-noodle-titling-font-download-free/"
+    },
+    {
+      "n": 11,
+      "listed_name": "Canon",
+      "status": "unavailable",
+      "identity": "Canon by Legba",
+      "reason": "'100% Free'/'Freeware' for use, copyright 'ALL RIGHTS RESERVED', and listings state reselling/redistributing the font files is not permitted; no explicit redistribution licence found.",
+      "evidence_url": "https://vectordad.com/fonts/canon/"
+    },
+    {
+      "n": 12,
+      "listed_name": "CARTOONISH",
+      "status": "unavailable",
+      "identity": "Cartoonish by Vladimir Nikolic",
+      "reason": "Free for personal use only; commercial/app use requires a licence.",
+      "evidence_url": "https://cofonts.com/font/cartoonish-font/"
+    },
+    {
+      "n": 13,
+      "listed_name": "Cassandra",
+      "status": "unavailable",
+      "identity": "Cassandra by Billy Argel (script; the name also matches other fonts)",
+      "reason": "Free version is personal-use only and distribution for gain is prohibited; commercial licence sold by designer.",
+      "evidence_url": "https://www.1001fonts.com/cassandra-personal-use-font.html"
+    },
+    {
+      "n": 14,
+      "listed_name": "Century Gothic",
+      "status": "unavailable",
+      "identity": "Century Gothic (Monotype/Microsoft)",
+      "reason": "Proprietary bundled font; no redistribution/embedding right without separate licensing.",
+      "evidence_url": "https://learn.microsoft.com/en-us/answers/questions/5928695/i-want-to-know-if-as-a-company-i-can-use-some-of-t"
+    },
+    {
+      "n": 15,
+      "listed_name": "Champignon",
+      "status": "obtained",
+      "mapped_family": "Champignon",
+      "style": "Regular (Medium 500)",
+      "license": "SIL OFL 1.1 (Reserved Font Name 'Champignon')",
+      "license_file": "licenses/OFL-champignon.txt",
+      "source": "Author's DaFont package (ClaudeP), zip contained Champignon.otf + license.txt (OFL 1.1) + Alt Swash (not kept)",
+      "source_url": "https://www.dafont.com/champignon.font?psize=l&text=T",
+      "files": [
+        {
+          "file": "Champignon.otf",
+          "bytes": 39708,
+          "sha256": "bb2512a54f9139227aa987a4104752071b94d576ba4acbf1240d17e869a5476b",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Champignon",
+          "subfamily": "Regular",
+          "full_name": "Champignon",
+          "postscript_name": "Champignon",
+          "version": "Version 1.000;PS 001.000;hotconv 1.0.38",
+          "weight_class": 500,
+          "fs_type": 0,
+          "glyphs": 251,
+          "cmap_codepoints": 250,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "listed_name": "Chasing",
+      "status": "unavailable",
+      "identity": "Likely truncated 'Chasing Embers' (identity not certain from name alone)",
+      "reason": "Free DaFont file is a demo, 'Personal and Non-Profit Use Only', lowercase only; full version is paid. Other 'Chasing *' fonts found are likewise personal-use.",
+      "evidence_url": "https://www.dafont.com/chasing-embers.font"
+    },
+    {
+      "n": 17,
+      "listed_name": "COLDNIGHT",
+      "status": "unavailable",
+      "identity": "Coldnight / Cold Night (multiple fonts share this name)",
+      "reason": "Identified releases are personal-use or paid commercial fonts; no open/redistributable release with clear identity found.",
+      "evidence_url": "https://creativemarket.com/typehandstudio/291852026-Coldnight-%E2%80%93-Playful-Fancy-Display"
+    },
+    {
+      "n": 18,
+      "listed_name": "Dancing",
+      "status": "obtained",
+      "mapped_family": "Dancing Script",
+      "mapping_note": "Name in screenshot list appears truncated (cf. Fjalla, Edwardain); mapped to Google Fonts' Dancing Script. Confirm visually against the screenshot before shipping under this name.",
+      "style": "Regular 400 + Bold 700",
+      "license": "SIL OFL 1.1 (Reserved Font Name 'Dancing Script')",
+      "license_file": "licenses/OFL-dancingscript.txt",
+      "source": "Google Fonts CSS API (fonts.googleapis.com) -> fonts.gstatic.com static TTF; OFL.txt from github.com/google/fonts",
+      "source_urls": [
+        "https://fonts.gstatic.com/s/dancingscript/v29/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7BMSoHTQ.ttf",
+        "https://fonts.gstatic.com/s/dancingscript/v29/If2cXTr6YS-zF4S-kcSWSVi_sxjsohD9F50Ruu7B1i0HTQ.ttf"
+      ],
+      "files": [
+        {
+          "file": "DancingScript-Regular.ttf",
+          "bytes": 76340,
+          "sha256": "cbf45d12702db573b174863d83fc137f29ac270240f289aa41942b36032d5201",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Dancing Script",
+          "subfamily": "Regular",
+          "full_name": "Dancing Script Regular",
+          "postscript_name": "DancingScript-Regular",
+          "version": "Version 2.001",
+          "weight_class": 400,
+          "fs_type": 0,
+          "glyphs": 596,
+          "cmap_codepoints": 559,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        },
+        {
+          "file": "DancingScript-Bold.ttf",
+          "bytes": 76596,
+          "sha256": "d2b3a6ce8d91be38a76aa1a1696a9e184140ac5fb5c3aa6a1b8f03dabd9560ee",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Dancing Script",
+          "subfamily": "Bold",
+          "full_name": "Dancing Script Bold",
+          "postscript_name": "DancingScript-Bold",
+          "version": "Version 2.001",
+          "weight_class": 700,
+          "fs_type": 0,
+          "glyphs": 596,
+          "cmap_codepoints": 559,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "listed_name": "Dreamorphans",
+      "status": "obtained",
+      "mapped_family": "Dream Orphans",
+      "style": "Regular + Bold",
+      "license": "CC0 1.0 Universal (public domain dedication)",
+      "license_file": "licenses/CC0-dreamorphans-read-this.html",
+      "source": "Official Typodermic Fonts public-domain page, individual package dream-orphans.zip (read-this.html in package states CC0 terms apply)",
+      "source_url": "https://typodermicfonts.com/public-domain/",
+      "files": [
+        {
+          "file": "DreamOrphans-Regular.otf",
+          "bytes": 44308,
+          "sha256": "c9055e2b6e61a7f0f7e4e0e65052066ff1d47e92ca17d0f347402f617f920af0",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Dream Orphans",
+          "subfamily": "Regular",
+          "full_name": "DreamOrphans-Regular",
+          "postscript_name": "DreamOrphans-Regular",
+          "version": "Version 5.002",
+          "weight_class": 400,
+          "fs_type": 4,
+          "glyphs": 437,
+          "cmap_codepoints": 426,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        },
+        {
+          "file": "DreamOrphans-Bold.otf",
+          "bytes": 44964,
+          "sha256": "a09f83d10fa1ab0a5f0dd0411e1716c9bef57a8e5a7f81ed3c1ddbbdce6a7424",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Dream Orphans",
+          "subfamily": "Bold",
+          "full_name": "DreamOrphans-Bold",
+          "postscript_name": "DreamOrphans-Bold",
+          "version": "Version 5.002",
+          "weight_class": 700,
+          "fs_type": 4,
+          "glyphs": 437,
+          "cmap_codepoints": 426,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "listed_name": "Earcynight",
+      "status": "unavailable",
+      "identity": "Earcy Night by Masanis Studio",
+      "reason": "Personal-use only; commercial use requires contacting the owner. (One aggregator claims OFL but author listings contradict it, so not relied on.)",
+      "evidence_url": "https://www.ffonts.net/Earcy-Night1.font"
+    },
+    {
+      "n": 21,
+      "listed_name": "Edwardain",
+      "status": "unavailable",
+      "identity": "Edwardian Script ITC (truncated name)",
+      "reason": "Proprietary Microsoft/Monotype-ITC bundled font; no redistribution/embedding right without separate licensing.",
+      "evidence_url": "https://learn.microsoft.com/en-us/answers/questions/5928695/i-want-to-know-if-as-a-company-i-can-use-some-of-t"
+    },
+    {
+      "n": 22,
+      "listed_name": "Eurostilebold",
+      "status": "unavailable",
+      "identity": "Eurostile Bold (Monotype/Linotype)",
+      "reason": "Proprietary bundled/commercial font; no redistribution/embedding right without separate licensing.",
+      "evidence_url": "https://learn.microsoft.com/en-us/answers/questions/5928695/i-want-to-know-if-as-a-company-i-can-use-some-of-t"
+    },
+    {
+      "n": 23,
+      "listed_name": "Fiolex",
+      "status": "unavailable",
+      "identity": "Likely Fiolex Girls",
+      "reason": "Free for personal use only; font file cannot be resold or redistributed. (Fiolex Mephisto dingbats are redistributable freeware but are a symbol font, not this text face.)",
+      "evidence_url": "https://cofonts.com/font/fiolex-girls-font/"
+    },
+    {
+      "n": 24,
+      "listed_name": "Fjalla",
+      "status": "obtained",
+      "mapped_family": "Fjalla One",
+      "style": "Regular 400",
+      "license": "SIL OFL 1.1",
+      "license_file": "licenses/OFL-fjallaone.txt",
+      "source": "Google Fonts CSS API (fonts.googleapis.com) -> fonts.gstatic.com static TTF; OFL.txt from github.com/google/fonts",
+      "source_url": "https://fonts.gstatic.com/s/fjallaone/v16/Yq6R-LCAWCX3-6Ky7FAFnOY.ttf",
+      "files": [
+        {
+          "file": "FjallaOne-Regular.ttf",
+          "bytes": 206432,
+          "sha256": "ec886264b469ac0299bbfbf05b6f8310c446b1331bb263f7bc2d7479874692ad",
+          "valid_sfnt": true,
+          "flavor": "sfnt",
+          "family": "Fjalla One",
+          "subfamily": "Regular",
+          "full_name": "Fjalla One Regular",
+          "postscript_name": "FjallaOne-Regular",
+          "version": "Version 1.002; ttfautohint (v1.8.4.7-5d5b);gftools[0.9.25]",
+          "weight_class": 400,
+          "fs_type": 0,
+          "glyphs": 764,
+          "cmap_codepoints": 700,
+          "latin": {
+            "A-Z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "a-z": {
+              "present": 26,
+              "of": 26,
+              "missing": ""
+            },
+            "0-9": {
+              "present": 10,
+              "of": 10,
+              "missing": ""
+            },
+            "sample_AaBbGgQqRr0123": "AaBbGgQqRr0123"
+          }
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "listed_name": "FRESHMAN",
+      "status": "unavailable",
+      "identity": "Freshman by William Boyd",
+      "reason": "'Free of charge'/freeware for use, but listings conflict (personal-use vs commercial) and no explicit right to redistribute/embed the file in an app was found; excluded under the redistribution-evidence rule.",
+      "evidence_url": "https://www.fontspace.com/freshman-font-f9660"
+    }
+  ]
+}

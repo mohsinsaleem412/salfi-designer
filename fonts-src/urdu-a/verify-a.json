@@ -1,0 +1,361 @@
+[
+  {
+    "file": "DroidSansArabic.ttf",
+    "bytes": 35880,
+    "sha256": "73aeb7f633544fd3129cdb1e855b2f55071e10961319670d4459d5e54e103e7f",
+    "magic_hex": "00010000",
+    "flavor": null,
+    "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+    "family": "Droid Sans Arabic",
+    "fullName": "Droid Sans Arabic",
+    "postScript": "DroidSansArabic",
+    "version": "Version 1.01",
+    "license_nameID13": "Licensed under the Apache License, Version 2.0",
+    "glyphCount": 278,
+    "cmapCodepoints": 307,
+    "urdu_present": 38,
+    "urdu_total": 38,
+    "urdu_missing": [],
+    "urdu_specific_present": [
+      "ٹ",
+      "ڈ",
+      "ڑ",
+      "ے",
+      "ھ",
+      "ں",
+      "پ",
+      "چ",
+      "ژ",
+      "گ"
+    ],
+    "render_check_word": "اردو",
+    "render_check": {
+      "ا": {
+        "glyph": "uni0627",
+        "ops": 5,
+        "width": 530
+      },
+      "ر": {
+        "glyph": "uni0631",
+        "ops": 9,
+        "width": 682
+      },
+      "د": {
+        "glyph": "uni062F",
+        "ops": 8,
+        "width": 1001
+      },
+      "و": {
+        "glyph": "uni0648",
+        "ops": 18,
+        "width": 1128
+      }
+    },
+    "tables": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "fpgm",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post",
+      "prep"
+    ]
+  },
+  {
+    "file": "Gulzar-Regular.ttf",
+    "bytes": 963496,
+    "sha256": "246337973ac64e8b70fe611405dcf32a395a8885c4497dc45dbc4975d3ac0831",
+    "magic_hex": "00010000",
+    "flavor": null,
+    "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+    "family": "Gulzar",
+    "fullName": "Gulzar Regular",
+    "postScript": "Gulzar-Regular",
+    "version": "Version 1.000;[7b34f74]; ttfautohint (v1.8.4)",
+    "license_nameID13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL",
+    "glyphCount": 1161,
+    "cmapCodepoints": 414,
+    "urdu_present": 38,
+    "urdu_total": 38,
+    "urdu_missing": [],
+    "urdu_specific_present": [
+      "ٹ",
+      "ڈ",
+      "ڑ",
+      "ے",
+      "ھ",
+      "ں",
+      "پ",
+      "چ",
+      "ژ",
+      "گ"
+    ],
+    "render_check_word": "اردو",
+    "render_check": {
+      "ا": {
+        "glyph": "uni0627",
+        "ops": 7,
+        "width": 209
+      },
+      "ر": {
+        "glyph": "uni0631",
+        "ops": 11,
+        "width": 406
+      },
+      "د": {
+        "glyph": "uni062F",
+        "ops": 12,
+        "width": 373
+      },
+      "و": {
+        "glyph": "uni0648",
+        "ops": 14,
+        "width": 368
+      }
+    },
+    "tables": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "fpgm",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post",
+      "prep"
+    ]
+  },
+  {
+    "file": "HussainiNastaleeq.ttf",
+    "bytes": 326352,
+    "sha256": "169eb10213e0494928f69e2c84a99c0595cb05fcd4976e463759c17b2ac65a8d",
+    "magic_hex": "00010000",
+    "flavor": null,
+    "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+    "family": "Hussaini Nastaleeq",
+    "fullName": "Hussaini Nastaleeq",
+    "postScript": "HussainiNastaleeq",
+    "version": "Version 0.05",
+    "license_nameID13": "Nafees Nastaleeq License Agreement\r\nCopyright (c) 2004 by Center for Research in Urdu Language Processing (CRULP), National University of Computer and Emerging Sciences, Lahore, Pakistan. All Rights Reserved.\r\nPermission is hereby granted, free of charge, to any person obtaining a copy of the font a",
+    "glyphCount": 1112,
+    "cmapCodepoints": 181,
+    "urdu_present": 38,
+    "urdu_total": 38,
+    "urdu_missing": [],
+    "urdu_specific_present": [
+      "ٹ",
+      "ڈ",
+      "ڑ",
+      "ے",
+      "ھ",
+      "ں",
+      "پ",
+      "چ",
+      "ژ",
+      "گ"
+    ],
+    "render_check_word": "اردو",
+    "render_check": {
+      "ا": {
+        "glyph": "uni0627",
+        "ops": 10,
+        "width": 420
+      },
+      "ر": {
+        "glyph": "uni0631",
+        "ops": 10,
+        "width": 575
+      },
+      "د": {
+        "glyph": "uni062F",
+        "ops": 15,
+        "width": 672
+      },
+      "و": {
+        "glyph": "uni0648",
+        "ops": 16,
+        "width": 606
+      }
+    },
+    "tables": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "cvt ",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ]
+  },
+  {
+    "file": "Jomhuria-Regular.ttf",
+    "bytes": 172276,
+    "sha256": "17b4b0453acdaafb940a8be8acccc968713e223e5d03942347f6562ca3b1dec3",
+    "magic_hex": "00010000",
+    "flavor": null,
+    "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+    "family": "Jomhuria",
+    "fullName": "Jomhuria Regular",
+    "postScript": "Jomhuria-Regular",
+    "version": "Version 1.0010 ",
+    "license_nameID13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL",
+    "glyphCount": 2069,
+    "cmapCodepoints": 1000,
+    "urdu_present": 38,
+    "urdu_total": 38,
+    "urdu_missing": [],
+    "urdu_specific_present": [
+      "ٹ",
+      "ڈ",
+      "ڑ",
+      "ے",
+      "ھ",
+      "ں",
+      "پ",
+      "چ",
+      "ژ",
+      "گ"
+    ],
+    "render_check_word": "اردو",
+    "render_check": {
+      "ا": {
+        "glyph": "uni0627",
+        "ops": 8,
+        "width": 576
+      },
+      "ر": {
+        "glyph": "uni0631",
+        "ops": 14,
+        "width": 648
+      },
+      "د": {
+        "glyph": "uni062F",
+        "ops": 13,
+        "width": 942
+      },
+      "و": {
+        "glyph": "uni0648",
+        "ops": 20,
+        "width": 866
+      }
+    },
+    "tables": [
+      "DSIG",
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post",
+      "prep"
+    ]
+  },
+  {
+    "file": "Katibeh-Regular.ttf",
+    "bytes": 189124,
+    "sha256": "334eeadb58eb442734fe7dea87412cbbd8c3fd00294252723aadf19a850cf11f",
+    "magic_hex": "00010000",
+    "flavor": null,
+    "sfntVersion": "'\\x00\\x01\\x00\\x00'",
+    "family": "Katibeh",
+    "fullName": "Katibeh Regular",
+    "postScript": "Katibeh-Regular",
+    "version": "Version 1.0010g",
+    "license_nameID13": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL",
+    "glyphCount": 1480,
+    "cmapCodepoints": 982,
+    "urdu_present": 38,
+    "urdu_total": 38,
+    "urdu_missing": [],
+    "urdu_specific_present": [
+      "ٹ",
+      "ڈ",
+      "ڑ",
+      "ے",
+      "ھ",
+      "ں",
+      "پ",
+      "چ",
+      "ژ",
+      "گ"
+    ],
+    "render_check_word": "اردو",
+    "render_check": {
+      "ا": {
+        "glyph": "uni0627",
+        "ops": 17,
+        "width": 169
+      },
+      "ر": {
+        "glyph": "uni0631",
+        "ops": 16,
+        "width": 299
+      },
+      "د": {
+        "glyph": "uni062F",
+        "ops": 16,
+        "width": 389
+      },
+      "و": {
+        "glyph": "uni0648",
+        "ops": 25,
+        "width": 313
+      }
+    },
+    "tables": [
+      "GDEF",
+      "GPOS",
+      "GSUB",
+      "GlyphOrder",
+      "OS/2",
+      "cmap",
+      "gasp",
+      "glyf",
+      "head",
+      "hhea",
+      "hmtx",
+      "loca",
+      "maxp",
+      "name",
+      "post"
+    ]
+  }
+]
