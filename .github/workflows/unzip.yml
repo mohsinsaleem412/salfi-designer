@@ -1,4 +1,4 @@
-name: Unzip Salfi Designer
+name: Unzip Urdu Editor
 on:
   push:
     branches: [main]
@@ -13,10 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract zip to repository root
         run: |
-          if [ ! -f salfi-designer.zip ]; then echo "No zip found"; exit 0; fi
+          ZIP=""
+          for z in urdu-editor.zip salfi-designer.zip; do
+            if [ -f "$z" ]; then ZIP="$z"; break; fi
+          done
+          if [ -z "$ZIP" ]; then echo "No zip found"; exit 0; fi
           rm -rf _extract
           mkdir -p _extract
-          unzip -o salfi-designer.zip -d _extract
+          unzip -o "$ZIP" -d _extract
           rm -rf _extract/__MACOSX
           shopt -s dotglob nullglob
           entries=(_extract/*)
@@ -25,7 +29,7 @@ jobs:
           else
             cp -a _extract/. .
           fi
-          rm -rf _extract salfi-designer.zip
+          rm -rf _extract "$ZIP"
           ls -la
       - name: Commit extracted files
         run: |
@@ -33,5 +37,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
-          git commit -m "Unzip Salfi Designer [unzipped]"
+          git commit -m "Unzip Urdu Editor [unzipped]"
           git push
