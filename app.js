@@ -654,7 +654,7 @@ const ADD_GLYPHS={
  bg:c=>`<rect x="4" y="4.5" width="16" height="15" rx="2.2" fill="#fff"/><path d="M4 9.2h16" stroke="${c}" stroke-width="1.8"/>`,
  online:c=>`<rect x="3.5" y="4.5" width="17" height="15" rx="2.2" fill="#fff"/><rect x="6" y="7" width="5.4" height="4.6" rx="1" fill="${c}"/><rect x="12.8" y="7" width="5.2" height="2" rx="1" fill="${c}"/><rect x="12.8" y="10.4" width="5.2" height="2" rx="1" fill="${c}"/><rect x="6" y="13.4" width="12" height="3.6" rx="1" fill="${c}"/>`,
  font:()=>`<text x="12" y="16.8" text-anchor="middle" font-family="Roboto,Arial" font-size="11" font-weight="700" fill="#fff">An</text>`};
-const ADD_IMGS={tools:'icons/add-tools.png',pen:'icons/add-pen.png',draw:'icons/add-draw.png'};
+const ADD_IMGS={tools:'icons/add-tools.png?v=16',pen:'icons/add-pen.png',draw:'icons/add-draw.png'};
 const addGlyph=(i,c)=>ADD_IMGS[i]?`<img src="${ADD_IMGS[i]}" alt="" aria-hidden="true">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${(ADD_GLYPHS[i]||ADD_GLYPHS.shapes)(c)}</svg>`;
 function addNewSheet(){
  openSheet('ADD NEW',`<div class="add-grid">${ADD_ITEMS.map(([a,i,l,c])=>`<button class="add-item" data-add="${a}"><span class="add-ic" style="background:${c}">${addGlyph(i,c)}</span>${l}</button>`).join('')}</div>`,el=>{

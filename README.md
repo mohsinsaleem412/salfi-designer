@@ -55,6 +55,9 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 ## v13 (22 Dec 2026)
 - ADD NEW icons corrected per reference screenshot: Draw is a paint brush (handle, ferrule, bristle tip), Tools is crossed wrench + hammer, Special Text tile shows the English word "Special" in calligraphy script (bundled Dancing Script). All other ADD NEW glyphs checked against the screenshot. Cache v13.
 
+## v16 (22 Dec 2026)
+- ADD NEW Tools icon replaced with Mohsin-supplied crossed hammer + wrench icon (white on coloured tile). Cache v16.
+
 ## v15 (22 Dec 2026)
 - ADD NEW Tools / Pen Tool / Draw icons replaced with Mohsin-supplied icons (white on coloured tiles). Cache v15.
 
