@@ -1,5 +1,5 @@
 'use strict';
-/* Urdu Editor v8 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
+/* Urdu Editor v10 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
@@ -8,10 +8,10 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const P={
 home:['M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z','M9.5 21v-6h5v6z'],
 plus:['M12 5v14M5 12h14','M10.8 5h2.4v14h-2.4zM5 10.8h14v2.4H5z'],
-online:['M3.5 5.5A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5zM3.5 8.5h17M6 6.2h.01M8.6 6.2h.01M7 16.5l3.2-3.4 2.4 2.2 2-1.8 2.4 3z','M15.8 10.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+online:['M4 5h16v14H4zM4 8.5h16M6.5 6.7h.01M9.5 6.7h.01M4 16l4.5-4 3 2.6L14 12l6 5'],
 folder:['M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2.3 2.6h7A2.5 2.5 0 0 1 21 10.1V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18','M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
-font:['M4.5 19.5 9 5.5h1.6l4.5 14h-2.5l-1-3.4H8.9l-1 3.4zM9.7 13.8h2.2L10.8 9.4zM16.5 19.5c2.8-.3 4.7-2 4.7-4.4 0-1.9-1.4-3.1-3.2-3.1-1.5 0-2.7.9-3.3 2.3','M18 12.6c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8z'],
-play:['M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z','M10 8.5v7l6-3.5z'],
+font:['M6 19 10.5 5.5h1.2L16.2 19M8 14.5h6.5M17.5 19v-6.5a2.5 2.5 0 0 1 5 0V19'],
+play:['M5 5h14v14H5zM10 9l5 3-5 3z'],
 menu:['M4 7h16M4 12h16M4 17h16','M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z'],
 filter:['M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z'],
  grip:['M4 7h16M4 12h16M4 17h16'],
@@ -31,25 +31,25 @@ eye:['M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z','M12 
 eyeOff:['M3.5 3.5l17 17M10 6.2c.7-.2 1.3-.3 2-.3 6 0 9.5 6.1 9.5 6.1a17 17 0 0 1-2.9 3.4M6.6 7.2C4 9 2.5 12 2.5 12s3.5 6.2 9.5 6.2c1.4 0 2.7-.3 3.9-.8','M12 9.5a2.5 2.5 0 0 1 2.4 3.2L10.7 9a2.5 2.5 0 0 1 1.3.5z'],
 lock:['M6 11h12v9.5H6zM9 11V8a3 3 0 0 1 6 0v3','M12 14a1.8 1.8 0 0 0-1 3.3V19h2v-1.7a1.8 1.8 0 0 0-1-3.3z'],
 unlock:['M6 11h12v9.5H6zM9 11V8a3 3 0 0 1 5.9-.8','M12 14a1.8 1.8 0 0 0-1 3.3V19h2v-1.7a1.8 1.8 0 0 0-1-3.3z'],
-image:['M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 16.5l4.8-4.8 3 3 3-3.2 5.2 5','M15.8 7.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5.5 17.8l3.3-3.3 2.2 2.2-1.3 1.3H5.5z'],
-gallery:['M7 4.5h13.5v13.5H7zM4 8v11.5h13.5M7 15l3.8-3.8 2.6 2.6 2-2 5.1 5.2','M16.8 7.6a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z'],
-stock:['M5 5.5h14v13H5zM5 15.5l4-4 2.6 2.6 2-2 5.4 5.4M12 2.8l.9 1.9 2.1.3-1.5 1.5.4 2.1L12 7.6l-1.9 1 .4-2.1L9 5l2.1-.3z','M12 4.1l.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2z'],
+image:['M4 5h16v14H4zM4 16.5 9 11l3.5 3.5L15 12l5 5M16 8.5h.01'],
+gallery:['M8 8h12v12H8zM4 16V4h12M8 17l3.5-3.5 2.5 2.5 2-2 4 4'],
+stock:['M4 5h16v14H4zM4 16l4.5-4.5 3 3 2.5-2.5 6 6M15.5 8.2h.01'],
 text:['M4.5 6V4h15v2M12 4v15.5M8.5 19.5h7','M10.8 5.5h2.4v14h-2.4z'],
-tools:['M14.6 6.8a4.2 4.2 0 0 1 5.5-4L17.2 5.7l1 2.7 2.7 1a4.2 4.2 0 0 1-5.4 3.9L7.4 21.4a2 2 0 0 1-2.9-2.9zM18.5 3.5l2 2','M15.6 8.2l1.7 1.7-8.6 8.6-1.7-1.7z'],
-border:['M4 4h16v16H4zM7.5 7.5h9v9h-9zM4 4l3.5 3.5M20 4l-3.5 3.5M20 20l-3.5-3.5M4 20l3.5-3.5','M10 10h4v4h-4z'],
-table:['M4 5h16v14H4zM4 9.5h16M4 14.5h16M9.3 5v14M14.7 5v14','M4 5h16v4.5H4z'],
-draw:['M4 20l1.2-4.2L16.8 5.2a2.2 2.2 0 0 1 3 3L9.2 18.8zM14.8 7.2l2 2M4 20l5-.8','M16.9 6.3l1.8 1.8-2.3 2.3-1.8-1.8z'],
-pen:['M19.5 3.5c.8 5.8-3.4 12-9 14.2L6 19.5l1.3-4.5c2.2-5.6 6.4-10 12.2-11.5zM6 19.5 4 21l1.5-2M13.5 8.5h.01M10.5 15.5l3.5-5.5','M13.5 7.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z'],
-logo:['M12 3l7 3.2V12c0 4.6-3 7.4-7 9-4-1.6-7-4.4-7-9V6.2zM15.8 9.2a4.2 4.2 0 1 0 1 4.6 5.2 5.2 0 0 1-1-4.6z','M16.2 7.2l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z'],
-special:['M4 19.5c5.5.8 13-5.5 15-13.5M6.5 14.5c3.5-4.5 7.5-7 12-7.5M17 4l.8 2 2 .8-2 .8L17 9.6l-.8-2-2-.8 2-.8zM7 17.5h.01','M17 5.5l.5 1.2 1.2.5-1.2.5L17 8.9l-.5-1.2-1.2-.5 1.2-.5zM7 16.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z'],
-shapes:['M4 4h9v9H4zM15.5 11.5a4.8 4.8 0 1 0 4.8 4.8 4.8 4.8 0 0 0-4.8-4.8zM8.5 15.5 12 20h-7z','M6 6h5v5H6z'],
-png:['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','M4 4h7v7H4zM13 13h7v7h-7z'],
-bg:['M3.5 5.5A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5zM3.5 17l5-5.5 3.5 3.5 2.5-2.5 6 6','M16.8 6.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+tools:['M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1M16 5v4M10 10v4M18 15v4'],
+border:['M4 4h16v16H4zM7.5 7.5h9v9h-9z'],
+table:['M4 5h16v14H4zM4 10h16M9.5 5v14M15 5v14'],
+draw:['M4.5 19.5l1-3.8L16.5 4.7a2 2 0 0 1 2.8 2.8l-11 11zM14.5 6.7l2.8 2.8'],
+pen:['M12 3.5c2.8 3.4 4.5 7 4.5 10.5L12 20l-4.5-6C7.5 10.5 9.2 6.9 12 3.5zM12 9v6M12 12h.01'],
+logo:['M12 3.5 19 6v6c0 4.3-2.9 7.2-7 8.5C7.9 19.2 5 16.3 5 12V6zM15.5 9a3.8 3.8 0 1 0 1 4.2A4.6 4.6 0 0 1 15.5 9z'],
+special:['M6 19 10.5 6h1L16 19M7.8 14.5h6.4M18.5 4l.7 1.8L21 6.5l-1.8.7-.7 1.8-.7-1.8L16 6.5l1.8-.7z'],
+shapes:['M4.5 4.5h7v7h-7zM16.8 4.5a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4zM8 14.5 12.5 20h-9z'],
+png:['M4.5 4.5h6.5v6.5H4.5zM13 4.5h6.5v6.5H13zM4.5 13h6.5v6.5H4.5zM13 13h6.5v6.5H13z'],
+bg:['M4 5h16v14H4zM4 16.5 9 11l3.5 3.5L15 12l5 5M16 8.5h.01'],
 resize:['M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l5 5M20 4l-5 5M20 20l-5-5M4 20l5-5','M10 10h4v4h-4z'],
 transparent:['M4 4h8v8H4zM12 12h8v8h-8zM12 4h8v8h-8zM4 12h8v8H4z','M4 4h8v8H4zM12 12h8v8h-8z'],
 color:['M12 3.5a8.5 8.5 0 1 0 3.4 16.3c1.4-.3 1.8-1.2 1.5-2.3-.3-1 .3-1.9 1.5-2.2 1.6-.4 2.6-1.5 2.6-3.3A8.5 8.5 0 0 0 12 3.5z','M7.5 9.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM12 6.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM16.5 9.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM8 14.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z'],
 gradient:['M4 5h16v14H4zM4 10h16M4 15h16','M4 5h16v5H4zM4 15h16v4H4z'],
-pattern:['M5 5h4v4H5zM15 5h4v4h-4zM10 10h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z','M5 5h4v4H5zM15 5h4v4h-4zM10 10h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z'],
+pattern:['M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01'],
 skew:['M8 4.5h12L16.5 19.5H4.5zM8 4.5 4.5 19.5M20 4.5l-3.5 15','M10 8h7.2l-1 4H9z'],
 shadow:['M8 8h11v11H8zM4.5 4.5h11v11','M8 8h11v11H8z'],
 opacity:['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17','M12 5a7 7 0 0 1 0 14z'],
@@ -65,8 +65,8 @@ flipH:['M12 3.5v17M8 7 4 12l4 5zM16 7l4 5-4 5z','M8 8.5 5.5 12 8 15.5z'],
 flipV:['M3.5 12h17M7 8l5-4 5 4zM7 16l5 4 5-4z','M8.5 8 12 5.5 15.5 8z'],
 front:['M9 9h11v11H9zM4.5 15.5v-11h11','M9 9h11v11H9z'],
 back2:['M4 4h11v11H4zM9 9v11h11V9','M4 4h11v11H4z'],
-group:['M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z','M4 4h7v7H4zM13 13h7v7h-7z'],
-ungroup:['M3 3h6.5v6.5H3zM14.5 14.5H21V21h-6.5zM14.5 3H21v6.5h-6.5zM3 14.5h6.5V21H3z','M3 3h6.5v6.5H3zM14.5 14.5H21V21h-6.5z'],
+group:['M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6z'],
+ungroup:['M3.5 3.5h6v6h-6zM14.5 14.5h6v6h-6zM14.5 3.5h6v6h-6zM3.5 14.5h6v6h-6z'],
 blend:['M9.5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14.5 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z','M12 9.6a5 5 0 0 1 0 4.8 5 5 0 0 1 0-4.8z'],
 blur:['M6 7h.01M12 5h.01M18 7h.01M5 12h.01M12 12h.01M19 12h.01M6 17h.01M12 19h.01M18 17h.01','M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM6 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM18 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM6 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM18 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'],
 repeat:['M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6z','M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6z'],
@@ -97,15 +97,15 @@ phone:['M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM1
 printer:['M7 8V3.5h10V8M7 17H4.5v-6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17M7 14h10v6.5H7z','M8.5 15.5h7v1.8h-7z'],
 file:['M7 3.5h6.5L18.5 8v12.5h-11.5zM13.5 3.5V8h5','M9.5 12h5v1.8h-5zM9.5 15.5h5v1.8h-5z'],
 chevron:['M6 9.5 12 15.5 18 9.5','M8 10l4 3.8L16 10l1.2 1.3L12 16.2 6.8 11.3z'],
-bevel:['M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7','M12 6.2 17 9l-5 2.8L7 9z'],
-inner:['M5 5h14v14H5zM8.5 8.5h7v7h-7z','M8.5 8.5h7v2h-7z'],
-texture:['M5 5h14v14H5zM5 9c3-2 5 1 8-1s4 1 6 0M5 14c3-2 5 1 8-1s4 1 6 0','M7 7h.01M12 11h.01M17 7h.01M8 16h.01M15 16h.01'],
-glass:['M6 4h12l-1.5 16h-9zM6.8 9h10.4','M9 11h6l-.7 7H9.7z'],
-outline:['M5 19V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13M8 19v-9h8v9','M10 12h4v5h-4z'],
+bevel:['M12 4 20 19H4zM12 9.5 16 17H8z'],
+inner:['M5 5h14v14H5zM8.5 8.5h7v7h-7z'],
+texture:['M5 5h14v14H5zM5 10c2.5-1.8 4.5 1.2 7 0s4.5 1.2 7 0M5 15c2.5-1.8 4.5 1.2 7 0s4.5 1.2 7 0'],
+glass:['M7 4h10l-1.2 16H8.2zM7.6 10h8.8'],
+outline:['M6 19V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12M9.5 19v-8h5v8'],
 glow:['M12 5a5 5 0 0 1 3 9c-.7.5-1 1.2-1 2h-4c0-.8-.3-1.5-1-2a5 5 0 0 1 3-9zM10 19h4M12 2v1.5M4.5 7l1.2 1M19.5 7l-1.2 1','M12 7a3 3 0 0 1 1.8 5.4c-.5.4-.8.9-.8 1.6h-2c0-.7-.3-1.2-.8-1.6A3 3 0 0 1 12 7z'],
-longshadow:['M7 4h8v8H7zM7 12l-3 8h11l-3-8','M7 12h8l3 8H4z'],
+longshadow:['M6 4h9v9H6zM9 13l6 7H6z'],
 reflection:['M5 4h14v8H5zM5 16h14M7 20h10','M5 4h14v8H5z']};
-const ic=(n,cls)=>{const p=P[n]||P.shapes;const d=Array.isArray(p)?p:[p,''];return`<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[1]?`<path class="ic-fill" d="${d[1]}" fill="currentColor" stroke="none"/>`:''}<path d="${d[0]}"/></svg>`};
+const ic=(n,cls)=>{const p=P[n]||P.shapes;const d=Array.isArray(p)?p:[p,''];return`<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d[0]}"/></svg>`};
 /* ---------- state ---------- */
 let canvas,W=540,H=675,zoom=1,history=[],hi=-1,restoring=false,saveTimer,designId=null,designName='My Design',designFolder='Unfiled';
 let pages=[{name:'Page 1',w:540,h:675,bg:'#ffffff',json:null}],pageIdx=0;
@@ -637,7 +637,7 @@ const ADD_ITEMS=[
  ['pen','pen','Pen Tool','#7c3aed'],['logos','logo','Logos','#0a7a5c'],['special','special','Special Text','#0d9488'],['shapes','shapes','Shapes','#0a7a5c'],
  ['png','png','Png Images','#2563eb'],['backgrounds','bg','Backgrounds','#2563eb'],['templates','online','Templates','#065f46'],['fonts','font','Fonts','#c9a227']];
 function addNewSheet(){
- openSheet('ADD NEW',`<div class="add-grid">${ADD_ITEMS.map(([a,i,l,c])=>`<button class="add-item" data-add="${a}"><span class="add-ic" style="background:linear-gradient(145deg,${c},${c}cc)">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
+ openSheet('ADD NEW',`<div class="add-grid">${ADD_ITEMS.map(([a,i,l,c])=>`<button class="add-item" data-add="${a}"><span class="add-ic" style="background:${c}14;color:${c};border:1px solid ${c}2e">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addAction(b.dataset.add));
  });
 }
@@ -1103,17 +1103,17 @@ const EFFECT_CATS=[
  ['inner','Inner Shadow',[['Soft','#6b7280'],['Deep','#111827'],['Gold','#c9a227'],['Green','#065f46']]],
  ['texture','Texture',[['Snow','#f8fafc'],['Grunge','#44403c'],['Noise','#9ca3af'],['Paper','#f5f0e1'],['Rough','#78716c'],['Glitter','#eab308']]],
  ['glass','Glass',[['Clear','#e0f2fe'],['Aqua','#22d3ee'],['Blue Glass','#3b82f6'],['Crystal','#f8fafc'],['Frosted','#e5e7eb'],['Diamond','#a5f3fc']]],
- ['outlines','Outlines',[['Classic','#111827'],['Comic','#facc15'],['Retro','#f97316'],['Rainbow','#22c55e'],['Sunset','#ef4444'],['Neon','#ec4899'],['Candy','#f9a8d4']]],
+ ['outlines','Outlines',[]],
  ['glow','Glow',[['Cyan','#22d3ee'],['Pink','#ec4899'],['Soft White','#ffffff'],['Gold','#eab308']]],
  ['long','Long Shadow',[['Classic','#9ca3af'],['Dark','#374151'],['Gold','#c9a227'],['Green','#065f46']]],
  ['reflection','Reflection',[['Mirror','#9ca3af'],['Soft','#d1d5db'],['Gold','#c9a227']]]];
-const FX_DEFAULTS={style:'inner',technique:'smooth',direction:'up',depth:150,size:8,soften:2,
+const FX_DEFAULTS={style:'inner',technique:'smooth',direction:'up',depth:210,size:10,soften:2,
  angle:120,altitude:30,gloss:'linear',hiColor:'#ffffff',hiOpacity:75,hiMode:'screen',
  shColor:'#000000',shOpacity:55,shMode:'multiply',opacity:100,color:'#c9a227'};
 function fxParams(o,cat,preset){
  const prev=(o._effect&&o._effect.cat===cat)?o._effect.params:{};
  const p=Object.assign({},FX_DEFAULTS,prev);
- if(preset){const col=(EFFECT_CATS.find(c=>c[0]===cat)[2].find(x=>x[0]===preset)||[])[1];
+ if(preset){const col=((EFFECT_CATS.find(c=>c[0]===cat)||[])[2]||[]).find(x=>x[0]===preset)?.[1];
   if(col)p.color=col;
   if(cat==='bevel'){
    if(preset==='Pillow')Object.assign(p,{style:'pillow',technique:'smooth',depth:180,size:12,soften:4});
@@ -1171,11 +1171,24 @@ async function renderEffect(o,cat,p){
    layers.push({dx:sign*lx*size*altF*t*(spread||1),dy:sign*ly*size*altF*t*(spread||1),
     fill:color,opacity:clamp(op*contrast*glossCurve(p.gloss,t)/steps*2.4,0,1),mode,blur,front});}};
  if(cat==='bevel'){
-  o.set({fill:p.color,opacity:p.opacity/100,stroke:'rgba(0,0,0,.28)',strokeWidth:Math.max(.6,size*.12),shadow:null});
-  const spread=p.style==='outer'?1.7:p.style==='pillow'?1.25:p.style==='emboss'?1.1:.8;
-  pushSteps(-1,p.shColor,p.shOpacity/100,p.shMode,false,spread);   /* shadow away from light */
-  pushSteps(1,p.hiColor,(p.hiOpacity/100)*(.4+((p.shine==null?50:p.shine)/100)*1.2),p.hiMode,p.style==='inner'||p.style==='pillow',spread*.8);
-  if(p.style==='stroke'){layers.forEach(l=>{l.stroke=l.fill;l.strokeWidth=size*.7;l.fill='rgba(0,0,0,0)'})}
+  /* Real bevel: gradient face + highlight/shadow EDGE strokes offset toward/away
+     from light (clipped look, no ghost copies of whole glyph). */
+  const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+   r=clamp(Math.round(f>0?r+(255-r)*f:r*(1+f)),0,255);g=clamp(Math.round(f>0?g+(255-g)*f:g*(1+f)),0,255);b=clamp(Math.round(f>0?b+(255-b)*f:b*(1+f)),0,255);
+   return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')};
+  const face=new fabric.Gradient({type:'linear',gradientUnits:'objectBoundingBox',
+   coords:{x1:.5-lx*.5,y1:.5-ly*.5,x2:.5+lx*.5,y2:.5+ly*.5},
+   colorStops:[{offset:0,color:shade(p.color,.45*contrast)},{offset:.45,color:p.color},{offset:1,color:shade(p.color,-.42*contrast)}]});
+  o.set({fill:face,opacity:p.opacity/100,stroke:shade(p.color,-.55),strokeWidth:Math.max(.8,size*.14),paintFirst:'stroke',shadow:new fabric.Shadow({color:'rgba(0,0,0,.35)',blur:size*.9,offsetX:-lx*size*.35,offsetY:-ly*size*.35})});
+  const spread=p.style==='outer'?1.5:p.style==='pillow'?1.15:p.style==='emboss'?1:.75;
+  const edge=(sign,color,op,mode,front)=>{
+   for(let i=steps;i>=1;i--){const t=i/steps;
+    layers.push({dx:sign*lx*size*.55*altF*t*spread,dy:sign*ly*size*.55*altF*t*spread,
+     fill:'rgba(0,0,0,0)',stroke:color,strokeWidth:Math.max(1,size*(.55+.75*t)),
+     opacity:clamp(op*contrast*glossCurve(p.gloss,t)/steps*2.6,0,1),mode,blur:blur*.7,front});}};
+  edge(-1,p.shColor,p.shOpacity/100,p.shMode,false);
+  edge(1,p.hiColor,(p.hiOpacity/100)*(.4+((p.shine==null?50:p.shine)/100)*1.2),p.hiMode,p.style!=='outer');
+  if(p.style==='pillow')edge(-1,p.hiColor,(p.hiOpacity/100)*.5,p.hiMode,true);
  }else if(cat==='inner'){
   o.set({opacity:p.opacity/100,shadow:null});
   pushSteps(-1,p.shColor||'#000000',.8,'multiply',true,.55);
@@ -1231,7 +1244,7 @@ function fxSelect(id,label,opts,val){
 }
 function textEffectsSheet(o,cat){
  if(!cat){
-  openSheet('Text Effects',`<div class="add-grid">${EFFECT_CATS.map(([k,l],i)=>`<button class="add-item" data-ec="${k}"><span class="add-ic" style="background:linear-gradient(145deg,${['#7c3aed,#4c1d95','#334155,#0f172a','#92400e,#78350f','#0891b2,#155e75','#db2777,#831843','#f59e0b,#b45309','#475569,#1e293b','#0d9488,#134e4a'][i]})">${ic({bevel:'bevel',inner:'inner',texture:'texture',glass:'glass',outlines:'outline',glow:'glow',long:'longshadow',reflection:'reflection'}[k]||'effect')}</span>${l}</button>`).join('')}</div>
+  openSheet('Text Effects',`<div class="add-grid">${EFFECT_CATS.map(([k,l],i)=>`<button class="add-item" data-ec="${k}"><span class="add-ic" style=\"background:${['#7c3aed','#334155','#92400e','#0891b2','#db2777','#d97706','#475569','#0d9488'][i]}14;color:${['#7c3aed','#334155','#92400e','#0891b2','#db2777','#d97706','#475569','#0d9488'][i]};border:1px solid ${['#7c3aed','#334155','#92400e','#0891b2','#db2777','#d97706','#475569','#0d9488'][i]}2e\">${ic({bevel:'bevel',inner:'inner',texture:'texture',glass:'glass',outlines:'outline',glow:'glow',long:'longshadow',reflection:'reflection'}[k]||'effect')}</span>${l}</button>`).join('')}</div>
   <button class="menu-item" id="fxNone">${ic('x')}Remove all effects</button>`,el=>{
    el.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>textEffectsSheet(o,b.dataset.ec));
    el.querySelector('#fxNone').onclick=()=>{removeEffects(o);closeSheet();toast('Effects removed')};
@@ -1239,7 +1252,7 @@ function textEffectsSheet(o,cat){
  }
  const def=EFFECT_CATS.find(c=>c[0]===cat);
  let p=fxParams(o,cat,(o._effect&&o._effect.cat===cat)?o._effect.preset:null);
- let preset=(o._effect&&o._effect.cat===cat)?o._effect.preset:def[2][0][0];
+ let preset=(o._effect&&o._effect.cat===cat)?o._effect.preset:(def[2][0]?def[2][0][0]:'');
  const apply=()=>applyEffect(o,cat,preset,Object.assign({},p,{presetName:preset}));
  const bevelUI=cat==='bevel'?`
   <div class="sec-title">STRUCTURE</div>
@@ -1263,7 +1276,7 @@ function textEffectsSheet(o,cat){
   ${sliderRow('fxSoften','Softness',0,20,p.soften,'px')}
   ${sliderRow('fxAngle','Light Angle',0,360,p.angle,'°')}
   <div class="fx-colrow"><label>Effect Colour</label><input type="color" id="fxColor" value="${p.color}"></div>`;
- openSheet(def[1],`<div class="preset-row">${def[2].map(([n,c])=>`<button class="preset ${n===preset?'on':''}" data-preset="${esc(n)}"><span class="pbox" style="background:${c};color:${c==='#ffffff'||c==='#f8fafc'?'#111':'#fff'}">اب</span>${esc(n)}</button>`).join('')}</div>
+ openSheet(def[1],`${def[2].length?`<div class="preset-row">${def[2].map(([n,c])=>`<button class="preset ${n===preset?'on':''}" data-preset="${esc(n)}"><span class="pbox" style="background:${c};color:${c==='#ffffff'||c==='#f8fafc'?'#111':'#fff'}">اب</span>${esc(n)}</button>`).join('')}</div>`:''}
  ${bevelUI}
  ${sliderRow('fxOp','Opacity',20,100,p.opacity,'%')}
  <button class="menu-item" id="fxRemove">${ic('trash')}Remove this effect</button>`,el=>{
@@ -1786,7 +1799,7 @@ function toolsSheet(){
  ${[['eyedrop','color','Eyedropper'],['crop','crop','Crop Image'],['removebg','eraser','Remove BG'],['filters','filter','Image Filters'],
  ['flip','flipH','Flip'],['rotate','rotate','Rotate'],['opacity','opacity','Opacity'],['blend','blend','Blend'],
  ['selectmultiple','group','Select Multiple'],['copyobj','copy','Copy Object'],['pasteobj','paste','Paste'],['convert','image','Convert to Image'],['repeat','repeat','Repeat Pattern'],['grid','grid','Grid Settings'],['align','align','Align']]
- .map(([a,i,l],ix)=>`<button class="add-item" data-tool2="${a}"><span class="add-ic" style="background:linear-gradient(145deg,${['#db2777,#831843','#2563eb,#1e3a8a','#0891b2,#164e63','#7c3aed,#4c1d95','#0d9488,#134e4a','#ea580c,#9a3412','#475569,#1e293b','#c026d3,#701a75','#0a7a5c,#064e3b','#b45309,#78350f','#2563eb,#172554','#334155,#020617','#16a34a,#14532d','#0891b2,#083344','#7c3aed,#2e1065'][ix%15]})">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
+ .map(([a,i,l],ix)=>`<button class="add-item" data-tool2="${a}"><span class="add-ic" style="background:${['#db2777','#2563eb','#0891b2','#7c3aed','#0d9488','#ea580c','#475569','#c026d3','#0a7a5c','#b45309','#2563eb','#334155','#16a34a','#0891b2','#7c3aed'][ix%15]}14;color:${['#db2777','#2563eb','#0891b2','#7c3aed','#0d9488','#ea580c','#475569','#c026d3','#0a7a5c','#b45309','#2563eb','#334155','#16a34a','#0891b2','#7c3aed'][ix%15]};border:1px solid ${['#db2777','#2563eb','#0891b2','#7c3aed','#0d9488','#ea580c','#475569','#c026d3','#0a7a5c','#b45309','#2563eb','#334155','#16a34a','#0891b2','#7c3aed'][ix%15]}2e">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
   el.querySelectorAll('[data-tool2]').forEach(b=>b.onclick=()=>{
    const a=b.dataset.tool2;
    if(a==='eyedrop'){closeSheet();eyedropperMode(c=>{rememberColor(c);if(o)o.set('fill',c),afterChange();toast('Colour: '+c)})}
@@ -2028,7 +2041,7 @@ const HERO=[['new','plus','New Design','New Design','#c9a227'],['online','online
 ['fonts','font','Fonts','Urdu & English Fonts','#7c3aed'],['help','play','Tutorials','Tutorials','#dc2626']];
 function renderHero(){
  $('#heroGrid').innerHTML=HERO.map(([v,i,l,s,c])=>`<button class="hero" data-hero="${v}">
-  <span class="hero-ic" style="background:linear-gradient(145deg,${c},${c}bb)">${ic(i)}</span><b>${l}</b><small>${s}</small></button>`).join('');
+  <span class="hero-ic" style="background:${c}14;color:${c};border:1px solid ${c}2e">${ic(i)}</span><b>${l}</b><small>${s}</small></button>`).join('');
  $$('#heroGrid [data-hero]').forEach(b=>b.onclick=()=>{const v=b.dataset.hero;if(v==='new')newDesignSheet();else showView(v)});
 }
 function renderBottomNav(){

@@ -37,3 +37,8 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 
 ## v9 (22 Dec 2026)
 - Layers panel rebuilt to screenshot arrangement (dark drag header with count, FILTER/LOCK ALL/HIDE ALL/SELECT ALL row, drag-handle thumbnail type lock eye checkbox rows, scroll, drag reorder). Cache v9.
+
+## v10 (22 Dec 2026)
+- Icons redrawn thin clean strokes (1.55), no bold fill overlay, separated shapes; Tools/Shapes/Stock/Gallery/Special/Logo/Pen/Border/Png/Font/Pattern etc recognisable; light tint tiles instead of dark blocks. Reviewed as designer+viewer.
+- Outline presets removed. Bevel & Emboss rebuilt: gradient face + highlight/shadow edge-stroke shading toward/away from light (no ghost glyph copies), stronger defaults, all structure/shading settings live.
+- Home green card: app icon inside, Create New Design box removed (New Design remains in grid/bottom nav), text kept. Cache v10.
