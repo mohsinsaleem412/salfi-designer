@@ -334,7 +334,14 @@ function snapObject(o){
 function onSel(){syncFloatTop();syncToolbar();syncObjTools();if(!$('#layersPanel').hidden)renderLayers()}
 function serialize(){
  return{version:'salfi3',width:W,height:H,background:canvas.backgroundColor||'#ffffff',
-  objects:canvas.getObjects().map(o=>{const j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase']);
+  objects:canvas.getObjects().map(o=>{let j;
+   try{j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase'])}
+   catch(e){/* Pattern-brush strokes hold a canvas pattern fabric cannot serialise;
+     save the path with a plain colour instead of crashing autosave/history. */
+    const f=o.fill,st=o.stroke;
+    if(f&&typeof f==='object'&&'source' in f)o.fill='#065f46';
+    if(st&&typeof st==='object'&&'source' in st)o.stroke='#065f46';
+    try{j=o.toObject(['_name','_effects','_fxId','_fxOf'])}finally{o.fill=f;o.stroke=st}}
    delete j.clipPath;if(['textbox','text','i-text'].includes(j.type))delete j.path;return j})};
 }
 function snapshot(){return JSON.stringify({pages:pages.map((p,i)=>i===pageIdx?{...p,w:W,h:H,bg:canvas.backgroundColor,json:serialize()}:p),pageIdx,name:designName,folder:designFolder})}
@@ -586,13 +593,14 @@ function openSheet(title,html,bind,backFn){
  dh.hidden=sheetMode!=='toppop';
  if(sheetMode==='toppop')makeDraggable(sh,dh);
  $('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;sh.hidden=false;
+ const _bvt=document.querySelector('#bvTrash');if(_bvt&&title!=='Bevel & Emboss')_bvt.hidden=true;
  const bk=$('#sheetBack');bk.innerHTML=ic('back');bk.hidden=!backFn;bk.onclick=backFn||null;
  sheetBackdrop().hidden=!(sheetMode==='modal'||sheetMode==='tall');
  addNewOpen=(title==='ADD NEW');
  if(canvas&&!$('#editor').hidden)syncToolbar();
  $('#sheetBody').scrollTop=0;if(bind)bind($('#sheetBody'));
 }
-function closeSheet(){$('#sheet').hidden=true;sheetBackdrop().hidden=true;sheetStack=[];
+function closeSheet(){const _tr=document.querySelector('#bvTrash');if(_tr)_tr.hidden=true;$('#sheet').hidden=true;sheetBackdrop().hidden=true;sheetStack=[];
  if(addNewOpen){addNewOpen=false;if(canvas&&!$('#editor').hidden)syncToolbar()}
  if(canvas&&canvas.isDrawingMode)stopDraw()}
 $('#sheetClose').onclick=closeSheet;
@@ -611,7 +619,7 @@ function syncToolbar(){
  }else{
   const isGroup=o.type==='group'||o.type==='activeSelection';
   rows=`<div class="tool-row">${toolBtn('delete','trash','Delete')}${toolBtn('resizeobj','resize','Resize')}${toolBtn('border','border','Border')}${toolBtn('shadow','shadow','Shadow')}${toolBtn('duplicate','copy','Duplicate')}${toolBtn('opacity','opacity','Opacity')}${toolBtn('copy','copy','Copy')}${toolBtn('fliph','flipH','Flip H')}</div>
-  <div class="tool-row">${toolBtn('deselect','deselect','DESELECT','deselect')}${isGroup?toolBtn('ungroup','ungroup','Ungroup'):''}${toolBtn('color','color','Colors')}${toolBtn('gradient','gradient','Gradient')}${toolBtn('pattern','pattern','Pattern')}${toolBtn('texteffect','effect','Effects')}${toolBtn('skew','skew','Skew')}${toolBtn('tools','tools','Tools')}${toolBtn('more','more','More')}</div>`;
+  <div class="tool-row">${toolBtn('deselect','deselect','DESELECT','deselect')}${o.type==='group'?toolBtn('ungroup','ungroup','Ungroup'):o.type==='activeSelection'?toolBtn('groupsel','group','Group'):''}${toolBtn('color','color','Colors')}${toolBtn('gradient','gradient','Gradient')}${toolBtn('pattern','pattern','Pattern')}${toolBtn('texteffect','effect','Effects')}${toolBtn('skew','skew','Skew')}${toolBtn('tools','tools','Tools')}${toolBtn('more','more','More')}</div>`;
  }
  bar.innerHTML=rows;
  bar.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>toolAction(b.dataset.tool));
@@ -634,7 +642,7 @@ function toolAction(a){
  gradient:()=>gradientSheet(o),format:()=>formatSheet(o),spacing:()=>spacingSheet(o),curve:()=>curveSheet(o),
  texteffect:()=>textEffectsSheet(o),breaktext:()=>breakApartText(o),multistyle:()=>multiStyleSheet(o),more:()=>objectMenu(o),
  resizeobj:()=>resizeObjSheet(o),border:()=>strokeSheet(o),pattern:()=>patternSheet(o),skew:()=>skewSheet(o),
- fliph:()=>{o.set('flipX',!o.flipX);afterChange()},ungroup:()=>ungroupObject(o,false),
+ fliph:()=>{o.set('flipX',!o.flipX);afterChange()},ungroup:()=>ungroupObject(o,false),groupsel:()=>objectAction('groupsel',o),
  tools:toolsSheet,textbg:()=>colorSheet('Text Background',o.backgroundColor||'#facc15',c=>{o.set('backgroundColor',c);afterChange()})};
  if(map[a])map[a]();
 }
@@ -1030,7 +1038,7 @@ function patternSheet(o){
 }
 /* ---------- text tools ---------- */
 function sliderRow(id,label,min,max,val,unit){return`<div class="slider-row"><label>${label}</label><input type="range" id="${id}" min="${min}" max="${max}" value="${val}"><output id="${id}Out">${val}${unit||''}</output></div>`}
-function bindSlider(el,id,fn,unit){const s=el.querySelector('#'+id);s.oninput=()=>{el.querySelector('#'+id+'Out').textContent=s.value+(unit||'');fn(+s.value)}}
+function bindSlider(el,id,fn,unit){const s=el.querySelector('#'+id);if(!s)return;s.oninput=()=>{const o=el.querySelector('#'+id+'Out');if(o)o.textContent=s.value+(unit||'');fn(+s.value)}}
 function fontSizeSheet(o){
  openSheet('Font Size',`<div class="ratio-row">${[12,16,20,24,32,48,64,96].map(s=>`<button class="chip" data-fs="${s}">${s}</button>`).join('')}</div>
  ${sliderRow('fsRange','Size',8,220,Math.round(o.fontSize||36))}`,el=>{
@@ -1438,6 +1446,7 @@ function textEffectsSheet(o,cat,idx){
  let p=entry?Object.assign({},FX_DEFAULTS,entry.params):fxParams(o,cat,null);
  let preset=entry?entry.preset:(def[2][0]?def[2][0][0]:'');
  const apply=()=>{idx=applyEffect(o,cat,preset,Object.assign({},p,{presetName:preset}),idx)};
+ if(!entry)apply(); /* tapping an effect applies it at once; sliders then adjust it */
  const extra=
   cat==='bevel'?`${sliderRow('fxThick','Thickness',1,30,p.thickness,'px')}${sliderRow('fxOffset','Offset',-20,20,p.offset,'px')}${sliderRow('fxSeg','Segments',2,24,p.segments)}`:
   cat==='glow'||cat==='inner'||cat==='reflection'?sliderRow('fxIntensity','Intensity',0,150,p.intensity,'%'):
@@ -1810,7 +1819,7 @@ function objectMenu(o){
   ['selectmultiple','group','Select Multiple'],['copyobj','copy','Copy Object'],['pasteobj','paste','Paste'],['convert','image','Convert to Image'],['fliph','flipH','Flip Horizontal'],['flipv','flipV','Flip Vertical'],
   ['skew','skew','Skew'],['pivot','pivot','Pivot Point'],['mask','mask','Mask / Clip to Shape'],['shaping','shapes','Shaping — Round Corners'],
   ...(isText(o)?[['break','ungroup','Break Apart — Text to Paths'],['convertshape','path','Convert to Shape']]:[]),
-  ...(isGroup?[['ungroup','ungroup','Ungroup'],['break','ungroup','Break Apart']]:[['groupsel','group','Group (all selected)']]),
+  ...(o.type==='group'?[['ungroup','ungroup','Ungroup'],['break','ungroup','Break Apart']]:[['groupsel','group','Group (all selected)']]),
   ['join','join','Join Paths'],['eraser','eraser','Vector Eraser'],['shapepath','path','Shape Path — Edit Nodes'],
    ...(o._table||/^ٹیبل/.test(o._name||'')?[['edittable','table','Edit Table Cells']]:[]),['convert3d','cube','Convert to 3D'],['front','front','Bring to Front'],['back','back2','Send to Back']];
  openSheet('Object Menu',`<div class="om-top">
@@ -1882,7 +1891,7 @@ function convert3D(o){
  ${sliderRow('d3Depth','Depth',1,30,depth)}${sliderRow('d3Angle','Direction angle',0,360,angle,'°')}
  <div class="fx-colrow"><label>Side colour</label><input type="color" id="d3Side" value="${side}"></div>
  <button class="big-btn" id="d3Apply" style="width:100%">Apply 3D</button>`,el=>{
-  el.querySelectorAll('[data-3dp]').forEach(b=>b.onclick=()=>{preset=b.dataset.d3dp;({depth,angle,side}=presets[preset]);render()});
+  el.querySelectorAll('[data-3dp]').forEach(b=>b.onclick=()=>{preset=b.dataset['3dp'];({depth,angle,side}=presets[preset]);render()});
   bindSlider(el,'d3Depth',v=>depth=v);bindSlider(el,'d3Angle',v=>angle=v,'°');
   el.querySelector('#d3Side').oninput=e=>side=e.target.value;
   el.querySelector('#d3Apply').onclick=()=>{
@@ -2249,6 +2258,9 @@ function toolsSheet(){
    else if(a==='flip'){o.set('flipX',!o.flipX);afterChange()}else if(a==='rotate'){o.rotate(((o.angle||0)+90)%360);afterChange()}
    else if(a==='opacity')opacitySheet(o);else if(a==='blend')blendSheet(o);
    else if(a==='convert')convertToImage(o);else if(a==='repeat')objectAction('repeat',o);
+   else if(a==='selectmultiple'){closeSheet();multiSelectMode()}
+   else if(a==='copyobj')objectAction('copyobj',o);
+   else if(a==='pasteobj')objectAction('pasteobj',o);
   });
  },addNewSheet);
 }
@@ -2265,7 +2277,9 @@ function cropSheet(o){
 function removeBg(o){
  if(o.type!=='image'){toast('Remove BG works on images only');return}
  busy(true,'Removing background…');
- const img=o.getElement(),c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+ const img=o.getElement(),c=document.createElement('canvas');
+ c.width=img.naturalWidth||img.width||0;c.height=img.naturalHeight||img.height||0;
+ if(!c.width||!c.height){busy(false);toast('Could not read this image');return}
  const x=c.getContext('2d');x.drawImage(img,0,0);
  const d=x.getImageData(0,0,c.width,c.height),px=d.data;
  const corners=[[0,0],[c.width-1,0],[0,c.height-1],[c.width-1,c.height-1]].map(([a,b])=>{const i=(b*c.width+a)*4;return[px[i],px[i+1],px[i+2]]});
@@ -2616,7 +2630,7 @@ function renderTemplates(){
  const cats=['All',...new Set(TEMPLATES.map(t=>t.cat))];
  $('#tplCats').innerHTML=cats.map(c=>`<button class="chip ${c===tplCat?'on':''}" data-tcat="${esc(c)}">${esc(c)}</button>`).join('');
  $$('#tplCats [data-tcat]').forEach(b=>b.onclick=()=>{tplCat=b.dataset.tcat;renderTemplates()});
- const list=TEMPLATES.filter(t=>(tplCat==='All'||t.cat===tplCat)&&(!tplQuery||t.name.includes(tplQuery)||t.cat.includes(tplQuery)));
+ const list=TEMPLATES.filter(t=>(tplCat==='All'||t.cat===tplCat)&&(!tplQuery||t.name.toLowerCase().includes(tplQuery.toLowerCase())||t.cat.toLowerCase().includes(tplQuery.toLowerCase())||t.id.includes(tplQuery.toLowerCase())));
  $('#templates').innerHTML=list.map(tplCard).join('');
  $('#tplEmpty').hidden=list.length>0;
  $('#homeTemplates').innerHTML=TEMPLATES.slice(0,6).map(tplCard).join('');
