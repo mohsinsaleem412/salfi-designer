@@ -51,3 +51,6 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 - Google Fonts is now a proper online section (editor font sheet + home Fonts): dedicated "Search Google Fonts online…" box at top of the section, your saved Google Fonts shown first, online results below with count; tap downloads (internet first time) and applies to design text, saved fonts work offline. Existing included fonts kept.
 - Home green banner made smart/small (compact padding, smaller title/icon). Removed the س logo box beside "Urdu Editor" and removed the top Download button next to Open File (Save in editor remains).
 - Cache v12.
+
+## v13 (22 Dec 2026)
+- ADD NEW icons corrected per reference screenshot: Draw is a paint brush (handle, ferrule, bristle tip), Tools is crossed wrench + hammer, Special Text tile shows the English word "Special" in calligraphy script (bundled Dancing Script). All other ADD NEW glyphs checked against the screenshot. Cache v13.
