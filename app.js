@@ -176,7 +176,7 @@ function showHome(){closeSheet();$('#layersPanel').hidden=true;$('#editor').hidd
 function syncFloatTop(){
  const o=sel(),bar=$('#floatTop');
  bar.innerHTML=`<button data-ft="menu" title="مینو">${ic('menu')}</button>`+
- (o?`<button data-ft="layers">${ic('layers')}Layers</button><button data-ft="align">${ic('align')}Align</button><button data-ft="move">${ic('move')}Move</button>`
+ (o?`<button data-ft="layers">${ic('layers')}Layers</button><button data-ft="align">${ic('align')}Align</button><button data-ft="move" class="${sheetMode==='toppop'&&!$('#sheet').hidden?'on':''}">${ic('move')}Move</button>`
    :`<button data-ft="layers">${ic('layers')}Layers</button><button data-ft="pages">${ic('pages')}Pages</button>`)+
  `<span class="spacer"></span><button data-ft="undo" ${hi<=0?'disabled':''} title="Undo">${ic('undo')}Undo</button>
   <button data-ft="redo" ${hi>=history.length-1?'disabled':''} title="Redo">${ic('redo')}Redo</button>
@@ -357,12 +357,31 @@ async function exportUdxz(){
  download(blob,filename);toast('.udxz downloaded: '+filename);
 }
 /* ---------- sheet system ---------- */
+/* Panel placement matches reference video behaviour; own style/icons.
+   popover=ADD NEW floating card+pointer, fullscreen=albums, toppop=Move/Pages under top bar,
+   modal=Add Text/New Design/Table centred card, tall=Object Menu/Fonts, bottom=compact tool panel */
+const SHEET_MODES={'ADD NEW':'popover','Tools':'popover',
+ 'Stock Images':'fullscreen','Logos':'fullscreen','Special Text':'fullscreen','Shapes':'fullscreen',
+ 'Png Images':'fullscreen','Backgrounds':'fullscreen','Templates':'fullscreen','Update All Texts':'fullscreen',
+ 'Move':'toppop','Pages':'toppop',
+ 'Add Text':'modal','Edit Text':'modal','New Design':'modal','Insert Table':'modal',
+ 'Object Menu':'tall','Fonts':'tall','Borders':'borders','Draw':'bar','Pen Tool':'bar','Editing':'bar'};
+let sheetMode='bottom',addNewOpen=false;
+function sheetBackdrop(){let b=$('#sheetBackdrop');if(!b){b=document.createElement('div');b.id='sheetBackdrop';b.hidden=true;
+ b.onclick=()=>closeSheet();document.body.appendChild(b)}return b}
 function openSheet(title,html,bind,backFn){
- $('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;$('#sheet').hidden=false;
+ sheetMode=SHEET_MODES[title]||'bottom';
+ const sh=$('#sheet');sh.className='mode-'+sheetMode;sh.dataset.title=title;
+ $('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;sh.hidden=false;
  const bk=$('#sheetBack');bk.innerHTML=ic('back');bk.hidden=!backFn;bk.onclick=backFn||null;
+ sheetBackdrop().hidden=!(sheetMode==='modal'||sheetMode==='tall');
+ addNewOpen=(title==='ADD NEW');
+ if(canvas&&!$('#editor').hidden)syncToolbar();
  $('#sheetBody').scrollTop=0;if(bind)bind($('#sheetBody'));
 }
-function closeSheet(){$('#sheet').hidden=true;sheetStack=[];if(canvas&&canvas.isDrawingMode)stopDraw()}
+function closeSheet(){$('#sheet').hidden=true;sheetBackdrop().hidden=true;sheetStack=[];
+ if(addNewOpen){addNewOpen=false;if(canvas&&!$('#editor').hidden)syncToolbar()}
+ if(canvas&&canvas.isDrawingMode)stopDraw()}
 $('#sheetClose').onclick=closeSheet;
 function sheetHeadIcons(){$('#sheetClose').innerHTML=ic('x')}
 function addObject(o,msg){canvas.add(o);canvas.setActiveObject(o);o.setCoords();closeSheet();afterChange();if(msg)toast(msg);return o}
@@ -372,7 +391,7 @@ function syncToolbar(){
  const bar=$('#toolbar');if(!canvas)return;const o=sel();
  let rows='';
  if(!o){
-  rows=`<div class="tool-row">${toolBtn('addnew','plus','ADD NEW','addnew')}${toolBtn('resize','resize','Resize Paper')}${toolBtn('transparent','transparent','Transparent BG')}${toolBtn('bgcolor','color','BG Color')}${toolBtn('pagecolors','gradient','Page Colors')}${toolBtn('multiselect','group','Multi-Select')}${toolBtn('updatetexts','text','Update All Texts')}${toolBtn('deleteall','trash','Delete All')}${toolBtn('settings','settings','Settings')}</div>`;
+  rows=`<div class="tool-row">${toolBtn('addnew',addNewOpen?'x':'plus','ADD NEW','addnew'+(addNewOpen?' on':''))}${toolBtn('resize','resize','Resize Paper')}${toolBtn('transparent','transparent','Transparent BG')}${toolBtn('bgcolor','color','BG Color')}${toolBtn('pagecolors','gradient','Page Colors')}${toolBtn('multiselect','group','Multi-Select')}${toolBtn('updatetexts','text','Update All Texts')}${toolBtn('deleteall','trash','Delete All')}${toolBtn('settings','settings','Settings')}</div>`;
  }else if(isText(o)){
   rows=`<div class="tool-row">${toolBtn('delete','trash','Delete')}${toolBtn('size','size','Size')}${toolBtn('stroke','stroke','Stroke')}${toolBtn('shadow','shadow','Shadow')}${toolBtn('duplicate','copy','Duplicate')}${toolBtn('opacity','opacity','Opacity')}</div>
   <div class="tool-row">${toolBtn('deselect','deselect','DESELECT','deselect')}${toolBtn('edittext','edit','Edit')}${toolBtn('font','font','Font')}${toolBtn('color','color','Color')}${toolBtn('gradient','gradient','Gradient')}${toolBtn('format','format','Format')}${toolBtn('spacing','spacing','Spacing')}${toolBtn('curve','curve','Curve')}${toolBtn('texteffect','effect','Text Effect')}${toolBtn('multistyle','special','Multi Style')}${toolBtn('more','more','More')}</div>`;
@@ -388,7 +407,7 @@ function deleteSel(){const o=sel();if(!o)return;if(o.type==='activeSelection'){o
 function duplicateSel(){const o=sel();if(!o)return;o.clone(cl=>{cl.set({left:o.left+26,top:o.top+26});cl._name=nameOf(o)+' copy';canvas.add(cl);canvas.setActiveObject(cl);afterChange()},['_name','_effect'])}
 function toolAction(a){
  const o=sel();
- const map={addnew:addNewSheet,resize:resizePaperSheet,transparent:()=>{canvas.backgroundColor=canvas.backgroundColor?null:'#ffffff';afterChange();toast(canvas.backgroundColor?'Background restored':'Background transparent')},
+ const map={addnew:()=>addNewOpen?closeSheet():addNewSheet(),resize:resizePaperSheet,transparent:()=>{canvas.backgroundColor=canvas.backgroundColor?null:'#ffffff';afterChange();toast(canvas.backgroundColor?'Background restored':'Background transparent')},
  bgcolor:()=>colorSheet('BG Color',canvas.backgroundColor||'#ffffff',c=>{canvas.backgroundColor=c;afterChange()}),
  pagecolors:pageColorsSheet,multiselect:multiSelectMode,updatetexts:updateAllTextsSheet,
  deleteall:()=>confirmModal('Delete everything?','All layers on this page will be deleted.',()=>{canvas.getObjects().slice().forEach(x=>{if(x.selectable!==false)canvas.remove(x)});canvas.discardActiveObject();afterChange();toast('All deleted')}),
@@ -853,8 +872,12 @@ function objectMenu(o){
   ...(isGroup?[['ungroup','ungroup','Ungroup'],['break','ungroup','Break Apart']]:[['groupsel','group','Group (all selected)']]),
   ['join','join','Join Paths'],['eraser','eraser','Vector Eraser'],['shapepath','path','Shape Path — Edit Nodes'],
   ['convert3d','cube','Convert to 3D'],['front','front','Bring to Front'],['back','back2','Send to Back']];
- openSheet('Object Menu',`<div class="row" style="margin-bottom:8px"><button class="pill" id="omDelete">Delete</button><button class="pill" id="omDup">Duplicate</button><button class="pill" id="omOpacity">Opacity</button><button class="pill" id="omBlend">Blend</button></div>
+ openSheet('Object Menu',`<div class="om-top">
+ <button id="omDelete">${ic('trash')}Delete</button><button id="omDup">${ic('copy')}Duplicate</button>
+ <button id="omOpacity">${ic('opacity')}Opacity</button><button id="omBlend">${ic('blend')}Blend</button>
+ <button id="omClose">${ic('x')}Close</button></div>
  <div class="menu-list">${items.map(([a,i,l])=>`<button class="menu-item" data-om="${a}">${ic(i)}${l}</button>`).join('')}</div>`,el=>{
+  el.querySelector('#omClose').onclick=closeSheet;
   el.querySelector('#omDelete').onclick=()=>{closeSheet();deleteSel()};
   el.querySelector('#omDup').onclick=()=>{closeSheet();duplicateSel()};
   el.querySelector('#omOpacity').onclick=()=>opacitySheet(o);
@@ -998,21 +1021,31 @@ function alignSheet(){
 }
 function moveSheet(){
  const o=sel();if(!o){toast('Select an object first');return}
- let step=5;
- openSheet('Move',`<div class="move-pad">
- ${[[-1,-1,'↖'],[0,-1,'↑'],[1,-1,'↗'],[-1,0,'←'],[0,0,'•'],[1,0,'→'],[-1,1,'↙'],[0,1,'↓'],[1,1,'↘']].map(([x,y,l])=>`<button data-mv="${x},${y}" style="font-size:22px">${l}</button>`).join('')}
- </div>
- <div class="row" style="justify-content:center"><button class="pill" id="mvRotL">⟲ گھمائیں</button>
- <button class="pill" id="mvStep">Step: 5</button><button class="pill" id="mvRotR">⟳ گھمائیں</button></div>
- ${sliderRow('mvTop','TOP',-200,1200,Math.round(o.top))}${sliderRow('mvLeft','LEFT',-200,1200,Math.round(o.left))}`,el=>{
-  el.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const[x,y]=b.dataset.mv.split(',').map(Number);
-   o.left+=x*step;o.top+=y*step;o.setCoords();afterChange();moveSheet()});
-  el.querySelector('#mvRotL').onclick=()=>{o.rotate((o.angle||0)-5);afterChange()};
-  el.querySelector('#mvRotR').onclick=()=>{o.rotate((o.angle||0)+5);afterChange()};
-  el.querySelector('#mvStep').onclick=e=>{step=step>=25?1:step*5;e.target.textContent='Step: '+step};
+ let step=5,showSliders=false;
+ const arrows=[[-1,-1,'\u2196'],[0,-1,'\u2191'],[1,-1,'\u2197'],[-1,0,'\u2190'],[0,0,'\u2922'],[1,0,'\u2192'],[-1,1,'\u2199'],[0,1,'\u2193'],[1,1,'\u2198']];
+ const render=()=>openSheet('Move',`<div class="move-grid">
+  ${arrows.map(([x,y,l])=>`<button data-mv="${x},${y}" aria-label="Move ${x},${y}">${l}</button>`).join('')}
+  <button data-mvr="-5" aria-label="Rotate left">\u27f2</button>
+  <button id="mvSliders" aria-label="Position sliders">${ic('settings')}</button>
+  <button data-mvr="5" aria-label="Rotate right">\u27f3</button></div>
+  <div class="move-step"><span>Step</span>${[1,5,10,25].map(s=>`<button class="chip ${s===step?'on':''}" data-step="${s}">${s}</button>`).join('')}</div>
+  <div id="mvSliderBox" ${showSliders?'':'hidden'}>${sliderRow('mvTop','TOP',-200,Math.max(600,H),Math.round(o.top))}${sliderRow('mvLeft','LEFT',-200,Math.max(600,W),Math.round(o.left))}</div>`,el=>{
+  const nudge=(x,y)=>{if(x===0&&y===0){centerObj(o)}else{o.left+=x*step;o.top+=y*step}o.setCoords();afterChange();
+   const t=el.querySelector('#mvTop'),l=el.querySelector('#mvLeft');
+   if(t){t.value=Math.round(o.top);t.nextElementSibling.textContent=Math.round(o.top)}
+   if(l){l.value=Math.round(o.left);l.nextElementSibling.textContent=Math.round(o.left)}};
+  el.querySelectorAll('[data-mv]').forEach(b=>{const[x,y]=b.dataset.mv.split(',').map(Number);let timer=null,rep=null;
+   const stop=()=>{clearTimeout(timer);clearInterval(rep);timer=rep=null};
+   b.addEventListener('pointerdown',e=>{e.preventDefault();nudge(x,y);
+    timer=setTimeout(()=>{rep=setInterval(()=>nudge(x,y),90)},380)});
+   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));});
+  el.querySelectorAll('[data-mvr]').forEach(b=>b.onclick=()=>{o.rotate((o.angle||0)+ +b.dataset.mvr);o.setCoords();afterChange()});
+  el.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{step=+b.dataset.step;render()});
+  el.querySelector('#mvSliders').onclick=()=>{showSliders=!showSliders;render()};
   bindSlider(el,'mvTop',v=>{o.top=v;o.setCoords();afterChange()});
   bindSlider(el,'mvLeft',v=>{o.left=v;o.setCoords();afterChange()});
  });
+ render();
 }
 /* ---------- layers panel ---------- */
 let layerQuery='';
