@@ -1171,22 +1171,22 @@ const EFFECT_CATS=[
  ['glow','Glow',[['Cyan','#22d3ee'],['Pink','#ec4899'],['Soft White','#ffffff'],['Gold','#eab308']]],
  ['long','Long Shadow',[['Classic','#9ca3af'],['Dark','#374151'],['Gold','#c9a227'],['Green','#065f46']]],
  ['reflection','Reflection',[['Mirror','#9ca3af'],['Soft','#d1d5db'],['Gold','#c9a227']]]];
-const FX_DEFAULTS={style:'inner',technique:'smooth',direction:'up',depth:210,size:10,soften:2,
- angle:120,altitude:30,gloss:'linear',hiColor:'#ffffff',hiOpacity:75,hiMode:'screen',
- shColor:'#000000',shOpacity:55,shMode:'multiply',opacity:100,color:'#c9a227',thickness:10,offset:0,segments:8,intensity:60,length:70,longOpacity:50,texKind:'diamonds',strength:60,shine:50};
+const FX_DEFAULTS={style:'inner',technique:'smooth',direction:'up',depth:100,size:32,soften:0,
+ angle:120,altitude:58,gloss:'linear',hiColor:'#ffffff',hiOpacity:75,hiMode:'screen',
+ shColor:'#000000',shOpacity:55,shMode:'multiply',opacity:100,color:'#c9a227',thickness:10,offset:0,segments:8,intensity:60,length:70,longOpacity:50,texKind:'diamonds',strength:60,shine:14};
 function fxParams(o,cat,preset){
  const ent=(o._effects||[]).find(e=>e.cat===cat);const prev=ent?ent.params:((o._effect&&o._effect.cat===cat)?o._effect.params:{});
  const p=Object.assign({},FX_DEFAULTS,prev);
  if(preset){const col=((EFFECT_CATS.find(c=>c[0]===cat)||[])[2]||[]).find(x=>x[0]===preset)?.[1];
   if(col)p.color=col;
   if(cat==='bevel'){
-   if(preset==='Pillow')Object.assign(p,{style:'pillow',technique:'smooth',depth:180,size:12,soften:4});
-   if(preset==='Chisel')Object.assign(p,{style:'inner',technique:'chisel-hard',depth:220,size:7,soften:0});
-   if(preset==='Carved')Object.assign(p,{style:'inner',technique:'chisel-soft',depth:200,size:9,soften:1,direction:'down'});
-   if(preset==='Gold')Object.assign(p,{style:'inner',technique:'smooth',depth:200,size:10,soften:2,hiColor:'#fff7d6',shColor:'#5c4300'});
-   if(preset==='Pillow Soft')Object.assign(p,{style:'pillow',technique:'smooth',depth:130,size:14,soften:6});
-   if(preset==='Glass')Object.assign(p,{style:'inner',technique:'smooth',depth:160,size:11,soften:3,hiOpacity:95,shOpacity:30});
-   if(preset==='Metal')Object.assign(p,{style:'inner',technique:'chisel-hard',depth:260,size:8,soften:1,gloss:'double',hiOpacity:95,shOpacity:75});
+   if(preset==='Pillow')Object.assign(p,{style:'pillow',technique:100,depth:70,size:30,soften:10,altitude:55,shine:10});
+   if(preset==='Chisel')Object.assign(p,{style:'inner',technique:0,depth:100,size:32,soften:0,altitude:58,shine:14});
+   if(preset==='Carved')Object.assign(p,{style:'inner',technique:35,depth:90,size:26,soften:4,direction:'down',altitude:40,shine:8});
+   if(preset==='Gold')Object.assign(p,{style:'inner',technique:80,depth:90,size:26,soften:4,altitude:52,shine:45,hiColor:'#ffe896',shColor:'#623e0c'});
+   if(preset==='Pillow Soft')Object.assign(p,{style:'pillow',technique:100,depth:55,size:34,soften:20,altitude:55,shine:10});
+   if(preset==='Glass')Object.assign(p,{style:'inner',technique:85,depth:75,size:24,soften:10,altitude:58,shine:60,hiOpacity:95,shOpacity:35});
+   if(preset==='Metal')Object.assign(p,{style:'inner',technique:15,depth:100,size:26,soften:5,altitude:55,shine:70,gloss:'double',hiOpacity:95,shOpacity:75});
   }}
  return p;
 }
@@ -1204,10 +1204,96 @@ function fxRemoveCompanions(o){
 function syncFxCompanions(o){
  if(!o||!o._fxId||!canvas)return;
  canvas.getObjects().filter(x=>x._fxOf===o._fxId).forEach(x=>{
-  x.set({left:o.left+(x._fxDx||0),top:o.top+(x._fxDy||0),angle:o.angle,scaleX:o.scaleX,scaleY:o.scaleY,flipX:o.flipX,flipY:o.flipY});
+  x.set({angle:o.angle,scaleX:(x._fxScaleX!=null?x._fxScaleX*(o.scaleX/(x._fxBaseScaleX||o.scaleX||1)):o.scaleX),
+   scaleY:(x._fxScaleY!=null?x._fxScaleY*(o.scaleY/(x._fxBaseScaleY||o.scaleY||1)):o.scaleY),flipX:o.flipX,flipY:o.flipY});
+  if(x._fxCx!=null){const c=o.getCenterPoint(),a=(o.angle||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
+   const fx=o.flipX?-1:1,fy=o.flipY?-1:1,ox=x._fxCx*fx,oy=x._fxCy*fy;
+   x.setPositionByOrigin(new fabric.Point(c.x+ox*cos-oy*sin,c.y+ox*sin+oy*cos),'center','center');
+  }else x.set({left:o.left+(x._fxDx||0),top:o.top+(x._fxDy||0)});
   x.setCoords()});
 }
-let fxTimer=null;
+/* Bevel & Emboss engine (APK behaviour, own implementation): the APK runs a
+   Fabric Image filter (Embossed.applyTo2d) on the object's raster: alpha ->
+   blurred heightmap -> surface normals -> light (angle/elevation) shading
+   INSIDE the shape only. No offset copy, no drop shadow behind the shape.
+   We do the same: rasterise the object (text, PNG image, path, group),
+   build height from alpha, shade the bevel band, lay it exactly over the
+   object (dx=dy=0, clipped by the object's own alpha). */
+function hexRgb(hex){const n=parseInt(String(hex||'#ffffff').replace('#',''),16);
+ return isNaN(n)?[255,255,255]:[(n>>16)&255,(n>>8)&255,n&255]}
+function bevelOverlay(o,p){
+ const clone=o;
+ const sw=Math.max(10,clone.getScaledWidth()),sh=Math.max(10,clone.getScaledHeight());
+ const k=clamp(1000/Math.max(sw,sh),1,4);
+ const el=clone.toCanvasElement({multiplier:k,withoutTransform:true});
+ const W=el.width,H=el.height;if(!W||!H)return null;
+ const src=el.getContext('2d').getImageData(0,0,W,H).data;
+ let alpha=new Float32Array(W*H);
+ for(let i=0;i<W*H;i++)alpha[i]=src[i*4+3]/255;
+ /* heightmap: blur alpha by bevel size (design px -> raster px) */
+ let radius=Math.max(1,Math.round((p.size||32)*.35*k*(p.style==='pillow'?1.25:1)));
+ /* cap bevel band to stroke width (thin Nastaliq text must not turn black) */
+ {let area=0,per=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=alpha[y*W+x]>.5;if(a)area++;
+   if(a!==((x+1<W?alpha[y*W+x+1]:0)>.5))per++;if(a!==((y+1<H?alpha[(y+1)*W+x]:0)>.5))per++}
+  if(per>0){const strokePx=2*area/per;radius=Math.max(1,Math.min(radius,Math.round(strokePx*.55)))} }
+ const blurPass=(inp,r)=>{
+  const tmp=new Float32Array(W*H),out=new Float32Array(W*H);
+  for(let y=0;y<H;y++){let acc=0;const row=y*W;
+   for(let x=-r;x<=r;x++)acc+=inp[row+clamp(x,0,W-1)];
+   for(let x=0;x<W;x++){tmp[row+x]=acc/(2*r+1);
+    acc+=inp[row+clamp(x+r+1,0,W-1)]-inp[row+clamp(x-r,0,W-1)]}}
+  for(let x=0;x<W;x++){let acc=0;
+   for(let y=-r;y<=r;y++)acc+=tmp[clamp(y,0,H-1)*W+x];
+   for(let y=0;y<H;y++){out[y*W+x]=acc/(2*r+1);
+    acc+=tmp[clamp(y+r+1,0,H-1)*W+x]-tmp[clamp(y-r,0,H-1)*W+x]}}
+  return out};
+ let hgt=blurPass(alpha,radius);hgt=blurPass(hgt,Math.max(1,(radius>>1)+Math.round((p.soften||0)*.25*k)));
+ const tech=typeof p.technique==='number'?(p.technique<33?'chisel-hard':p.technique<70?'chisel-soft':'smooth'):(p.technique||'smooth');
+ for(let i=0;i<W*H;i++){let v=clamp(hgt[i],0,1);
+  hgt[i]=tech==='chisel-hard'?Math.pow(v,.32):tech==='chisel-soft'?Math.pow(v,.55):Math.sqrt(v)}
+ /* light */
+ const rad=(p.angle==null?120:p.angle)*Math.PI/180;
+ let lx=Math.cos(rad),ly=-Math.sin(rad);
+ if(p.direction==='down'){lx=-lx;ly=-ly}
+ const elev=clamp(p.altitude==null?45:p.altitude,5,90)*Math.PI/180;
+ const lz=Math.sin(elev),lh=Math.cos(elev);lx*=lh;ly*=lh;
+ const depthF=clamp((p.depth==null?100:p.depth)/100,.1,2.6);
+ const hiC=hexRgb(p.hiColor||'#ffffff'),shC=hexRgb(p.shColor||'#000000');
+ const hiOp=clamp((p.hiOpacity==null?80:p.hiOpacity)/100,0,1);
+ const shOp=clamp((p.shOpacity==null?75:p.shOpacity)/100,0,1);
+ const shine=.5+((p.shine==null?50:p.shine)/100);
+ const out=document.createElement('canvas');out.width=W;out.height=H;
+ const octx=out.getContext('2d'),img=octx.createImageData(W,H),d=img.data;
+ const strength=radius*2.2*depthF;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=y*W+x,a=alpha[i];if(a<.02)continue;
+  const xl=hgt[y*W+Math.max(0,x-1)],xr=hgt[y*W+Math.min(W-1,x+1)];
+  const yu=hgt[Math.max(0,y-1)*W+x],yd=hgt[Math.min(H-1,y+1)*W+x];
+  let nx=-(xr-xl)*strength,ny=-(yd-yu)*strength,nz=1;
+  const nl=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=nl;ny/=nl;nz/=nl;
+  const diff=nx*lx+ny*ly+nz*lz;           /* 0..1, flat interior = lz */
+  const band=clamp(4*hgt[i]*(1-hgt[i]),0,1); /* bevel band only */
+  const gloss=Math.pow(Math.max(0,diff),6)*((p.gloss==null?25:p.gloss)/100)*shine;
+  let r,g,b,al;
+  const delta=diff-lz;
+  if(delta>=0){r=hiC[0];g=hiC[1];b=hiC[2];
+   al=clamp((delta*2.4*hiOp+gloss)*band,0,1)}
+  else{r=shC[0];g=shC[1];b=shC[2];
+   al=clamp(-delta*2.4*shOp*band,0,1)}
+  const j=i*4;d[j]=r;d[j+1]=g;d[j+2]=b;d[j+3]=Math.round(255*al*a);
+ }
+ octx.putImageData(img,0,0);
+ const im=new fabric.Image(out);
+ /* raster maps to clone scaled size; centre offset 0 (exact overlay) */
+ im.set({selectable:false,evented:false,opacity:clamp((p.opacity==null?100:p.opacity)/100,0,1)});
+ im._fxOf=o._fxId;im._fxDx=0;im._fxDy=0;im._fxCx=0;im._fxCy=0;
+ im._fxScaleX=(sw/W);im._fxScaleY=(sh/H);
+ im._fxBaseScaleX=o.scaleX||1;im._fxBaseScaleY=o.scaleY||1;
+ im.set({scaleX:im._fxScaleX,scaleY:im._fxScaleY,angle:o.angle||0,flipX:o.flipX,flipY:o.flipY});
+ im._name='Effect';
+ return im;
+}
+const fxTimers=new Map();
 function fxStack(o){if(!o._effects){o._effects=o._effect?[{cat:o._effect.cat,preset:o._effect.preset||'',params:o._effect.params||{},enabled:true}]:[]}return o._effects}
 function applyEffect(o,cat,preset,params,idx){
  const p=params||fxParams(o,cat,preset);
@@ -1217,8 +1303,8 @@ function applyEffect(o,cat,preset,params,idx){
  o._effect=stack[stack.length-1];
  if(!o._fxId)o._fxId=uid();
  if(!o._fxBase)o._fxBase={fill:typeof o.fill==='string'?o.fill:null,stroke:o.stroke||null,strokeWidth:o.strokeWidth||0,opacity:o.opacity==null?1:o.opacity};
- clearTimeout(fxTimer);
- fxTimer=setTimeout(()=>renderEffects(o),60);
+ clearTimeout(fxTimers.get(o._fxId));
+ fxTimers.set(o._fxId,setTimeout(()=>renderEffects(o),60));
  return idx;
 }
 async function renderEffects(o){
@@ -1256,24 +1342,17 @@ async function renderEffect(o,cat,p,keep){
    layers.push({dx:sign*lx*size*altF*t*(spread||1),dy:sign*ly*size*altF*t*(spread||1),
     fill:color,opacity:clamp(op*contrast*glossCurve(p.gloss,t)/steps*2.4,0,1),mode,blur,front});}};
  if(cat==='bevel'){
-  /* Real bevel: gradient face + highlight/shadow EDGE strokes offset toward/away
-     from light (clipped look, no ghost copies of whole glyph). */
-  const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-   r=clamp(Math.round(f>0?r+(255-r)*f:r*(1+f)),0,255);g=clamp(Math.round(f>0?g+(255-g)*f:g*(1+f)),0,255);b=clamp(Math.round(f>0?b+(255-b)*f:b*(1+f)),0,255);
-   return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('')};
-  const face=new fabric.Gradient({type:'linear',gradientUnits:'objectBoundingBox',
-   coords:{x1:.5-lx*.5,y1:.5-ly*.5,x2:.5+lx*.5,y2:.5+ly*.5},
-   colorStops:[{offset:0,color:shade(p.color,.45*contrast)},{offset:.45,color:p.color},{offset:1,color:shade(p.color,-.42*contrast)}]});
-  o.set({fill:face,opacity:p.opacity/100,stroke:shade(p.color,-.55),strokeWidth:Math.max(.8,size*.14),paintFirst:'stroke',shadow:new fabric.Shadow({color:'rgba(0,0,0,.35)',blur:size*.9,offsetX:-lx*size*.35,offsetY:-ly*size*.35})});
-  const spread=(p.style==='outer'?1.5:p.style==='pillow'?1.15:p.style==='emboss'?1:.75)*((p.thickness||10)/10);
-  const edge=(sign,color,op,mode,front)=>{
-   for(let i=steps;i>=1;i--){const t=i/steps;
-    layers.push({dx:sign*lx*size*.55*altF*t*spread+lx*(p.offset||0),dy:sign*ly*size*.55*altF*t*spread+ly*(p.offset||0),
-     fill:'rgba(0,0,0,0)',stroke:color,strokeWidth:Math.max(1,size*(.55+.75*t)),
-     opacity:clamp(op*contrast*glossCurve(p.gloss,t)/steps*2.6,0,1),mode,blur:blur*.7,front});}};
-  edge(-1,p.shColor,p.shOpacity/100,p.shMode,false);
-  edge(1,p.hiColor,(p.hiOpacity/100)*(.4+((p.shine==null?50:p.shine)/100)*1.2),p.hiMode,p.style!=='outer');
-  if(p.style==='pillow')edge(-1,p.hiColor,(p.hiOpacity/100)*.5,p.hiMode,true);
+  /* Heightmap bevel inside the shape (text + PNG alike). Face colour is
+     kept (APK colourMode auto); only Gold/Metal presets recolour TEXT.
+     No shadow, no offset ghost copy behind the shape. */
+  const isImg=o.type==='image';
+  if(!isImg&&(p.presetName==='Gold'||p.presetName==='Metal'))
+   o.set({fill:p.color,opacity:p.opacity/100,shadow:null});
+  else o.set({opacity:p.opacity/100,shadow:null});
+  const ov=bevelOverlay(o,p);
+  if(ov){canvas.add(ov);syncFxCompanions(o);canvas.bringToFront(ov)}
+  if(sel()!==o)canvas.setActiveObject(o);
+  afterChange();return;
  }else if(cat==='inner'){
   o.set({opacity:p.opacity/100,shadow:null});
   pushSteps(-1,p.shColor||'#000000',.8*((p.intensity==null?60:p.intensity)/60),'multiply',true,.55);
@@ -1364,39 +1443,36 @@ function textEffectsSheet(o,cat,idx){
   cat==='glow'||cat==='inner'||cat==='reflection'?sliderRow('fxIntensity','Intensity',0,150,p.intensity,'%'):
   cat==='long'?`${sliderRow('fxLength','Length',5,220,p.length,'px')}${sliderRow('fxLongOp','Shadow Opacity',0,100,p.longOpacity,'%')}`:
   cat==='texture'?`${fxSelect('fxTexKind','Texture',[['diamonds','Diamonds'],['dots','Dots / Noise'],['stars','Stars / Glitter'],['stripes','Stripes'],['cross','Crosshatch']],p.texKind)}${sliderRow('fxStrength','Strength',0,150,p.strength,'%')}`:'';
+ const bvSlider=(id,label,min,max,val)=>`<div class="bv-cell"><div class="bv-lab"><span>${label}</span><output id="${id}Out">${Math.round(val)}</output></div><input type="range" id="${id}" min="${min}" max="${max}" value="${Math.round(val)}"></div>`;
+ const techVal=typeof p.technique==='number'?p.technique:(p.technique==='chisel-hard'?0:p.technique==='chisel-soft'?40:100);
  const bevelUI=cat==='bevel'?`
-  <div class="sec-title">STRUCTURE</div>
-  ${fxSelect('fxStyle','Style',[['inner','Inner Bevel'],['outer','Outer Bevel'],['emboss','Emboss'],['pillow','Pillow Emboss'],['stroke','Stroke Emboss']],p.style)}
-  ${fxSelect('fxTech','Technique',[['smooth','Smooth'],['chisel-hard','Chisel Hard'],['chisel-soft','Chisel Soft']],p.technique)}
-  ${fxSelect('fxDir','Direction',[['up','Up — raised'],['down','Down — carved']],p.direction)}
-  ${sliderRow('fxDepth','Depth',0,400,p.depth,'%')}
-  ${sliderRow('fxSize','Size',1,30,p.size,'px')}
-  ${sliderRow('fxSoften','Soften',0,16,p.soften,'px')}
-  <div class="sec-title">SHADING</div>
-  ${sunDial(p.angle)}
-  ${sliderRow('fxAngle','Angle',0,360,p.angle,'°')}
-  ${sliderRow('fxAlt','Altitude',0,90,p.altitude,'°')}
-  ${fxSelect('fxGloss','Gloss Contour',[['linear','Linear'],['cone','Cone'],['cove','Cove'],['ring','Ring'],['double','Double Wave']],p.gloss)}
-  <div class="fx-colrow"><label>Highlight</label><input type="color" id="fxHiColor" value="${p.hiColor}">
-   <select id="fxHiMode">${['screen','overlay','soft-light','normal'].map(m=>`<option ${m===p.hiMode?'selected':''}>${m}</option>`).join('')}</select></div>
-  ${sliderRow('fxHiOp','Highlight Opacity',0,100,p.hiOpacity,'%')}
-  <div class="fx-colrow"><label>Shadow</label><input type="color" id="fxShColor" value="${p.shColor}">
-   <select id="fxShMode">${['multiply','overlay','soft-light','normal'].map(m=>`<option ${m===p.shMode?'selected':''}>${m}</option>`).join('')}</select></div>
-  ${sliderRow('fxShOp','Shadow Opacity',0,100,p.shOpacity,'%')}${sliderRow('fxShine','Shine',0,100,p.shine==null?50:p.shine,'%')}`:`
+  <div class="bv-presets">${def[2].map(([n,c])=>`<button class="bv-preset ${n===preset?'on':''}" data-preset="${esc(n)}"><span class="bv-pbox" style="background:linear-gradient(145deg,#ffffff,${c} 55%,${c})"></span>${esc(n)}</button>`).join('')}</div>
+  <div class="bv-row4">
+   <button class="bv-tool" id="bvStyle"><span class="bv-ic">${ic('bevel')}</span>${p.style==='pillow'?'Pillow':p.style==='emboss'?'Emboss':'Bevel'}</button>
+   <button class="bv-tool" id="bvLight"><span class="bv-dial" id="fxSun"><span class="sun-dot" style="left:${50+38*Math.cos(p.angle*Math.PI/180)}%;top:${50-38*Math.sin(p.angle*Math.PI/180)}%"></span></span><span id="bvLightLab">Light · ${Math.round(p.angle)}°</span></button>
+   <label class="bv-tool"><span class="bv-circle" style="background:${p.hiColor}"><input type="color" id="fxHiColor" value="${p.hiColor}"></span>Highlight</label>
+   <label class="bv-tool"><span class="bv-circle" style="background:${p.shColor}"><input type="color" id="fxShColor" value="${p.shColor}"></span>Shadow</label>
+  </div>
+  <div class="bv-grid">
+   ${bvSlider('fxDepth','DEPTH',0,200,p.depth)}${bvSlider('fxSize','SIZE',0,64,p.size)}
+   <div class="bv-cell"><div class="bv-lab bv-tech"><span>CHISEL HARD</span><span class="bv-tech-mid">TECHNIQUE</span><span class="bv-dim">Smooth</span></div><input type="range" id="fxTechRange" min="0" max="100" value="${techVal}"></div>
+   ${bvSlider('fxSoften','SOFTEN',0,50,p.soften||0)}
+   ${bvSlider('fxAlt','ELEVATION',0,90,p.altitude)}${bvSlider('fxShine','SHINE',0,100,p.shine==null?14:p.shine)}
+  </div>`:`
   ${sliderRow('fxSize','Size / Depth',1,30,p.size,'px')}
   ${sliderRow('fxSoften','Softness',0,20,p.soften,'px')}
   ${sunDial(p.angle)}
   ${sliderRow('fxAngle','Light Angle',0,360,p.angle,'°')}
   <div class="fx-colrow"><label>Effect Colour</label><input type="color" id="fxColor" value="${p.color}"></div>`;
- openSheet(def[1],`${def[2].length?`<div class="preset-row">${def[2].map(([n,c])=>`<button class="preset ${n===preset?'on':''}" data-preset="${esc(n)}"><span class="pbox" style="background:${c};color:${c==='#ffffff'||c==='#f8fafc'?'#111':'#fff'}">اب</span>${esc(n)}</button>`).join('')}</div>`:''}
- ${bevelUI}${extra}
- ${sliderRow('fxOp','Opacity',20,100,p.opacity,'%')}
- <button class="menu-item" id="fxRemove">${ic('trash')}Remove this effect</button>`,el=>{
+ openSheet(def[1],`${def[2].length&&cat!=='bevel'?`<div class="preset-row">${def[2].map(([n,c])=>`<button class="preset ${n===preset?'on':''}" data-preset="${esc(n)}"><span class="pbox" style="background:${c};color:${c==='#ffffff'||c==='#f8fafc'?'#111':'#fff'}">اب</span>${esc(n)}</button>`).join('')}</div>`:''}
+ ${bevelUI}${cat==='bevel'?'':extra}
+ ${cat==='bevel'?'':sliderRow('fxOp','Opacity',20,100,p.opacity,'%')}
+ ${cat==='bevel'?'':`<button class="menu-item" id="fxRemove">${ic('trash')}Remove this effect</button>`}`,el=>{
   el.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{preset=b.dataset.preset;const keep={thickness:p.thickness,offset:p.offset,segments:p.segments,intensity:p.intensity,length:p.length,longOpacity:p.longOpacity,texKind:p.texKind,strength:p.strength};p=Object.assign(fxParams(o,cat,preset),keep);apply();textEffectsSheet(o,cat,idx)});
   const bind=(id,key,unit)=>{if(el.querySelector('#'+id))bindSlider(el,id,v=>{p[key]=v;apply()},unit)};
-  bind('fxDepth','depth','%');bind('fxSize','size','px');bind('fxSoften','soften','px');
-  bind('fxAngle','angle','°');bind('fxAlt','altitude','°');
-  bind('fxHiOp','hiOpacity','%');bind('fxShOp','shOpacity','%');bind('fxShine','shine','%');bind('fxOp','opacity','%');
+  bind('fxDepth','depth',cat==='bevel'?'':'%');bind('fxSize','size',cat==='bevel'?'':'px');bind('fxSoften','soften',cat==='bevel'?'':'px');bind('fxTechRange','technique','');
+  bind('fxAngle','angle','°');bind('fxAlt','altitude',cat==='bevel'?'':'°');
+  bind('fxHiOp','hiOpacity','%');bind('fxShOp','shOpacity','%');bind('fxShine','shine',cat==='bevel'?'':'%');bind('fxOp','opacity','%');
   bind('fxThick','thickness','px');bind('fxOffset','offset','px');bind('fxSeg','segments');
   bind('fxIntensity','intensity','%');bind('fxLength','length','px');bind('fxLongOp','longOpacity','%');bind('fxStrength','strength','%');
   const selBind=(id,key)=>{const s2=el.querySelector('#'+id);if(s2)s2.onchange=()=>{p[key]=s2.value;apply()}};
@@ -1409,13 +1485,21 @@ function textEffectsSheet(o,cat,idx){
     p.angle=Math.round((Math.atan2(-y,x)*180/Math.PI+360)%360);apply();
     const dot=sun.querySelector('.sun-dot'),rad=p.angle*Math.PI/180;
     dot.style.left=(50+38*Math.cos(rad))+'%';dot.style.top=(50-38*Math.sin(rad))+'%';
-    const sl=el.querySelector('#fxAngle');if(sl){sl.value=p.angle;sl.nextElementSibling.textContent=p.angle+'°'}};
+    const sl=el.querySelector('#fxAngle');if(sl){sl.value=p.angle;sl.nextElementSibling.textContent=p.angle+'°'}
+    const ll=el.querySelector('#bvLightLab');if(ll)ll.textContent='Light · '+p.angle+'°'};
    let dragging=false;
    sun.addEventListener('pointerdown',e=>{dragging=true;sun.setPointerCapture(e.pointerId);setFromEvent(e)});
    sun.addEventListener('pointermove',e=>{if(dragging)setFromEvent(e)});
    sun.addEventListener('pointerup',()=>dragging=false);}
-  el.querySelector('#fxRemove').onclick=()=>{if(idx!=null&&stack[idx]){stack.splice(idx,1);if(!stack.length)removeEffects(o);else renderEffects(o)}textEffectsSheet(o)};
- },()=>textEffectsSheet(o));
+  const bvStyle=el.querySelector('#bvStyle');
+  if(bvStyle)bvStyle.onclick=()=>{const order=['inner','emboss','pillow','outer'];p.style=order[(order.indexOf(p.style)+1)%order.length];apply();textEffectsSheet(o,cat,idx)};
+  if(cat==='bevel'){let tr=document.querySelector('#bvTrash');
+   if(!tr){tr=document.createElement('button');tr.id='bvTrash';tr.className='icon-btn bv-trash';tr.setAttribute('aria-label','Remove effect');
+    document.querySelector('.sheet-head').insertBefore(tr,document.querySelector('#sheetClose'))}
+   tr.innerHTML=ic('trash');tr.hidden=false;
+   tr.onclick=()=>{tr.hidden=true;if(idx!=null&&stack[idx]){stack.splice(idx,1);if(!stack.length)removeEffects(o);else renderEffects(o)}textEffectsSheet(o)};}
+  const fxRm=el.querySelector('#fxRemove');if(fxRm)fxRm.onclick=()=>{if(idx!=null&&stack[idx]){stack.splice(idx,1);if(!stack.length)removeEffects(o);else renderEffects(o)}textEffectsSheet(o)};
+ },()=>{const tr=document.querySelector('#bvTrash');if(tr)tr.hidden=true;textEffectsSheet(o)});
 }
 /* ---------- Break Apart: Urdu/any text -> vector paths per part (dots separate) ---------- */
 function marchingSquares(mask,w,h){

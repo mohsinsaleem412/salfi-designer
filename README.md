@@ -1,5 +1,8 @@
 # Urdu Editor
 
+## v20 (22 Dec 2026)
+- Bevel & Emboss rebuilt as alpha-heightmap lighting inside the shape (APK Embossed filter behaviour): text and PNG calligraphy get highlight/shadow on the bevel band only, no offset ghost copy and no drop shadow behind. Settings sheet in screenshot arrangement: presets Pillow/Chisel/Carved/Gold/Pillow Soft/Glass/Metal, Bevel / Light 120 / Highlight / Shadow row, Depth 100, Size 32, Technique Chisel Hard-Smooth, Soften, Elevation 58, Shine 14. Move panel smart smaller box (228px). Cache v20.
+
 ## v19 (22 Dec 2026)
 - Poster side only: no premium/coins/video/audio/AI. Text Effects stack (several at once, reorder, duplicate, on/off, copy/paste effects), bevel thickness/offset/segments, sun-drag light direction, glow/inner/reflection intensity, long-shadow length/opacity, texture picker + strength.
 - 60 new own SVG assets (medallions, badges, arch frames, crescents, dividers, lanterns, corners, tiles, domes, books), 12 new templates (24 total), more shapes/borders/backgrounds/special text/logos.
