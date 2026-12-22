@@ -1,54 +1,109 @@
 'use strict';
-/* Urdu Editor v7 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
+/* Urdu Editor v8 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* ---------- own SVG icon set (stroke style, drawn for this app) ---------- */
 const P={
-home:'M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z',plus:'M12 5v14M5 12h14',
-online:'M4 5h16v14H4zM4 9h16M8 15h5',folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
-font:'M5 20L12 4l7 16M7.5 14h9',play:'M7 5l12 7-12 7z',menu:'M4 7h16M4 12h16M4 17h16',
-layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',pages:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',
-align:'M4 5v14M8 7h9M8 12h13M8 17h7',move:'M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3',
-undo:'M8 6L4 10l4 4M4 10h9a6 6 0 0 1 0 12h-3',redo:'M16 6l4 4-4 4M20 10h-9a6 6 0 0 0 0 12h3',
-save:'M5 4h11l3 3v13H5zM8 4v5h8V4M8 20v-7h8v7',x:'M6 6l12 12M18 6L6 18',back:'M14 5l-7 7 7 7',
-check:'M4 12l5 5L20 6',trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
-copy:'M9 9h11v11H9zM5 15H4V4h11v1',eye:'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-eyeOff:'M3 3l18 18M10 6a10 10 0 0 1 2 0c6.5 0 10 6 10 6a17 17 0 0 1-3 3.5M6.5 7C3.8 8.8 2 12 2 12s3.5 6 10 6c1.5 0 2.8-.3 4-.8',
-lock:'M6 11h12v10H6zM9 11V8a3 3 0 0 1 6 0v3',unlock:'M6 11h12v10H6zM9 11V8a3 3 0 0 1 5.8-1.3',
-image:'M4 5h16v14H4zM4 16l5-5 3 3 3-3 5 5M9 9h.01',gallery:'M4 5h16v14H4zM4 16l5-5 3 3 3-3 5 5M9 9h.01',
-stock:'M12 3l2.5 5.5L20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.5-.5z',text:'M5 6V4h14v2M12 4v16M9 20h6',
-tools:'M14 7a4 4 0 0 1 5.6-3.6L16 7l1 3 3.6-1.4A4 4 0 0 1 17 14l-8.5 8.5a2.1 2.1 0 0 1-3-3L14 11z',
-border:'M4 4h16v16H4zM8 8h8v8H8z',table:'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14M16 5v14',
-draw:'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3',pen:'M5 19c4-1 12-9 14-14l-4 1C10 8 6 14 5 19zM5 19l-1 2 2-1M14 5l3 1-1 3',
-logo:'M12 3l7 4v10l-7 4-7-4V7zM12 8l3 2v4l-3 2-3-2v-4z',special:'M5 19c6 0 14-8 14-14-6 0-14 8-14 14zM5 19c2-6 6-10 10-12',
-shapes:'M7 4h10v10H7zM14 14a5 5 0 1 0 5 5 5 5 0 0 0-5-5z',png:'M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 15l.9 2.1L8 18l-2.1.9L5 21l-.9-2.1L2 18l2.1-.9z',
-bg:'M4 5h16v14H4zM4 16l5-5 3 3 3-3 5 5M17 8h.01',resize:'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5',
-transparent:'M4 4h8v8H4zM12 12h8v8h-8zM12 4h8v8h-8zM4 12h8v8H4z',color:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5.5-2.5S17 15 19 13.5A9 9 0 0 0 12 3zM7.5 10h.01M12 7.5h.01M16.5 10h.01',
-gradient:'M4 5h16v14H4zM4 12h16M8 5v14M16 5v14',pattern:'M5 5h4v4H5zM15 5h4v4h-4zM10 10h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z',
-skew:'M7 5h13l-3 14H4z',shadow:'M7 7h11v11H7zM4 4h11v11',opacity:'M12 3a9 9 0 1 0 0 18zM12 3v18',
-stroke:'M5 19L19 5M14 4h6v6M4 14v6h6',size:'M4 20L20 4M14 4h6v6M4 14v6h6',
-format:'M6 4h12M12 4v16M8 20h8',spacing:'M4 6v12M20 6v12M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3',
-curve:'M3 17c6-9 12-9 18-3M3 17h.01M21 14h.01',effect:'M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7zM18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z',
-deselect:'M6 6l12 12M18 6L6 18M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',edit:'M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z',
-flipH:'M12 3v18M7 7L3 12l4 5V7zM17 7l4 5-4 5V7z',flipV:'M3 12h18M7 7l5-4 5 4H7zM7 17l5 4 5-4H7z',
-front:'M8 8h12v12H8zM4 16V4h12',back2:'M4 4h12v12H4zM8 8v12h12V8',group:'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z',
-ungroup:'M3 3h6v6H3zM15 15h6v6h-6zM15 3h6v6h-6zM3 15h6v6H3zM10 12h4',blend:'M9 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM15 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
-blur:'M5 12h.01M9 8h.01M13 12h.01M17 8h.01M9 16h.01M17 16h.01M21 12h.01',repeat:'M5 5h6v6H5zM13 13h6v6h-6zM13 5h6v6h-6zM5 13h6v6H5z',
-crop:'M6 2v16h16M2 6h16v16',eraser:'M5 15l8-9 6 6-5 5H8zM3 21h18',join:'M7 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 11l6 2',
-path:'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 15c0-6 14-2 14-6',
-cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9',pivot:'M12 12h.01M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
-mask:'M4 5h16v14H4zM9 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0z',download:'M12 4v11M7 11l5 5 5-5M4 20h16',
-share:'M12 3v12M7 8l5-5 5 5M5 13v8h14v-8',search:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-4-4',
-upload:'M12 16V5M7 10l5-5 5 5M4 20h16',mic:'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
-paste:'M8 4h8v3H8zM8 5H6v15h12V5h-2',translate:'M4 6h9M8 4v2c0 4-2.5 7-5 9M6 9c1.5 3 4 5.5 7 7M13 20l4-9 4 9M14.5 16.5h5',
-grid:'M4 4h16v16H4zM4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16',settings:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1',
-more:'M5 12h.01M12 12h.01M19 12h.01',dots:'M12 5h.01M12 12h.01M12 19h.01',
-rotate:'M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5',zoom:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM20 20l-4-4M11 8v6M8 11h6',
-qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01',
-filter:'M4 5h16l-6 7v6l-4 2v-8z',wand:'M5 19L16 8M14 4l.7 1.8L16.5 6.5l-1.8.7L14 9l-.7-1.8L11.5 6.5l1.8-.7zM19 11l.5 1.3 1.3.5-1.3.5L19 15l-.5-1.7-1.3-.5 1.3-.5z'};
-const ic=(n,cls)=>`<svg class="${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]||P.shapes}"/></svg>`;
+home:['M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z','M9.5 21v-6h5v6z'],
+plus:['M12 5v14M5 12h14','M10.8 5h2.4v14h-2.4zM5 10.8h14v2.4H5z'],
+online:['M3.5 5.5A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5zM3.5 8.5h17M6 6.2h.01M8.6 6.2h.01M7 16.5l3.2-3.4 2.4 2.2 2-1.8 2.4 3z','M15.8 10.2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+folder:['M3 7.5A2.5 2.5 0 0 1 5.5 5h3.7l2.3 2.6h7A2.5 2.5 0 0 1 21 10.1V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18','M3 10h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'],
+font:['M4.5 19.5 9 5.5h1.6l4.5 14h-2.5l-1-3.4H8.9l-1 3.4zM9.7 13.8h2.2L10.8 9.4zM16.5 19.5c2.8-.3 4.7-2 4.7-4.4 0-1.9-1.4-3.1-3.2-3.1-1.5 0-2.7.9-3.3 2.3','M18 12.6c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8z'],
+play:['M5 4.5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z','M10 8.5v7l6-3.5z'],
+menu:['M4 7h16M4 12h16M4 17h16','M4 6h16v2H4zM4 11h16v2H4zM4 16h16v2H4z'],
+layers:['M12 3.5 21 8l-9 4.5L3 8zM3.5 12.5 12 16.7l8.5-4.2M3.5 16.5 12 20.7l8.5-4.2','M12 5.7 17.6 8 12 10.3 6.4 8z'],
+pages:['M8 3.5h7L19.5 8v12.5h-11.5zM15 3.5V8h4.5M11 12h5M11 15.5h5M5 7v13.5h2.5','M11 11h5v1.8h-5zM11 14.6h5v1.8h-5z'],
+align:['M5 4v16M8.5 7h8M8.5 12h11M8.5 17h6','M8.5 6h8v2h-8zM8.5 11h11v2h-11zM8.5 16h6v2h-6z'],
+move:['M12 3v18M3 12h18M12 3 8.8 6.2M12 3l3.2 3.2M12 21l-3.2-3.2M12 21l3.2-3.2M3 12l3.2-3.2M3 12l3.2 3.2M21 12l-3.2-3.2M21 12l-3.2 3.2','M10.8 10.8h2.4v2.4h-2.4z'],
+undo:['M8.5 5.5 4 10l4.5 4.5M4.5 10H14a5.5 5.5 0 0 1 0 11h-3.5','M8.5 7.8 5.8 10l2.7 2.2z'],
+redo:['M15.5 5.5 20 10l-4.5 4.5M19.5 10H10a5.5 5.5 0 0 0 0 11h3.5','M15.5 7.8 18.2 10l-2.7 2.2z'],
+save:['M5 3.5h11L19.5 7v13.5h-14.5zM8 3.5V9h8V3.5M8 20.5v-7h8v7','M8 13.5h8v7H8z'],
+x:['M6 6l12 12M18 6 6 18',''],
+back:['M14.5 4.5 7 12l7.5 7.5','M13 7.5 9.5 12 13 16.5z'],
+check:['M4 12.5 9.5 18 20 6.5','M5.8 12.5 9.5 16l8-9 1.4 1.3L9.6 19 4.4 13.8z'],
+trash:['M4 6.5h16M9.5 6.5v-2h5v2M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6','M8.6 9h6.8l-.6 9H9.2z'],
+copy:['M9 9h10.5v11.5H9zM5 15H4.5v-10.5H15V5','M11 11h6.5v7.5H11z'],
+eye:['M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z','M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'],
+eyeOff:['M3.5 3.5l17 17M10 6.2c.7-.2 1.3-.3 2-.3 6 0 9.5 6.1 9.5 6.1a17 17 0 0 1-2.9 3.4M6.6 7.2C4 9 2.5 12 2.5 12s3.5 6.2 9.5 6.2c1.4 0 2.7-.3 3.9-.8','M12 9.5a2.5 2.5 0 0 1 2.4 3.2L10.7 9a2.5 2.5 0 0 1 1.3.5z'],
+lock:['M6 11h12v9.5H6zM9 11V8a3 3 0 0 1 6 0v3','M12 14a1.8 1.8 0 0 0-1 3.3V19h2v-1.7a1.8 1.8 0 0 0-1-3.3z'],
+unlock:['M6 11h12v9.5H6zM9 11V8a3 3 0 0 1 5.9-.8','M12 14a1.8 1.8 0 0 0-1 3.3V19h2v-1.7a1.8 1.8 0 0 0-1-3.3z'],
+image:['M4 5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 16.5l4.8-4.8 3 3 3-3.2 5.2 5','M15.8 7.2a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM5.5 17.8l3.3-3.3 2.2 2.2-1.3 1.3H5.5z'],
+gallery:['M7 4.5h13.5v13.5H7zM4 8v11.5h13.5M7 15l3.8-3.8 2.6 2.6 2-2 5.1 5.2','M16.8 7.6a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z'],
+stock:['M5 5.5h14v13H5zM5 15.5l4-4 2.6 2.6 2-2 5.4 5.4M12 2.8l.9 1.9 2.1.3-1.5 1.5.4 2.1L12 7.6l-1.9 1 .4-2.1L9 5l2.1-.3z','M12 4.1l.5 1 1.1.2-.8.8.2 1.1-1-.5-1 .5.2-1.1-.8-.8 1.1-.2z'],
+text:['M4.5 6V4h15v2M12 4v15.5M8.5 19.5h7','M10.8 5.5h2.4v14h-2.4z'],
+tools:['M14.6 6.8a4.2 4.2 0 0 1 5.5-4L17.2 5.7l1 2.7 2.7 1a4.2 4.2 0 0 1-5.4 3.9L7.4 21.4a2 2 0 0 1-2.9-2.9zM18.5 3.5l2 2','M15.6 8.2l1.7 1.7-8.6 8.6-1.7-1.7z'],
+border:['M4 4h16v16H4zM7.5 7.5h9v9h-9zM4 4l3.5 3.5M20 4l-3.5 3.5M20 20l-3.5-3.5M4 20l3.5-3.5','M10 10h4v4h-4z'],
+table:['M4 5h16v14H4zM4 9.5h16M4 14.5h16M9.3 5v14M14.7 5v14','M4 5h16v4.5H4z'],
+draw:['M4 20l1.2-4.2L16.8 5.2a2.2 2.2 0 0 1 3 3L9.2 18.8zM14.8 7.2l2 2M4 20l5-.8','M16.9 6.3l1.8 1.8-2.3 2.3-1.8-1.8z'],
+pen:['M19.5 3.5c.8 5.8-3.4 12-9 14.2L6 19.5l1.3-4.5c2.2-5.6 6.4-10 12.2-11.5zM6 19.5 4 21l1.5-2M13.5 8.5h.01M10.5 15.5l3.5-5.5','M13.5 7.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z'],
+logo:['M12 3l7 3.2V12c0 4.6-3 7.4-7 9-4-1.6-7-4.4-7-9V6.2zM15.8 9.2a4.2 4.2 0 1 0 1 4.6 5.2 5.2 0 0 1-1-4.6z','M16.2 7.2l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z'],
+special:['M4 19.5c5.5.8 13-5.5 15-13.5M6.5 14.5c3.5-4.5 7.5-7 12-7.5M17 4l.8 2 2 .8-2 .8L17 9.6l-.8-2-2-.8 2-.8zM7 17.5h.01','M17 5.5l.5 1.2 1.2.5-1.2.5L17 8.9l-.5-1.2-1.2-.5 1.2-.5zM7 16.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z'],
+shapes:['M4 4h9v9H4zM15.5 11.5a4.8 4.8 0 1 0 4.8 4.8 4.8 4.8 0 0 0-4.8-4.8zM8.5 15.5 12 20h-7z','M6 6h5v5H6z'],
+png:['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','M4 4h7v7H4zM13 13h7v7h-7z'],
+bg:['M3.5 5.5A1.5 1.5 0 0 1 5 4h14a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 19 20H5a1.5 1.5 0 0 1-1.5-1.5zM3.5 17l5-5.5 3.5 3.5 2.5-2.5 6 6','M16.8 6.8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+resize:['M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l5 5M20 4l-5 5M20 20l-5-5M4 20l5-5','M10 10h4v4h-4z'],
+transparent:['M4 4h8v8H4zM12 12h8v8h-8zM12 4h8v8h-8zM4 12h8v8H4z','M4 4h8v8H4zM12 12h8v8h-8z'],
+color:['M12 3.5a8.5 8.5 0 1 0 3.4 16.3c1.4-.3 1.8-1.2 1.5-2.3-.3-1 .3-1.9 1.5-2.2 1.6-.4 2.6-1.5 2.6-3.3A8.5 8.5 0 0 0 12 3.5z','M7.5 9.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM12 6.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM16.5 9.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM8 14.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z'],
+gradient:['M4 5h16v14H4zM4 10h16M4 15h16','M4 5h16v5H4zM4 15h16v4H4z'],
+pattern:['M5 5h4v4H5zM15 5h4v4h-4zM10 10h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z','M5 5h4v4H5zM15 5h4v4h-4zM10 10h4v4h-4zM5 15h4v4H5zM15 15h4v4h-4z'],
+skew:['M8 4.5h12L16.5 19.5H4.5zM8 4.5 4.5 19.5M20 4.5l-3.5 15','M10 8h7.2l-1 4H9z'],
+shadow:['M8 8h11v11H8zM4.5 4.5h11v11','M8 8h11v11H8z'],
+opacity:['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5v17','M12 5a7 7 0 0 1 0 14z'],
+stroke:['M6 18.5 17.5 7M13 4h7v7M4 13v7h7','M8 16.5 15.5 9l1.5 1.5L9.5 18z'],
+size:['M4.5 19.5 19.5 4.5M13.5 4.5h6v6M4.5 13.5v6h6','M7 17l10-10 1.6 1.6-10 10z'],
+format:['M5 5h14M5 12h10M5 19h12','M5 4h14v2H5zM5 11h10v2H5zM5 18h12v2H5z'],
+spacing:['M4.5 5v14M19.5 5v14M8 12h8M8 12l3-3M8 12l3 3M16 12l-3-3M16 12l-3 3','M10.5 10.8h3v2.4h-3z'],
+curve:['M3.5 17.5C8 8 16 8 20.5 14.5','M3.5 15.7a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM20.5 12.7a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM12 8.7a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z'],
+effect:['M11 3l1.6 4.4L17 9l-4.4 1.6L11 15l-1.6-4.4L5 9l4.4-1.6zM18.5 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z','M11 5.8l.8 2.4 2.4.8-2.4.8L11 12.2l-.8-2.4-2.4-.8 2.4-.8z'],
+deselect:['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6.5 6.5l11 11',''],
+edit:['M4 20l1.2-4.2L16.8 5.2a2.2 2.2 0 0 1 3 3L9.2 18.8zM14.8 7.2l2 2','M16.9 6.3l1.8 1.8-2.3 2.3-1.8-1.8z'],
+flipH:['M12 3.5v17M8 7 4 12l4 5zM16 7l4 5-4 5z','M8 8.5 5.5 12 8 15.5z'],
+flipV:['M3.5 12h17M7 8l5-4 5 4zM7 16l5 4 5-4z','M8.5 8 12 5.5 15.5 8z'],
+front:['M9 9h11v11H9zM4.5 15.5v-11h11','M9 9h11v11H9z'],
+back2:['M4 4h11v11H4zM9 9v11h11V9','M4 4h11v11H4z'],
+group:['M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z','M4 4h7v7H4zM13 13h7v7h-7z'],
+ungroup:['M3 3h6.5v6.5H3zM14.5 14.5H21V21h-6.5zM14.5 3H21v6.5h-6.5zM3 14.5h6.5V21H3z','M3 3h6.5v6.5H3zM14.5 14.5H21V21h-6.5z'],
+blend:['M9.5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM14.5 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10z','M12 9.6a5 5 0 0 1 0 4.8 5 5 0 0 1 0-4.8z'],
+blur:['M6 7h.01M12 5h.01M18 7h.01M5 12h.01M12 12h.01M19 12h.01M6 17h.01M12 19h.01M18 17h.01','M12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM6 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM18 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM6 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM18 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'],
+repeat:['M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6zM13.5 4.5h6v6h-6zM4.5 13.5h6v6h-6z','M4.5 4.5h6v6h-6zM13.5 13.5h6v6h-6z'],
+crop:['M6.5 2.5v15h15M2.5 6.5h15v15','M6.5 6.5h11v11h-11z'],
+eraser:['M5.5 15.5 13 6l6 6-4.5 4.5H8zM3 21h18','M12 9.5 15.5 13l-3 3h-3z'],
+join:['M7 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM17 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9.5 11l5 2','M7 8.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM17 12.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+path:['M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 15c0-6.5 14-2.5 14-6','M5 15.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM19 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z'],
+cube:['M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12 4 7.5M12 12v9','M12 12l8-4.5v9L12 21z'],
+pivot:['M12 12h.01M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z','M12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+mask:['M4 5h16v14H4z','M9.5 8.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5.5 19c1.5-2.6 3.8-4 6.5-4s5 1.4 6.5 4z'],
+download:['M12 3.5V15M7 10.5l5 5 5-5M4 20h16','M10.8 4.5h2.4V13h-2.4z'],
+share:['M8.5 11.5 15.5 7M8.5 12.5l7 4.5','M6 9.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM18 3.8a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8zM18 15.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8z'],
+search:['M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20.5 20.5 16 16','M11 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
+upload:['M12 15.5V4.5M7 9.5l5-5 5 5M4 20h16','M10.8 6h2.4v8.5h-2.4z'],
+mic:['M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7','M10.5 5h3v8a1.5 1.5 0 0 1-3 0z'],
+paste:['M8.5 4h7v3h-7zM8.5 5.5H6v14.5h12V5.5h-2.5','M8.5 10h7v1.8h-7zM8.5 14h5v1.8h-5z'],
+translate:['M4 6h9M8.5 4v2c0 4-2.5 7.5-5.5 9.5M6 9.5c1.5 3 4 5.5 7 7M13 20.5l4-9.5 4 9.5M14.6 16.5h4.8','M17 13.5l1.7 4h-3.4z'],
+grid:['M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16','M4 4h5.3v5.3H4zM14.7 14.7H20V20h-5.3z'],
+settings:['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1','M12 9.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z'],
+more:['M5 12h.01M12 12h.01M19 12h.01','M5 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+dots:['M12 5h.01M12 12h.01M12 19h.01','M12 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 17.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z'],
+rotate:['M20 12a8 8 0 1 1-2.3-5.6M20 3.5v5h-5','M20 5.8 17.2 8.5H20z'],
+zoom:['M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20.5 20.5 16 16M11 8v6M8 11h6','M10 8h2v6h-2zM8 10h6v2H8z'],
+qr:['M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01','M5.5 5.5h3v3h-3zM15.5 5.5h3v3h-3zM5.5 15.5h3v3h-3z'],
+filter:['M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z','M7 7h10l-4.5 5h-1z'],
+wand:['M4.5 19.5 15 9M14 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM19 11l.6 1.6 1.6.6-1.6.6L19 15.4l-.6-1.6-1.6-.6 1.6-.6z','M14 5.4l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z'],
+phone:['M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10.5 18h3','M9 5.5h6v10H9z'],
+printer:['M7 8V3.5h10V8M7 17H4.5v-6.5a1.5 1.5 0 0 1 1.5-1.5h12a1.5 1.5 0 0 1 1.5 1.5V17H17M7 14h10v6.5H7z','M8.5 15.5h7v1.8h-7z'],
+file:['M7 3.5h6.5L18.5 8v12.5h-11.5zM13.5 3.5V8h5','M9.5 12h5v1.8h-5zM9.5 15.5h5v1.8h-5z'],
+chevron:['M6 9.5 12 15.5 18 9.5','M8 10l4 3.8L16 10l1.2 1.3L12 16.2 6.8 11.3z'],
+bevel:['M5 19V8l7-4 7 4v11zM5 8l7 4 7-4M12 12v7','M12 6.2 17 9l-5 2.8L7 9z'],
+inner:['M5 5h14v14H5zM8.5 8.5h7v7h-7z','M8.5 8.5h7v2h-7z'],
+texture:['M5 5h14v14H5zM5 9c3-2 5 1 8-1s4 1 6 0M5 14c3-2 5 1 8-1s4 1 6 0','M7 7h.01M12 11h.01M17 7h.01M8 16h.01M15 16h.01'],
+glass:['M6 4h12l-1.5 16h-9zM6.8 9h10.4','M9 11h6l-.7 7H9.7z'],
+outline:['M5 19V6a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v13M8 19v-9h8v9','M10 12h4v5h-4z'],
+glow:['M12 5a5 5 0 0 1 3 9c-.7.5-1 1.2-1 2h-4c0-.8-.3-1.5-1-2a5 5 0 0 1 3-9zM10 19h4M12 2v1.5M4.5 7l1.2 1M19.5 7l-1.2 1','M12 7a3 3 0 0 1 1.8 5.4c-.5.4-.8.9-.8 1.6h-2c0-.7-.3-1.2-.8-1.6A3 3 0 0 1 12 7z'],
+longshadow:['M7 4h8v8H7zM7 12l-3 8h11l-3-8','M7 12h8l3 8H4z'],
+reflection:['M5 4h14v8H5zM5 16h14M7 20h10','M5 4h14v8H5z']};
+const ic=(n,cls)=>{const p=P[n]||P.shapes;const d=Array.isArray(p)?p:[p,''];return`<svg class="ic ${cls||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d[1]?`<path class="ic-fill" d="${d[1]}" fill="currentColor" stroke="none"/>`:''}<path d="${d[0]}"/></svg>`};
 /* ---------- state ---------- */
 let canvas,W=540,H=675,zoom=1,history=[],hi=-1,restoring=false,saveTimer,designId=null,designName='My Design',designFolder='Unfiled';
 let pages=[{name:'Page 1',w:540,h:675,bg:'#ffffff',json:null}],pageIdx=0;
@@ -363,16 +418,65 @@ function exportDataURL(fmt,scale,transparent){
  canvas.discardActiveObject();canvas.setZoom(1);
  const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true;
  if(transparent){canvas.backgroundColor=null;if(bgR)bgR.visible=false}
+ else if(!canvas.backgroundColor&&!bgR)canvas.backgroundColor='#ffffff';
  canvas.setWidth(W);canvas.setHeight(H);canvas.renderAll();
  const url=canvas.toDataURL({format:fmt==='jpeg'?'jpeg':'png',quality:.94,multiplier:scale||2,enableRetinaScaling:false});
  canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;zoom=prevZoom;applyZoom();if(prevSel&&canvas.getObjects().includes(prevSel))canvas.setActiveObject(prevSel);canvas.requestRenderAll();
  return url;
 }
+function dataURLToBytes(url){const b=atob(url.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+/* Render the page at exactly outW x outH pixels (ratio locked in the dialog). */
+async function renderExactBlob(fmt,outW,outH,transparent){
+ await ensureAllBundled();
+ const scale=Math.max(outW/W,outH/H);
+ const src=exportDataURL(fmt==='pdf'?'jpeg':fmt,scale,transparent&&fmt==='png');
+ const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+ const c=document.createElement('canvas');c.width=outW;c.height=outH;
+ const x=c.getContext('2d');
+ if(!(transparent&&fmt==='png')){x.fillStyle='#ffffff';x.fillRect(0,0,outW,outH)}
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.drawImage(img,0,0,outW,outH);
+ if(fmt==='pdf'){
+   const jpg=c.toDataURL('image/jpeg',.94);
+   return makePdfBlob(dataURLToBytes(jpg),outW,outH);
+ }
+ return new Promise(res=>c.toBlob(res,fmt==='jpeg'?'image/jpeg':'image/png',.94));
+}
+/* Minimal valid PDF with the design as a full-page JPEG (free, no library). */
+function makePdfBlob(jpeg,w,h){
+ const enc=s=>new TextEncoder().encode(s);
+ const parts=[];const offsets=[];let len=0;
+ const push=b=>{parts.push(b);len+=b.length};
+ push(enc('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'));
+ const obj=(n,body)=>{offsets[n]=len;push(enc(n+' 0 obj\n'));push(body);push(enc('\nendobj\n'))};
+ obj(1,enc('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2,enc('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+ obj(3,enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+ offsets[4]=len;
+ push(enc(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`));
+ push(jpeg);push(enc('\nendstream\nendobj\n'));
+ const content=`q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`;
+ obj(5,enc(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+ const xref=len;
+ let x='xref\n0 6\n0000000000 65535 f \n';
+ for(let i=1;i<=5;i++)x+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ x+=`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ push(enc(x));
+ return new Blob(parts,{type:'application/pdf'});
+}
 async function exportImage(fmt,scale,transparent){
- busy(true,'Creating image…');await ensureAllBundled();
- const url=exportDataURL(fmt,scale,transparent);
- const blob=await(await fetch(url)).blob();busy(false);
- download(blob,(designName||'urdu-editor')+'.'+(fmt==='jpeg'?'jpg':'png'));toast('Downloaded');
+ const outW=Math.round(W*(scale||2)),outH=Math.round(H*(scale||2));
+ await exportExact(fmt,outW,outH,designName,transparent);
+}
+async function exportExact(fmt,outW,outH,name,transparent){
+ busy(true,'Creating '+(fmt==='pdf'?'PDF':fmt==='jpeg'?'JPG':'PNG')+' '+outW+'×'+outH+'…');
+ try{
+  const blob=await renderExactBlob(fmt,outW,outH,transparent);
+  const safe=(name||'urdu-editor').replace(/\.(jpg|jpeg|png|pdf|udxz)$/i,'').replace(/[\\/:*?"<>|]/g,'-').trim()||'urdu-editor';
+  download(blob,safe+'.'+(fmt==='jpeg'?'jpg':fmt));
+  toast('Downloaded '+safe+'.'+(fmt==='jpeg'?'jpg':fmt)+' — '+outW+'×'+outH);
+ }catch(e){toast('Could not create this file — try a smaller size')}
+ busy(false);
 }
 const FONT_EXPORT_MAP={'PDMS Kalam':'aslam','Noto Nastaliq Urdu':'a-jameel-noori-nastaleeq','Noto Naskh Arabic':'alqalam-alvi-nastaleeq','Roboto':'roboto','OpenSans Extrabold':'opensans-extrabold','Montserrat':'coolvetica'};
 function randId(n){const c='abcdefghijklmnopqrstuvwxyz0123456789';let r='';for(let i=0;i<n;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
@@ -427,7 +531,7 @@ const SHEET_MODES={'ADD NEW':'popover','Tools':'popover',
  'Png Images':'fullscreen','Backgrounds':'fullscreen','Templates':'fullscreen','Update All Texts':'fullscreen',
  'Move':'toppop','Pages':'toppop',
  'Add Text':'modal','Edit Text':'modal','New Design':'modal','Insert Table':'modal',
- 'Object Menu':'tall','Fonts':'tall','Borders':'borders','Draw':'bar','Pen Tool':'bar','Editing':'bar'};
+ 'Object Menu':'tall','Fonts':'tall','Save Image':'modal','Borders':'borders','Draw':'bar','Pen Tool':'bar','Editing':'bar'};
 let sheetMode='bottom',addNewOpen=false;
 function sheetBackdrop(){let b=$('#sheetBackdrop');if(!b){b=document.createElement('div');b.id='sheetBackdrop';b.hidden=true;
  b.onclick=()=>closeSheet();document.body.appendChild(b)}return b}
@@ -1125,7 +1229,7 @@ function fxSelect(id,label,opts,val){
 }
 function textEffectsSheet(o,cat){
  if(!cat){
-  openSheet('Text Effects',`<div class="add-grid">${EFFECT_CATS.map(([k,l])=>`<button class="add-item" data-ec="${k}"><span class="add-ic" style="background:linear-gradient(145deg,#065f46,#0a7a5c)">${ic('effect')}</span>${l}</button>`).join('')}</div>
+  openSheet('Text Effects',`<div class="add-grid">${EFFECT_CATS.map(([k,l],i)=>`<button class="add-item" data-ec="${k}"><span class="add-ic" style="background:linear-gradient(145deg,${['#7c3aed,#4c1d95','#334155,#0f172a','#92400e,#78350f','#0891b2,#155e75','#db2777,#831843','#f59e0b,#b45309','#475569,#1e293b','#0d9488,#134e4a'][i]})">${ic({bevel:'bevel',inner:'inner',texture:'texture',glass:'glass',outlines:'outline',glow:'glow',long:'longshadow',reflection:'reflection'}[k]||'effect')}</span>${l}</button>`).join('')}</div>
   <button class="menu-item" id="fxNone">${ic('x')}Remove all effects</button>`,el=>{
    el.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>textEffectsSheet(o,b.dataset.ec));
    el.querySelector('#fxNone').onclick=()=>{removeEffects(o);closeSheet();toast('Effects removed')};
@@ -1667,7 +1771,7 @@ function toolsSheet(){
  ${[['eyedrop','color','Eyedropper'],['crop','crop','Crop Image'],['removebg','eraser','Remove BG'],['filters','filter','Image Filters'],
  ['flip','flipH','Flip'],['rotate','rotate','Rotate'],['opacity','opacity','Opacity'],['blend','blend','Blend'],
  ['selectmultiple','group','Select Multiple'],['copyobj','copy','Copy Object'],['pasteobj','paste','Paste'],['convert','image','Convert to Image'],['repeat','repeat','Repeat Pattern'],['grid','grid','Grid Settings'],['align','align','Align']]
- .map(([a,i,l])=>`<button class="add-item" data-tool2="${a}"><span class="add-ic" style="background:linear-gradient(145deg,#065f46,#0a7a5c)">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
+ .map(([a,i,l],ix)=>`<button class="add-item" data-tool2="${a}"><span class="add-ic" style="background:linear-gradient(145deg,${['#db2777,#831843','#2563eb,#1e3a8a','#0891b2,#164e63','#7c3aed,#4c1d95','#0d9488,#134e4a','#ea580c,#9a3412','#475569,#1e293b','#c026d3,#701a75','#0a7a5c,#064e3b','#b45309,#78350f','#2563eb,#172554','#334155,#020617','#16a34a,#14532d','#0891b2,#083344','#7c3aed,#2e1065'][ix%15]})">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
   el.querySelectorAll('[data-tool2]').forEach(b=>b.onclick=()=>{
    const a=b.dataset.tool2;
    if(a==='eyedrop'){closeSheet();eyedropperMode(c=>{rememberColor(c);if(o)o.set('fill',c),afterChange();toast('Colour: '+c)})}
@@ -1805,34 +1909,75 @@ function myDesigns(){try{return JSON.parse(localStorage.getItem('salfi-my-design
 function saveMyDesigns(list){localStorage.setItem('salfi-my-designs',JSON.stringify(list))}
 function saveToMyDesigns(){if(persistCurrentDesign())toast('Saved to My Designs');else toast('Low storage — delete old designs');renderMyDesigns();renderHomeRecent()}
 function saveSheet(){
- openSheet('Save',`
- <div class="field"><label>Design name</label><input type="text" id="svName" value="${esc(designName)}"></div>
- <div class="menu-list">
- <button class="menu-item" id="svMy">${ic('save')}Save to My Designs</button>
- <button class="menu-item" id="svPng">${ic('download')}Download PNG (high res)</button>
- <button class="menu-item" id="svPngT">${ic('transparent')}PNG transparent background</button>
- <button class="menu-item" id="svJpg">${ic('download')}Download JPG</button>
- <button class="menu-item" id="svAll">${ic('pages')}All pages as PNG</button>
- <button class="menu-item" id="svUdxz">${ic('folder')}Download .udxz file</button>
- <button class="menu-item" id="svProj">${ic('pages')}Download project file</button>
- <button class="menu-item" id="svShare">${ic('share')}Share</button></div>
- ${sliderRow('svScale','Scale',1,4,2,'x')}`,el=>{
-  let scale=2;bindSlider(el,'svScale',v=>scale=v,'x');
-  const nm=()=>{designName=el.querySelector('#svName').value.trim()||designName};
-  el.querySelector('#svMy').onclick=()=>{nm();saveToMyDesigns();closeSheet()};
-  el.querySelector('#svPng').onclick=()=>{nm();closeSheet();exportImage('png',scale,false)};
-  el.querySelector('#svPngT').onclick=()=>{nm();closeSheet();exportImage('png',scale,true)};
-  el.querySelector('#svJpg').onclick=()=>{nm();closeSheet();exportImage('jpeg',scale,false)};
-  el.querySelector('#svUdxz').onclick=()=>{nm();closeSheet();exportUdxz()};
-  el.querySelector('#svProj').onclick=()=>{nm();stashPage();download(new Blob([snapshot()],{type:'application/json'}),designName+'.json');closeSheet();toast('Project downloaded')};
-  el.querySelector('#svAll').onclick=async()=>{nm();closeSheet();busy(true,'Creating all pages…');stashPage();const cur=pageIdx;
+ const TYPES=[['jpeg','JPG','Best for sharing','image'],['png','PNG','Best for complex images','image'],['pdf','PDF','Best for documents and printing','file']];
+ const QUALITY=[['low','Low Res',500,'phone'],['social','Social',1080,'share'],['print','Print',3000,'printer']];
+ let fmt='jpeg',quality='social',transparent=false;
+ const ratio=W/H;
+ let outW,outH;
+ const setLongEdge=v=>{v=clamp(Math.round(v),50,6000);
+   if(W>=H){outW=v;outH=Math.max(1,Math.round(v/ratio))}else{outH=v;outW=Math.max(1,Math.round(v*ratio))}};
+ setLongEdge(1080);
+ openSheet('Save Image',`
+ <div class="save-dialog">
+  <div class="save-sec"><label class="save-label" for="svName">FILE NAME</label>
+   <div class="save-name">${ic('file')}<input type="text" id="svName" value="${esc(designName)}" autocomplete="off"><span class="save-edit">${ic('edit')}</span></div></div>
+  <div class="save-sec"><span class="save-label">FILE TYPE</span>
+   <button class="save-type" id="svType" aria-expanded="false"></button>
+   <div class="save-type-list" id="svTypeList" hidden>
+    ${TYPES.map(([v,l,d,i])=>`<button class="save-type-opt" data-type="${v}">${ic(i)}<span><b>${l}</b><small>${d}</small></span><span class="save-check">${ic('check')}</span></button>`).join('')}
+   </div>
+   <label class="check-row" id="svTransRow" hidden><input type="checkbox" id="svTrans"> Transparent background (PNG)</label></div>
+  <div class="save-sec"><span class="save-label">QUALITY</span>
+   <div class="save-quality">${QUALITY.map(([v,l,px,i])=>`<button class="save-q" data-q="${v}">${ic(i)}<b>${l}</b><small>${px}px</small></button>`).join('')}</div></div>
+  <div class="save-sec"><span class="save-label">SIZE</span>
+   <div class="save-size"><input type="number" id="svW" min="50" max="6000" aria-label="Width in pixels"><span>×</span>
+   <input type="number" id="svH" min="50" max="6000" aria-label="Height in pixels"><span class="save-px">px</span></div>
+   <div class="save-slider"><span>−</span><input type="range" id="svSize" min="100" max="3000" step="10" aria-label="Size"><span>+</span></div></div>
+  <button class="save-more-btn" id="svMoreBtn" aria-expanded="false">More save options ${ic('chevron')}</button>
+  <div class="menu-list" id="svMore" hidden>
+   <button class="menu-item" id="svMy">${ic('save')}Save to My Designs</button>
+   <button class="menu-item" id="svAll">${ic('pages')}All pages as PNG</button>
+   <button class="menu-item" id="svUdxz">${ic('folder')}Download .udxz file</button>
+   <button class="menu-item" id="svProj">${ic('file')}Download project file</button>
+   <button class="menu-item" id="svShare">${ic('share')}Share</button></div>
+  <div class="save-actions"><button class="save-close" id="svClose">Close</button>
+   <button class="save-go" id="svGo">${ic('download')}Save</button></div>
+ </div>`,el=>{
+  const q=s=>el.querySelector(s);
+  const sync=()=>{
+   const t=TYPES.find(x=>x[0]===fmt);
+   q('#svType').innerHTML=`${ic(t[3])}<b>${t[1]}</b><span>${t[2]}</span>${ic('chevron')}`;
+   el.querySelectorAll('[data-type]').forEach(b=>b.classList.toggle('on',b.dataset.type===fmt));
+   el.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('on',b.dataset.q===quality));
+   q('#svTransRow').hidden=fmt!=='png';
+   q('#svW').value=outW;q('#svH').value=outH;
+   q('#svSize').value=clamp(Math.max(outW,outH),100,3000);
+  };
+  const fromLong=v=>{setLongEdge(v);
+   const m=QUALITY.find(x=>x[2]===Math.max(outW,outH));quality=m?m[0]:'';sync()};
+  q('#svType').onclick=()=>{const l=q('#svTypeList');l.hidden=!l.hidden;q('#svType').setAttribute('aria-expanded',String(!l.hidden))};
+  el.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{fmt=b.dataset.type;q('#svTypeList').hidden=true;q('#svType').setAttribute('aria-expanded','false');sync()});
+  el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{quality=b.dataset.q;setLongEdge(QUALITY.find(x=>x[0]===quality)[2]);sync()});
+  q('#svSize').oninput=e=>fromLong(+e.target.value);
+  q('#svW').onchange=e=>{outW=clamp(Math.round(+e.target.value)||outW,50,6000);outH=Math.max(1,Math.round(outW/ratio));quality='';sync()};
+  q('#svH').onchange=e=>{outH=clamp(Math.round(+e.target.value)||outH,50,6000);outW=Math.max(1,Math.round(outH*ratio));quality='';sync()};
+  q('#svTrans').onchange=e=>transparent=e.target.checked;
+  q('#svMoreBtn').onclick=()=>{const m=q('#svMore');m.hidden=!m.hidden;q('#svMoreBtn').setAttribute('aria-expanded',String(!m.hidden))};
+  const nm=()=>{designName=q('#svName').value.trim()||designName;return designName};
+  q('#svClose').onclick=closeSheet;
+  q('#svGo').onclick=async()=>{const name=nm();closeSheet();await exportExact(fmt,outW,outH,name,transparent)};
+  q('#svMy').onclick=()=>{nm();saveToMyDesigns();closeSheet()};
+  q('#svUdxz').onclick=()=>{nm();closeSheet();exportUdxz()};
+  q('#svProj').onclick=()=>{nm();stashPage();download(new Blob([snapshot()],{type:'application/json'}),designName+'.json');closeSheet();toast('Project downloaded')};
+  q('#svAll').onclick=async()=>{nm();closeSheet();busy(true,'Creating all pages…');stashPage();const cur=pageIdx;
    for(let i=0;i<pages.length;i++){await loadPage(i,true);const url=exportDataURL('png',2);
     download(await(await fetch(url)).blob(),designName+'-page'+(i+1)+'.png');await new Promise(r=>setTimeout(r,350))}
    await loadPage(cur,true);busy(false);toast('All pages downloaded')};
-  el.querySelector('#svShare').onclick=async()=>{nm();const url=exportDataURL('png',2);
-   const blob=await(await fetch(url)).blob();const file=new File([blob],designName+'.png',{type:'image/png'});
+  q('#svShare').onclick=async()=>{nm();const blob=await renderExactBlob('png',outW,outH,transparent);
+   const file=new File([blob],designName+'.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:designName})}catch(e){}}
    else{download(blob,designName+'.png');toast('Share unavailable — downloaded instead')}};
+  sync();
  });
 }
 function editorMenu(){
@@ -2000,7 +2145,7 @@ const TUTORIALS=[
  ['How to ungroup SVG?','Select the group and press Ungroup. Each part moves and recolours separately. Break Apart also opens inner groups.'],
  ['How to open a design file?','From My Folder or Open File, choose a .udxz file — it opens with all layers.'],
  ['How to apply a font?','Select text and press Font. Included fonts apply instantly; search Google Fonts online or upload your own file.'],
- ['How to download?','Press Save and choose PNG, JPG or .udxz. You can also save to My Designs.']];
+ ['How to download?','Press Save, choose JPG, PNG or PDF, pick Low Res, Social or Print quality or set the exact size, then Save. More save options has .udxz and My Designs.']];
 function renderTutorials(){
  $('#tutorials').innerHTML=TUTORIALS.map(([t,b],i)=>`<div class="tut"><button data-tut="${i}">${esc(t)}<span>${ic('back')}</span></button>
  <div class="tut-body" id="tut${i}" hidden>${esc(b)}</div></div>`).join('');
@@ -2063,6 +2208,6 @@ function init(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutosave()});
  window.__SD={get canvas(){return canvas},get pages(){return pages},get W(){return W},get H(){return H},
   newDesign,openTemplate,importFile,addAction,toolAction,objectAction,ungroupObject,applyEffect,
-  saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,TEMPLATES,SHAPES};
+  saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,renderExactBlob,makePdfBlob,exportExact,saveSheet,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,TEMPLATES,SHAPES};
 }
 document.addEventListener('DOMContentLoaded',init);

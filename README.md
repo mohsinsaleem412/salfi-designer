@@ -29,3 +29,8 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 ## v7 (22 Dec 2026)
 - Autosave fixed: current design auto-saves into My Designs (same record, no duplicates) on every change, on Go Home, and when app is closed/hidden (pagehide/visibility). Reopening app shows it in My Designs, editable. Blank designs don't pollute My Designs; deleted designs stay deleted; old v6 autosave recovered once into My Designs.
 - Autosave no longer clears selection. Full audit retest: screens home/online/my/folder/fonts/tutorials, editor features (deep 75/76, Google Amiri verified isolated PASS), assets 5/5, targeted 15/15, autosave audit 23/23, responsive mobile/tablet/desktop. Cache v7.
+
+## v8 (22 Dec 2026)
+
+- Save Image dialog like the reference screenshots, own emerald/gold style: file name, file type JPG/PNG/PDF (PDF free, no premium, no video/GIF), quality Low Res 500px / Social 1080px / Print 3000px, exact size W × H with slider, Close/Save. Exports are rendered at the exact chosen pixel size and format; PDF is a real full-page PDF. More save options keeps My Designs, all-pages PNG, .udxz, project file and Share.
+- Feature icons redrawn modern and recognisable (two-tone detailed glyphs in tinted tiles) across home, bottom nav, editor top bar, toolbars, ADD NEW, Tools, Text Effects and menus — own style, each icon shows its feature. Cache v8.

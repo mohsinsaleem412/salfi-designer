@@ -324,3 +324,78 @@ input[type=color]{width:44px;height:44px;border:0;padding:0;background:none}
 .ov-dist{position:absolute;background:rgba(17,24,39,.85);color:#fff;font-size:11px;font-family:Roboto;padding:2px 7px;border-radius:99px;white-space:nowrap}
 .check-row{display:flex;gap:9px;align-items:center;font-weight:700;color:var(--em2);margin:10px 0}
 .check-row input{width:20px;height:20px;accent-color:var(--em)}
+
+/* ===== v8: recognisable modern feature icons (own style) ===== */
+.ic-fill{opacity:.22}
+.add-ic{width:58px;height:58px;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.18),0 10px 20px rgba(5,59,46,.25)}
+.add-ic svg{width:32px;height:32px;stroke-width:1.8}
+.add-item{gap:7px;font-weight:700}
+.hero-ic{width:58px;height:58px;border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -8px 14px rgba(0,0,0,.18),0 10px 20px rgba(5,59,46,.25)}
+.hero-ic svg{width:32px;height:32px}
+.tool{gap:3px;min-width:62px;padding:5px 7px}
+.tool svg{width:36px;height:36px;padding:7px;border-radius:13px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2);box-shadow:inset 0 1px 0 #fff,0 3px 8px rgba(5,59,46,.1)}
+.tool[data-tool="delete"] svg,.tool[data-tool="deleteall"] svg{background:linear-gradient(145deg,#fee2e2,#fecaca);color:#991b1b}
+.tool[data-tool="color"] svg,.tool[data-tool="bgcolor"] svg,.tool[data-tool="pagecolors"] svg,.tool[data-tool="gradient"] svg,.tool[data-tool="pattern"] svg,.tool[data-tool="textbg"] svg{background:linear-gradient(145deg,#fef3c7,#fde68a);color:#92400e}
+.tool[data-tool="font"] svg,.tool[data-tool="edittext"] svg,.tool[data-tool="format"] svg,.tool[data-tool="spacing"] svg,.tool[data-tool="curve"] svg,.tool[data-tool="texteffect"] svg,.tool[data-tool="multistyle"] svg,.tool[data-tool="breaktext"] svg,.tool[data-tool="updatetexts"] svg{background:linear-gradient(145deg,#ede9fe,#ddd6fe);color:#5b21b6}
+.tool[data-tool="addnew"] svg{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#3d2f04}
+.tool[data-tool="deselect"] svg{background:linear-gradient(145deg,#fff7ed,#ffedd5);color:#9a3412}
+#floatTop button svg{width:30px;height:30px;padding:5px;border-radius:11px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2)}
+#floatTop .save svg{background:rgba(255,255,255,.18);color:#fff;width:24px;height:24px;padding:4px}
+#bottomNav button svg{width:32px;height:32px;padding:6px;border-radius:12px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2)}
+#bottomNav button.on svg{background:linear-gradient(145deg,var(--em3),var(--em2));color:#fff}
+#bottomNav .plus svg{background:none;padding:0;width:28px;height:28px;color:#3d2f04}
+.menu-item svg{width:36px;height:36px;padding:7px;border-radius:12px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2);flex:0 0 36px}
+.om-top svg{width:36px;height:36px;padding:7px;border-radius:12px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2)}
+.align-grid button svg{width:34px;height:34px;padding:6px;border-radius:11px;background:linear-gradient(145deg,#eef7f2,#dcefe5);color:var(--em2)}
+#objTools svg{width:24px;height:24px}
+.icon-btn svg{width:22px;height:22px}
+/* ===== v8 Save Image dialog ===== */
+#sheet.mode-modal:has(.save-dialog){top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:92dvh;border-radius:30px}
+#sheet.mode-modal:has(.save-dialog) .sheet-head{padding:20px 22px 4px}
+#sheet.mode-modal:has(.save-dialog) #sheetTitle{font-size:23px;color:var(--ink)}
+#sheet.mode-modal:has(.save-dialog) .drag{display:none}
+#sheet.mode-modal:has(.save-dialog) #sheetClose{width:42px;height:42px;border-radius:50%;background:#f1f5f3}
+.save-dialog{padding:4px 4px 2px}
+.save-sec{padding:14px 2px;border-bottom:1px solid #edf2ef}
+.save-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.8px;color:#7a8a83;margin-bottom:9px}
+.save-name{display:flex;align-items:center;gap:10px;border:1.5px solid #d8e2dc;border-radius:16px;padding:4px 14px;background:#fff}
+.save-name svg{width:22px;height:22px;color:#64766d;flex:0 0 auto}
+.save-name input{flex:1;min-width:0;border:0;outline:0;padding:13px 0;font-size:17px;font-weight:600;background:transparent}
+.save-name .save-edit{display:grid;place-items:center;color:#9db3a8}
+.save-name .save-edit svg{width:19px;height:19px}
+.save-name:focus-within{border-color:var(--em3);box-shadow:0 0 0 3px rgba(10,122,92,.14)}
+.save-type{width:100%;display:flex;align-items:center;gap:12px;text-align:start;border:1.5px solid #d8e2dc;border-radius:16px;padding:15px 16px;background:#f7faf8}
+.save-type svg{width:25px;height:25px;color:#334155;flex:0 0 auto}
+.save-type svg:last-child{margin-inline-start:auto;width:21px;height:21px}
+.save-type b{font-size:17px}
+.save-type span{color:var(--mut);font-size:15px}
+.save-type-list{margin-top:10px;border:1.5px solid #d8e2dc;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 34px rgba(5,59,46,.14)}
+.save-type-opt{width:100%;display:flex;align-items:center;gap:13px;text-align:start;padding:14px 16px;border-bottom:1px solid #edf2ef}
+.save-type-opt:last-child{border-bottom:0}
+.save-type-opt>svg{width:27px;height:27px;color:#334155;flex:0 0 auto}
+.save-type-opt span{flex:1;display:flex;flex-direction:column}
+.save-type-opt b{font-size:16.5px}
+.save-type-opt small{color:var(--mut);font-size:13.5px}
+.save-type-opt .save-check{flex:0 0 auto;color:var(--em3);visibility:hidden}
+.save-type-opt .save-check svg{width:23px;height:23px}
+.save-type-opt.on{background:#eaf6f0}
+.save-type-opt.on .save-check{visibility:visible}
+.save-quality{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.save-q{display:flex;flex-direction:column;align-items:center;gap:2px;padding:15px 4px 12px;border:1.5px solid #d8e2dc;border-radius:18px;background:#fff;color:#334155}
+.save-q svg{width:29px;height:29px;margin-bottom:4px}
+.save-q b{font-size:15.5px}
+.save-q small{color:var(--mut);font-size:13px}
+.save-q.on{border-color:var(--em3);background:#eaf6f0;color:var(--em2);box-shadow:0 0 0 3px rgba(10,122,92,.13)}
+.save-size{display:flex;align-items:center;gap:11px}
+.save-size input{flex:1;min-width:0;text-align:center;padding:14px 8px;border:1.5px solid #d8e2dc;border-radius:15px;font-size:17px;font-weight:700;outline:none;background:#fff}
+.save-size input:focus{border-color:var(--em3)}
+.save-size span{color:var(--mut);font-weight:700}
+.save-slider{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mut);font-size:20px;font-weight:700}
+.save-slider input{flex:1;accent-color:var(--em3);height:30px}
+.save-more-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;font-weight:800;color:var(--em2)}
+.save-more-btn svg{width:19px;height:19px}
+.save-actions{display:flex;gap:13px;padding:16px 2px 4px}
+.save-close{flex:1;padding:16px;border-radius:17px;background:#eef3f0;color:#334155;font-size:16.5px;font-weight:800}
+.save-go{flex:1.25;display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:17px;background:linear-gradient(145deg,var(--em3),var(--em2));color:#fff;font-size:16.5px;font-weight:800;box-shadow:0 10px 24px rgba(5,59,46,.3)}
+.save-go svg{width:21px;height:21px}
+@media(max-height:700px){.save-sec{padding:10px 2px}.save-q{padding:10px 4px 8px}.save-actions{padding-top:10px}}
