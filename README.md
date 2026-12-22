@@ -46,3 +46,8 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 ## v11 (22 Dec 2026)
 - Break Apart rebuilt on real glyph outlines: HarfBuzz shaping (bundled lib/hb.js+hb.wasm+hbjs.js) + opentype.js outlines, bidi runs for digits/Latin inside Urdu, contours split so every letter and dot (نقطہ) is a separate movable part, holes preserved, fitted exactly onto the rendered text position/size/rotation. Bundled TTFs for PDMS Kalam, Noto Nastaliq Urdu (regular+bold), Noto Naskh Arabic so outlines work offline; registry/uploaded TTF-OTF fonts also outline. WOFF-only fonts (e.g. some Google Fonts downloads) fall back to an improved high-res smoothed trace.
 - ADD NEW rebuilt like the reference screenshot arrangement: grey cells, solid saturated rounded tiles with white recognisable glyphs (own-drawn), same order/colours family; Video/Audio/AI still excluded, Templates/Fonts after Backgrounds. Cache v11.
+
+## v12 (22 Dec 2026)
+- Google Fonts is now a proper online section (editor font sheet + home Fonts): dedicated "Search Google Fonts online…" box at top of the section, your saved Google Fonts shown first, online results below with count; tap downloads (internet first time) and applies to design text, saved fonts work offline. Existing included fonts kept.
+- Home green banner made smart/small (compact padding, smaller title/icon). Removed the س logo box beside "Urdu Editor" and removed the top Download button next to Open File (Save in editor remains).
+- Cache v12.

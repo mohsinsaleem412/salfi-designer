@@ -846,21 +846,37 @@ function obtainedFonts(){
   ...Object.keys(googleFonts).filter(n=>!BUILTIN.includes(n)&&!(fontEntry(n)&&fontEntry(n).file)&&!installedFonts[n])
     .map(n=>({name:n,lang:(googleCatalogEntry(n)&&googleCatalogEntry(n).a)?'ur':'en',file:'google'}))];
 }
-function fontListHTML(preview){
- if(fontFilter==='google'){
+function googleResultsHTML(preview){
   const q=fontQuery;
+  const saved=Object.keys(googleFonts).filter(n=>!q||n.toLowerCase().includes(q));
   let list=GOOGLE_CATALOG.filter(f=>!q||f.n.toLowerCase().includes(q));
   if(!q)list=[...list.filter(f=>f.a),...list.filter(f=>!f.a)];
-  list=list.slice(0,80);
-  return `<p class="sub">Google Fonts online — tap a font, it downloads and applies to your text. Saved fonts work offline after first use.</p>`+
-   list.map(f=>{
+  const total=list.length;list=list.slice(0,60);
+  const row=f=>{
     const loaded=loadedFonts.has(f.n)||!!googleFonts[f.n];
     const sample=f.a?(preview||'محفلِ ذکر و نعت'):(preview&&!/[؀-ۿ]/.test(preview)?preview:'Salfi Design');
     return`<button class="font-row" data-gfont="${esc(f.n)}"><span class="font-prev">
      <span class="sample" style="font-family:'${esc(loaded?f.n:(f.a?'Noto Nastaliq Urdu':'Roboto'))}'">${esc(sample)}</span>
      <small>${esc(f.n)} • ${esc(f.c)}${f.a?' • Arabic/Urdu':''}</small></span>
-     <span class="font-badge ${loaded?'ok':'up'}">${loaded?'Saved':'Google ↓'}</span></button>`}).join('')
-   ||'<p class="sub">No Google font found for this search.</p>';
+     <span class="font-badge ${loaded?'ok':'up'}">${loaded?'Saved':'Download ↓'}</span></button>`};
+  return (saved.length?`<div class="sec-title">Your Saved Google Fonts (${saved.length})</div>`+
+    saved.map(n=>row(googleCatalogEntry(n)||{n,c:'Google Fonts',a:/[؀-ۿ]/.test(n)?1:0})).join(''):'')+
+   `<div class="sec-title">${q?'Online Results':'Popular Online'} (${total})</div>`+
+   (list.map(row).join('')||'<p class="sub">No Google font found online for this search. Try another name.</p>');
+}
+function bindGoogleSearch(el,preview,target,rerender){
+  const inp=el.querySelector('.gf-online-q');if(!inp)return;
+  inp.oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();
+    const top=el.querySelector('#fontQ')||document.querySelector('#homeFontSearch');
+    if(top&&document.activeElement!==top)top.value=e.target.value;
+    const r=el.querySelector('.gf-results');if(r){r.innerHTML=googleResultsHTML(preview);bindFontRows(el,target,rerender)}};
+}
+function fontListHTML(preview){
+ if(fontFilter==='google'){
+  return `<div class="gf-box"><b>Google Fonts — Online</b>
+   <p class="sub" style="margin:3px 0 0">Search ${GOOGLE_CATALOG.length} Google Fonts online. Tap a font — it downloads (internet needed first time) and applies to your design. Saved fonts then work offline.</p>
+   <div class="gf-search"><input class="gf-online-q" type="search" placeholder="Search Google Fonts online… e.g. Amiri, Cairo, Poppins" value="${esc(fontQuery)}" autocomplete="off"></div></div>
+   <div class="gf-results">${googleResultsHTML(preview)}</div>`;
  }
  const recFonts=JSON.parse(localStorage.getItem('salfi-recent-fonts')||'[]');
  const all=obtainedFonts().sort((a,b)=>(recFonts.indexOf(a.name)+99*(recFonts.indexOf(a.name)<0))-(recFonts.indexOf(b.name)+99*(recFonts.indexOf(b.name)<0)));
@@ -902,7 +918,7 @@ function fontSheet(target){
   <div class="chips">${chips.map(([v,l])=>`<button class="chip ${fontFilter===v?'on':''}" data-ff="${v}">${l}</button>`).join('')}</div>
   <p class="sub">Only real fonts are listed. Search Google Fonts online for more, or upload your own font file.</p>
   <div id="fontRows">${fontListHTML(preview)}</div>`,el=>{
-  const bind=()=>bindFontRows(el,target,()=>fontSheet(target));
+  const bind=()=>{bindFontRows(el,target,()=>fontSheet(target));bindGoogleSearch(el,preview,target,()=>fontSheet(target))};
   bind();ensureAllBundled().then(()=>{const r=$('#fontRows');if(r&&!r._done&&fontFilter!=='google'){r._done=true;r.innerHTML=fontListHTML(preview);bind()}});
   el.querySelector('#fontQ').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();$('#fontRows').innerHTML=fontListHTML(preview);bind()};
   el.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.ff;fontSheet(target)});
@@ -2370,6 +2386,7 @@ function renderHomeFonts(){
  $$('#homeFontChips [data-hff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.hff;renderHomeFonts()});
  $('#homeFonts').innerHTML=fontListHTML('');
  bindFontRows($('#homeFonts'),null,renderHomeFonts);
+ bindGoogleSearch($('#homeFonts'),'',null,renderHomeFonts);
  if(!renderHomeFonts._done){renderHomeFonts._done=true;ensureAllBundled().then(()=>{if(!$('#view-fonts').hidden)renderHomeFonts()})}
 }
 const TUTORIALS=[
@@ -2418,7 +2435,6 @@ function init(){
  renderHero();renderBottomNav();renderTemplates();renderMyDesigns();renderHomeRecent();renderTutorials();showView('home');
  $('#homeBtn').onclick=showHome;
  $('#openBtn').onclick=()=>$('#fileInput').click();
- $('#exportBtn').onclick=()=>{if($('#editor').hidden)toast('Open a design first');else saveSheet()};
  $$('[data-act="new"]').forEach(b=>b.onclick=newDesignSheet);
  $$('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
  $('#tplSearch').oninput=e=>{tplQuery=e.target.value.trim();renderTemplates()};
@@ -2428,7 +2444,9 @@ function init(){
   localStorage.setItem('salfi-folders',JSON.stringify(f));myFolderFilter=v;renderMyDesigns();toast('Folder created')});
  $('#folderOpenFile').onclick=()=>$('#fileInput').click();
  $('#folderAddImg').onclick=()=>$('#assetInput').click();
- $('#homeFontSearch').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();renderHomeFonts()};
+ $('#homeFontSearch').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();
+  if(fontFilter==='google'){const r=$('#homeFonts .gf-results');if(r){r.innerHTML=googleResultsHTML('');bindFontRows($('#homeFonts'),null,renderHomeFonts);const g=$('#homeFonts .gf-online-q');if(g)g.value=e.target.value;return}}
+  renderHomeFonts()};
  $('#homeFontUpload').onclick=()=>{pendingFontName=null;$('#fontInput').click()};
  ensureAllBundled();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
