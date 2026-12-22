@@ -632,12 +632,31 @@ function promptModal(title,label,value,onOk){
 }
 /* ---------- ADD NEW (placement like reference; own icons/colours; no Video/Audio/AI) ---------- */
 const ADD_ITEMS=[
- ['gallery','gallery','Gallery Pic','#2563eb'],['stock','stock','Stock Images','#7c3aed'],['myfolder','folder','My Folder','#0d9488'],['addtext','text','Add Text','#ea580c'],
- ['tools','tools','Tools','#475569'],['borders','border','Borders','#d97706'],['table','table','Table','#0a7a5c'],['draw','draw','Draw','#dc2626'],
- ['pen','pen','Pen Tool','#7c3aed'],['logos','logo','Logos','#0a7a5c'],['special','special','Special Text','#0d9488'],['shapes','shapes','Shapes','#0a7a5c'],
- ['png','png','Png Images','#2563eb'],['backgrounds','bg','Backgrounds','#2563eb'],['templates','online','Templates','#065f46'],['fonts','font','Fonts','#c9a227']];
+ ['gallery','gallery','Gallery Pic','#2f6bff'],['stock','stock','Stock Images','#6a4df0'],['myfolder','folder','My Folder','#0e9bb5'],['addtext','text','Add Text','#f06414'],
+ ['tools','tools','Tools','#475569'],['borders','border','Borders','#e8930c'],['table','table','Table','#0d9488'],['draw','draw','Draw','#e11d48'],
+ ['pen','pen','Pen Tool','#7c3aed'],['logos','logo','Logos','#0d9488'],['special','special','Special Text','#0d9488'],['shapes','shapes','Shapes','#0d9488'],
+ ['png','png','Png Images','#2f6bff'],['backgrounds','bg','Backgrounds','#2f6bff'],['templates','online','Templates','#065f46'],['fonts','font','Fonts','#b45309']];
+/* white glyphs on solid tiles, own-drawn, recognisable like the reference */
+const ADD_GLYPHS={
+ gallery:c=>`<rect x="3" y="5" width="18" height="14" rx="2.5" fill="#fff"/><circle cx="8.6" cy="9.6" r="1.7" fill="${c}"/><path d="M4.5 17.5 9.5 12l3.2 3.4 2.6-2.7 4.2 4.8z" fill="${c}"/>`,
+ stock:c=>`<rect x="7" y="3.5" width="13.5" height="13.5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="3.5" y="7" width="13.5" height="13.5" rx="2.5" fill="#fff"/><circle cx="8" cy="11.4" r="1.5" fill="${c}"/><path d="M5 19l4.2-4.6 2.8 3 2.3-2.4 2.2 2.5z" fill="${c}"/>`,
+ folder:()=>`<path d="M3.5 6.5A1.8 1.8 0 0 1 5.3 4.7h4l2 2.3h7.4a1.8 1.8 0 0 1 1.8 1.8v8.4a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>`,
+ text:()=>`<text x="12" y="16.5" text-anchor="middle" font-family="Roboto,Arial" font-size="11.5" font-weight="700" fill="#fff">Aa</text>`,
+ tools:()=>`<g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 3.8a3.4 3.4 0 0 0-3.1 4.6L6 15.1a1.9 1.9 0 1 0 2.7 2.7l6.7-6.7a3.4 3.4 0 0 0 4.6-3.1l-2.7 2.7-2.4-.6-.6-2.4z" fill="#fff" stroke="none"/><path d="M4.8 4.8l4.6 4.6M11.6 11.6l5.6 5.6M17.2 17.2l2.3 2.3M4.2 6.4 6.4 4.2l3.4 3.4-2.2 2.2z" fill="#fff" stroke="none"/></g>`,
+ border:c=>`<rect x="3.5" y="4" width="17" height="12" rx="1.8" fill="#fff"/><rect x="6" y="6.5" width="12" height="7" rx="1" fill="${c}"/><path d="M8 20l2.2-4M16 20l-2.2-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+ table:()=>`<g fill="#fff"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></g>`,
+ draw:()=>`<path d="M16.9 3.6a2.1 2.1 0 0 1 3 3L11 15.5l-4.2 1.1 1.1-4.2z" fill="#fff"/><path d="M6.8 16.8c-.9 1.6-1.7 3-2.3 4.4 1.4-.6 2.8-1.4 4.4-2.3z" fill="#fff"/>`,
+ pen:()=>`<rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M15.8 7.2 9.6 13.4l-.8 3 3-.8 6.2-6.2a1.6 1.6 0 0 0-2.2-2.2z" fill="#fff"/>`,
+ logo:c=>`<g fill="#fff"><circle cx="12" cy="5.4" r="2.5"/><circle cx="16.7" cy="7.3" r="2.5"/><circle cx="18.6" cy="12" r="2.5"/><circle cx="16.7" cy="16.7" r="2.5"/><circle cx="12" cy="18.6" r="2.5"/><circle cx="7.3" cy="16.7" r="2.5"/><circle cx="5.4" cy="12" r="2.5"/><circle cx="7.3" cy="7.3" r="2.5"/></g><circle cx="12" cy="12" r="3.1" fill="${c}"/>`,
+ special:()=>`<path d="M4 16.5c2.6-6.8 5.4-9.6 7.6-8.2 1.8 1.2.4 3.9-1.6 5.2 2.8-.8 5.6-1.9 9.6-4.2M4.5 19.5c4.5 1.4 10.5 1.2 15-1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+ shapes:()=>`<path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6zM4 7.6l8 4.4 8-4.4M12 12v8.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>`,
+ png:()=>`<path d="m12 3.8 2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.8l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>`,
+ bg:c=>`<rect x="4" y="4.5" width="16" height="15" rx="2.2" fill="#fff"/><path d="M4 9.2h16" stroke="${c}" stroke-width="1.8"/>`,
+ online:c=>`<rect x="3.5" y="4.5" width="17" height="15" rx="2.2" fill="#fff"/><rect x="6" y="7" width="5.4" height="4.6" rx="1" fill="${c}"/><rect x="12.8" y="7" width="5.2" height="2" rx="1" fill="${c}"/><rect x="12.8" y="10.4" width="5.2" height="2" rx="1" fill="${c}"/><rect x="6" y="13.4" width="12" height="3.6" rx="1" fill="${c}"/>`,
+ font:()=>`<text x="12" y="16.8" text-anchor="middle" font-family="Roboto,Arial" font-size="11" font-weight="700" fill="#fff">An</text>`};
+const addGlyph=(i,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${(ADD_GLYPHS[i]||ADD_GLYPHS.shapes)(c)}</svg>`;
 function addNewSheet(){
- openSheet('ADD NEW',`<div class="add-grid">${ADD_ITEMS.map(([a,i,l,c])=>`<button class="add-item" data-add="${a}"><span class="add-ic" style="background:${c}14;color:${c};border:1px solid ${c}2e">${ic(i)}</span>${l}</button>`).join('')}</div>`,el=>{
+ openSheet('ADD NEW',`<div class="add-grid">${ADD_ITEMS.map(([a,i,l,c])=>`<button class="add-item" data-add="${a}"><span class="add-ic" style="background:${c}">${addGlyph(i,c)}</span>${l}</button>`).join('')}</div>`,el=>{
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addAction(b.dataset.add));
  });
 }
@@ -1348,7 +1367,189 @@ function pointInPoly(p,poly){let inside=false;
   const[xi,yi]=poly[i],[xj,yj]=poly[j];
   if(((yi>p[1])!==(yj>p[1]))&&(p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi))inside=!inside}
  return inside}
+
+/* ---------- Break Apart (glyph outlines: HarfBuzz shaping + opentype.js) ---------- */
+const BUILTIN_FONT_FILES={'PDMS Kalam':'fonts/pdms-kalam.ttf','Noto Naskh Arabic':'fonts/NotoNaskhArabic-Regular.ttf','Roboto':'fonts/Roboto-Regular.ttf'};
+let _hbPromise=null;const _fontBufCache={};
+function loadHarfBuzz(){
+ if(!_hbPromise)_hbPromise=(async()=>{
+  if(typeof createHarfBuzz==='undefined'||typeof hbjs==='undefined'||typeof opentype==='undefined')throw new Error('libs missing');
+  const mod=await createHarfBuzz({locateFile:f=>'lib/'+f});
+  return hbjs(mod);
+ })();
+ return _hbPromise;
+}
+async function fontBufferFor(o){
+ const name=o.fontFamily,bold=(o.fontWeight==='bold'||+o.fontWeight>=600);
+ let src=null;
+ if(name==='Noto Nastaliq Urdu')src=bold?'fonts/NotoNastaliqUrdu-Bold.ttf':'fonts/NotoNastaliqUrdu-Regular.ttf';
+ else if(installedFonts[name])src=installedFonts[name];
+ else if(BUILTIN_FONT_FILES[name])src=BUILTIN_FONT_FILES[name];
+ else{const e=fontEntry(name);if(e&&e.file)src=e.file;else if(googleFonts[name])src=googleFonts[name]}
+ if(!src)return null;
+ const key=name+(bold?'|b':'');
+ if(_fontBufCache[key])return _fontBufCache[key];
+ const buf=await(await fetch(src)).arrayBuffer();
+ const magic=new TextDecoder().decode(new Uint8Array(buf.slice(0,4)));
+ if(magic==='wOF2'||magic==='wOFF')return null; /* opentype.js cannot parse woff */
+ _fontBufCache[key]=buf;return buf;
+}
+function bidiRuns(line,paraRtl){
+ const cls=ch=>{const c=ch.codePointAt(0);
+  if((c>=0x0600&&c<=0x06FF&&!(c>=0x0660&&c<=0x0669)&&!(c>=0x06F0&&c<=0x06F9))||(c>=0x0750&&c<=0x077F)||(c>=0x08A0&&c<=0x08FF)||(c>=0xFB50&&c<=0xFDFF)||(c>=0xFE70&&c<=0xFEFF))return'R';
+  if((c>=0x41&&c<=0x5A)||(c>=0x61&&c<=0x7A)||(c>=0x30&&c<=0x39)||(c>=0x0660&&c<=0x0669)||(c>=0x06F0&&c<=0x06F9)||(c>=0x00C0&&c<=0x024F))return'L';
+  return'N'};
+ const chars=[...line],kinds=chars.map(cls);
+ for(let i=0;i<kinds.length;i++)if(kinds[i]==='N'){
+  let a=i-1;while(a>=0&&kinds[a]==='N')a--;
+  let b=i+1;while(b<kinds.length&&kinds[b]==='N')b++;
+  const ka=a>=0?kinds[a]:null,kb=b<kinds.length?kinds[b]:null;
+  kinds[i]=(ka&&ka===kb)?ka:(paraRtl?'R':'L');
+ }
+ const runs=[];
+ chars.forEach((ch,i)=>{const d=kinds[i]==='R'?'rtl':'ltr';
+  if(runs.length&&runs[runs.length-1].dir===d)runs[runs.length-1].text+=ch;
+  else runs.push({dir:d,text:ch})});
+ return runs;
+}
+function flattenCmds(cmds){
+ const pts=[];let cur=[0,0],start=[0,0];
+ const quad=(p0,p1,p2)=>{for(let i=1;i<=8;i++){const t=i/8,u=1-t;pts.push([u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]])}};
+ const cub=(p0,p1,p2,p3)=>{for(let i=1;i<=10;i++){const t=i/10,u=1-t;pts.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]])}};
+ cmds.forEach(c=>{
+  if(c.type==='M'){cur=start=[c.x,c.y];pts.push(cur)}
+  else if(c.type==='L'){cur=[c.x,c.y];pts.push(cur)}
+  else if(c.type==='Q'){quad(cur,[c.x1,c.y1],[c.x,c.y]);cur=[c.x,c.y]}
+  else if(c.type==='C'){cub(cur,[c.x1,c.y1],[c.x2,c.y2],[c.x,c.y]);cur=[c.x,c.y]}
+  else if(c.type==='Z'){cur=start}
+ });
+ return pts;
+}
 async function breakApartText(o){
+ if(!isText(o)){toast('Select text first');return}
+ busy(true,'Breaking text into paths…');
+ try{
+  const buf=await fontBufferFor(o);
+  if(!buf)throw new Error('no outline font file');
+  const hb=await loadHarfBuzz();
+  const font=opentype.parse(buf.slice(0));
+  const blob=hb.createBlob(new Uint8Array(buf));const face=hb.createFace(blob,0);
+  const hfont=hb.createFont(face);const upem=face.upem;hfont.setScale(upem,upem);
+  const size=o.fontSize||40,scale=size/upem;
+  const spacing=(o.charSpacing||0)*size/1000;
+  const paraRtl=o.direction==='rtl'||/[؀-ۿ]/.test(o.text||'');
+  const lines=(o._textLines&&o._textLines.length?o._textLines:String(o.text||'').split('\n'));
+  const lineH=size*(o.lineHeight||1.16);
+  /* shape every line into glyph contours (local coords, baseline per line) */
+  const lineGlyphs=[];let maxLineW=0;
+  lines.forEach((line,li)=>{
+   const runs=bidiRuns(line,paraRtl);
+   const shaped=runs.map(run=>{
+    const buffer=hb.createBuffer();buffer.addText(run.text);
+    buffer.guessSegmentProperties();buffer.setDirection(run.dir);
+    hb.shape(hfont,buffer);
+    const infos=buffer.getGlyphInfosAndPositions();buffer.destroy();
+    const w=infos.reduce((s,i)=>s+i.x_advance*scale+spacing,0);
+    return{infos,w};
+   });
+   const lineW=shaped.reduce((s,r)=>s+r.w,0);maxLineW=Math.max(maxLineW,lineW);
+   const ordered=paraRtl?[...shaped].reverse():shaped;
+   let pen=0;const glyphs=[];
+   ordered.forEach(run=>{
+    run.infos.forEach(info=>{
+     const glyph=font.glyphs.get(info.codepoint);
+     if(glyph&&glyph.path&&glyph.path.commands.length){
+      const p=glyph.getPath(pen+info.x_offset*scale,li*lineH+size*0.8-info.y_offset*scale,size);
+      /* split glyph path into contours */
+      let contour=[];
+      p.commands.forEach(c=>{contour.push(c);if(c.type==='Z'){glyphs.push(contour);contour=[]}});
+      if(contour.length)glyphs.push(contour);
+     }
+     pen+=info.x_advance*scale+spacing;
+    });
+   });
+   lineGlyphs.push({glyphs,lineW});
+  });
+  hfont.destroy();face.destroy();blob.destroy();
+  /* align lines inside the textbox width */
+  const boxW=(o.type==='textbox'&&o.width)?o.width:maxLineW;
+  const contours=[];
+  lineGlyphs.forEach(({glyphs,lineW})=>{
+   let dx=0;const align=o.textAlign||'left';
+   if(align==='center')dx=(boxW-lineW)/2;
+   else if(align==='right'||(paraRtl&&align==='left'))dx=boxW-lineW;
+   glyphs.forEach(cmds=>contours.push(cmds.map(c=>{const n={type:c.type};
+    ['x','x1','x2'].forEach(k=>{if(c[k]!=null)n[k]=c[k]+dx});
+    ['y','y1','y2'].forEach(k=>{if(c[k]!=null)n[k]=c[k]});return n})));
+  });
+  if(!contours.length)throw new Error('no glyph outlines');
+  /* group contours: outer + holes (dots stay separate parts) */
+  const items=contours.map(cmds=>{const pts=flattenCmds(cmds);
+   return{cmds,pts,area:Math.abs(polyArea(pts)),depth:0,holes:[]}}).filter(i=>i.pts.length>2&&i.area>0.01);
+  items.forEach(it=>{items.forEach(other=>{if(other!==it&&pointInPoly(it.pts[0],other.pts))it.depth++})});
+  const outers=items.filter(i=>i.depth%2===0);
+  items.filter(i=>i.depth%2===1).forEach(hole=>{
+   const parent=outers.filter(o2=>pointInPoly(hole.pts[0],o2.pts)).sort((a,b)=>a.area-b.area)[0];
+   if(parent)parent.holes.push(hole)});
+  /* outline union bbox */
+  let ox1=1e9,oy1=1e9,ox2=-1e9,oy2=-1e9;
+  items.forEach(i=>i.pts.forEach(p=>{ox1=Math.min(ox1,p[0]);oy1=Math.min(oy1,p[1]);ox2=Math.max(ox2,p[0]);oy2=Math.max(oy2,p[1])}));
+  /* rendered alpha bbox of the original text (exact placement) */
+  await ensureFont(o.fontFamily);
+  const clone=await new Promise(res=>o.clone(c=>res(c),['_name']));
+  clone.set({left:0,top:0,angle:0,flipX:false,flipY:false,fill:'#000000',stroke:null,strokeWidth:0,
+   shadow:null,opacity:1,globalCompositeOperation:'source-over',styles:{}});
+  const sw=Math.max(10,clone.getScaledWidth()),sh=Math.max(10,clone.getScaledHeight());
+  const k=clamp(1400/Math.max(sw,sh),2,10);
+  const el=clone.toCanvasElement({multiplier:k,withoutTransform:false});
+  const data=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+  let ax1=1e9,ay1=1e9,ax2=-1,ay2=-1;
+  for(let y=0;y<el.height;y++)for(let x=0;x<el.width;x++)
+   if(data[(y*el.width+x)*4+3]>40){if(x<ax1)ax1=x;if(x>ax2)ax2=x;if(y<ay1)ay1=y;if(y>ay2)ay2=y}
+  if(ax2<0)throw new Error('empty render');
+  const alphaW=(ax2-ax1+1)/k,alphaH=(ay2-ay1+1)/k;
+  const alphaCx=(ax1+ax2+1)/2/k-sw/2,alphaCy=(ay1+ay2+1)/2/k-sh/2;
+  const outW=Math.max(1,ox2-ox1),outH=Math.max(1,oy2-oy1);
+  const s=alphaW/outW;
+  const ocx=(ox1+ox2)/2,ocy=(oy1+oy2)/2;
+  const c=o.getCenterPoint(),ang=(o.angle||0)*Math.PI/180,cos=Math.cos(ang),sin=Math.sin(ang);
+  const fx=o.flipX?-1:1,fy=o.flipY?-1:1;
+  const xf=([px,py])=>{
+   let x=(s*(px-ocx)+alphaCx)*fx,y=(s*(py-ocy)+alphaCy)*fy;
+   return[c.x+x*cos-y*sin,c.y+x*sin+y*cos]};
+  const cmdD=cmds=>cmds.map(cmd=>{
+   if(cmd.type==='Z')return'Z';
+   if(cmd.type==='M'||cmd.type==='L'){const p=xf([cmd.x,cmd.y]);return cmd.type+p[0].toFixed(2)+' '+p[1].toFixed(2)}
+   if(cmd.type==='Q'){const a=xf([cmd.x1,cmd.y1]),p=xf([cmd.x,cmd.y]);return'Q'+a[0].toFixed(2)+' '+a[1].toFixed(2)+' '+p[0].toFixed(2)+' '+p[1].toFixed(2)}
+   if(cmd.type==='C'){const a=xf([cmd.x1,cmd.y1]),b=xf([cmd.x2,cmd.y2]),p=xf([cmd.x,cmd.y]);
+    return'C'+a[0].toFixed(2)+' '+a[1].toFixed(2)+' '+b[0].toFixed(2)+' '+b[1].toFixed(2)+' '+p[0].toFixed(2)+' '+p[1].toFixed(2)}
+   return''}).join(' ');
+  const fill=typeof o.fill==='string'?o.fill:(o.fill&&o.fill.colorStops?o.fill.colorStops[0].color:'#064e3b');
+  const idx=canvas.getObjects().indexOf(o);
+  fxRemoveCompanions(o);canvas.remove(o);
+  const parts=[];
+  outers.sort((a,b)=>b.area-a.area).forEach((it,n)=>{
+   const d=[it,...it.holes].map(r=>cmdD(r.cmds)).join(' ');
+   const path=new fabric.Path(d,{fill,fillRule:'evenodd',stroke:o.stroke||null,
+    strokeWidth:o.strokeWidth||0,opacity:o.opacity==null?1:o.opacity});
+   const bb=path.getBoundingRect();
+   path._name=(bb.width<16&&bb.height<16?'نقطہ • ':'')+(o.text||'Text').split('\n')[0].slice(0,18)+' • '+(n+1);
+   canvas.insertAt(path,Math.max(0,idx+n),false);parts.push(path);
+  });
+  canvas.discardActiveObject();
+  if(parts.length===1)canvas.setActiveObject(parts[0]);
+  else canvas.setActiveObject(new fabric.ActiveSelection(parts,{canvas}));
+  closeSheet();busy(false);afterChange();
+  toast('Break Apart done — '+parts.length+' parts, each letter/dot moves separately');
+  return parts;
+ }catch(e){
+  console.warn('Glyph Break Apart fallback:',e);
+  busy(false);
+  return breakApartRaster(o);
+ }
+}
+
+async function breakApartRaster(o){
  if(!isText(o)){toast('Select text first');return}
  busy(true,'Breaking text into paths…');
  try{
@@ -1357,14 +1558,14 @@ async function breakApartText(o){
   clone.set({left:0,top:0,angle:0,flipX:false,flipY:false,fill:'#000000',stroke:null,strokeWidth:0,
    shadow:null,opacity:1,globalCompositeOperation:'source-over',styles:{}});
   const sw=Math.max(10,clone.getScaledWidth()),sh=Math.max(10,clone.getScaledHeight());
-  const k=clamp(1100/Math.max(sw,sh),1.5,8);
+  const k=clamp(1800/Math.max(sw,sh),2,14);
   const el=clone.toCanvasElement({multiplier:k,withoutTransform:false});
   const ctx=el.getContext('2d'),W2=el.width,H2=el.height;
   const data=ctx.getImageData(0,0,W2,H2).data;
   const mask=new Uint8Array(W2*H2);
   for(let i=0;i<W2*H2;i++)mask[i]=data[i*4+3]>110?1:0;
   let polys=marchingSquares(mask,W2,H2)
-   .map(p=>simplifyPoly(p,1.1))
+   .map(p=>simplifyPoly(p,0.55))
    .filter(p=>p.length>2&&Math.abs(polyArea(p))>2.5);
   if(!polys.length)throw new Error('no contours');
   /* depth: even = outer part, odd = hole of smallest containing outer */
@@ -1388,7 +1589,11 @@ async function breakApartText(o){
    const rings=[it.p,...(it.holes||[])];
    const d=rings.map(ring=>{
     const pts=ring.map(toDesign);
-    return 'M'+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L')+' Z'}).join(' ');
+    if(pts.length<3)return '';
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    let s='M'+mid(pts[pts.length-1],pts[0]).map(v=>v.toFixed(2)).join(' ');
+    pts.forEach((p,i)=>{const m=mid(p,pts[(i+1)%pts.length]);s+=' Q'+p[0].toFixed(2)+' '+p[1].toFixed(2)+' '+m[0].toFixed(2)+' '+m[1].toFixed(2)});
+    return s+' Z'}).join(' ');
    const path=new fabric.Path(d,{fill,fillRule:'evenodd',stroke:o.stroke||null,
     strokeWidth:o.strokeWidth||0,opacity:o.opacity==null?1:o.opacity});
    const bb=path.getBoundingRect();

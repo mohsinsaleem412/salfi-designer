@@ -42,3 +42,7 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 - Icons redrawn thin clean strokes (1.55), no bold fill overlay, separated shapes; Tools/Shapes/Stock/Gallery/Special/Logo/Pen/Border/Png/Font/Pattern etc recognisable; light tint tiles instead of dark blocks. Reviewed as designer+viewer.
 - Outline presets removed. Bevel & Emboss rebuilt: gradient face + highlight/shadow edge-stroke shading toward/away from light (no ghost glyph copies), stronger defaults, all structure/shading settings live.
 - Home green card: app icon inside, Create New Design box removed (New Design remains in grid/bottom nav), text kept. Cache v10.
+
+## v11 (22 Dec 2026)
+- Break Apart rebuilt on real glyph outlines: HarfBuzz shaping (bundled lib/hb.js+hb.wasm+hbjs.js) + opentype.js outlines, bidi runs for digits/Latin inside Urdu, contours split so every letter and dot (نقطہ) is a separate movable part, holes preserved, fitted exactly onto the rendered text position/size/rotation. Bundled TTFs for PDMS Kalam, Noto Nastaliq Urdu (regular+bold), Noto Naskh Arabic so outlines work offline; registry/uploaded TTF-OTF fonts also outline. WOFF-only fonts (e.g. some Google Fonts downloads) fall back to an improved high-res smoothed trace.
+- ADD NEW rebuilt like the reference screenshot arrangement: grey cells, solid saturated rounded tiles with white recognisable glyphs (own-drawn), same order/colours family; Video/Audio/AI still excluded, Templates/Fonts after Backgrounds. Cache v11.
