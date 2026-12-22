@@ -156,7 +156,7 @@ async function ensureFont(name){
  else return false;
  try{const ff=new FontFace(name,`url(${src})`);await ff.load();document.fonts.add(ff);loadedFonts.add(name);return true}catch(err){return false}
 }
-async function ensureAllBundled(){for(const f of FONT_REGISTRY)if(f.file)await ensureFont(f.name);for(const n in installedFonts)await ensureFont(n);for(const n in googleFonts)await ensureFont(n)}
+async function ensureAllBundled(){/* v14 lazy: only fonts actually used in the design */const used=new Set(BUILTIN);try{if(canvas)canvas.getObjects().forEach(o=>{if(o.fontFamily)used.add(o.fontFamily);if(o.getObjects)o.getObjects().forEach(x=>x.fontFamily&&used.add(x.fontFamily))})}catch(e){}await Promise.all([...used].map(n=>ensureFont(n).catch(()=>false)))}
 const FONT_MAP={'a-jameel-noori-nastaleeq':'Noto Nastaliq Urdu','jameel noori nastaleeq':'Noto Nastaliq Urdu','alqalam-alvi-nastaleeq':'Noto Nastaliq Urdu','alqalam alvi nastaleeq':'Noto Nastaliq Urdu','aslam':'PDMS Kalam','opensans-extrabold':'OpenSans Extrabold','coolvetica':'Montserrat','roboto':'Roboto'};
 function mapFont(n){if(!n)return 'Noto Nastaliq Urdu';const k=String(n).toLowerCase();if(FONT_MAP[k])return FONT_MAP[k];
  const hit=FONT_REGISTRY.find(f=>f.name.toLowerCase()===k&&f.file);if(hit)return hit.name;
@@ -642,11 +642,11 @@ const ADD_GLYPHS={
  stock:c=>`<rect x="7" y="3.5" width="13.5" height="13.5" rx="2.5" fill="none" stroke="#fff" stroke-width="1.7"/><rect x="3.5" y="7" width="13.5" height="13.5" rx="2.5" fill="#fff"/><circle cx="8" cy="11.4" r="1.5" fill="${c}"/><path d="M5 19l4.2-4.6 2.8 3 2.3-2.4 2.2 2.5z" fill="${c}"/>`,
  folder:()=>`<path d="M3.5 6.5A1.8 1.8 0 0 1 5.3 4.7h4l2 2.3h7.4a1.8 1.8 0 0 1 1.8 1.8v8.4a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>`,
  text:()=>`<text x="12" y="16.5" text-anchor="middle" font-family="Roboto,Arial" font-size="11.5" font-weight="700" fill="#fff">Aa</text>`,
- tools:c=>`<path d="M7.2 7.2 17.6 17.6" stroke="#fff" stroke-width="2.9" stroke-linecap="round"/><path d="M2.6 7.6 7.6 2.6a1.4 1.4 0 0 1 2 0l1.4 1.4a1.4 1.4 0 0 1 0 2l-5 5a1.4 1.4 0 0 1-2 0L2.6 9.6a1.4 1.4 0 0 1 0-2z" fill="#fff"/><path d="M17.9 3.2a3.6 3.6 0 0 0-3.4 4.9L7.2 15.4a2 2 0 1 0 2.8 2.8l7.3-7.3a3.6 3.6 0 0 0 4.9-3.4l-2.9 2.9-2.5-.7-.7-2.5z" fill="#fff" stroke="${c}" stroke-width="1.1" stroke-linejoin="round"/>`,
+ tools:()=>`<g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0.6 0.6) scale(0.95)"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></g><g transform="translate(23.4 0.6) scale(-0.95 0.95)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></g></g>`,
  border:c=>`<rect x="3.5" y="4" width="17" height="12" rx="1.8" fill="#fff"/><rect x="6" y="6.5" width="12" height="7" rx="1" fill="${c}"/><path d="M8 20l2.2-4M16 20l-2.2-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
  table:()=>`<g fill="#fff"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></g>`,
- draw:c=>`<path d="M19.6 3.1a1.9 1.9 0 0 1 2.7 2.7l-6.9 6.9-2.7-2.7z" fill="#fff"/><path d="M12.2 10.5l2.7 2.7-2.2 2.2a5.4 5.4 0 0 1-2.7-2.7z" fill="#fff"/><path d="M9.7 13.2c.6 1.1 1.6 2.1 2.7 2.7-1.9 1.9-4.6 3.6-8.1 5 .9-3.6 2.6-6.2 5.4-7.7z" fill="#fff"/><path d="M12.9 9.8l2.7 2.7M10.2 12.9l2.7 2.7" stroke="${c}" stroke-width="1.05" stroke-linecap="round"/>`,
- pen:()=>`<rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M15.8 7.2 9.6 13.4l-.8 3 3-.8 6.2-6.2a1.6 1.6 0 0 0-2.2-2.2z" fill="#fff"/>`,
+ draw:()=>`<g fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m14.622 17.897-10.68-2.913"/><path d="M18.376 2.622a1 1 0 1 1 3.002 3.002L17.36 9.643a.5.5 0 0 0 0 .707l.944.944a2.41 2.41 0 0 1 0 3.408l-.944.944a.5.5 0 0 1-.707 0L8.354 7.348a.5.5 0 0 1 0-.707l.944-.944a2.41 2.41 0 0 1 3.408 0l.944.944a.5.5 0 0 0 .707 0z"/><path d="M9 8c-1.804 2.71-3.97 3.46-6.583 3.948a.507.507 0 0 0-.302.819l7.32 8.883a1 1 0 0 0 1.185.204C12.735 20.405 16 16.792 16 15"/></g>`,
+ pen:()=>`<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.6" fill="none" stroke="#fff" stroke-width="1.7"/><g transform="translate(5.4 5.4) scale(0.55)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18"/><path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z"/><path d="m3 3 6.586 6.586"/><circle cx="11" cy="11" r="2"/></g>`,
  logo:c=>`<g fill="#fff"><circle cx="12" cy="5.4" r="2.5"/><circle cx="16.7" cy="7.3" r="2.5"/><circle cx="18.6" cy="12" r="2.5"/><circle cx="16.7" cy="16.7" r="2.5"/><circle cx="12" cy="18.6" r="2.5"/><circle cx="7.3" cy="16.7" r="2.5"/><circle cx="5.4" cy="12" r="2.5"/><circle cx="7.3" cy="7.3" r="2.5"/></g><circle cx="12" cy="12" r="3.1" fill="${c}"/>`,
  special:()=>`<text x="12" y="15.6" text-anchor="middle" font-family="'Dancing Script','Champignon',cursive" font-size="9.3" font-weight="700" fill="#fff" letter-spacing=".1">Special</text>`,
  shapes:()=>`<path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6zM4 7.6l8 4.4 8-4.4M12 12v8.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>`,
@@ -882,11 +882,12 @@ function fontListHTML(preview){
  const all=obtainedFonts().sort((a,b)=>(recFonts.indexOf(a.name)+99*(recFonts.indexOf(a.name)<0))-(recFonts.indexOf(b.name)+99*(recFonts.indexOf(b.name)<0)));
  const list=all.filter(f=>{
    if(fontFilter==='ur'&&f.lang!=='ur')return false;
+   if(fontFilter==='ar'&&f.lang!=='ar')return false;
    if(fontFilter==='en'&&f.lang!=='en')return false;
    if(fontFilter==='installed'&&!installedFonts[f.name]&&!googleFonts[f.name])return false;
    return !fontQuery||f.name.toLowerCase().includes(fontQuery);});
  return list.map(f=>{
-  const sample=f.lang==='ur'?(preview||'محفلِ ذکر و نعت'):(preview&&!/[؀-ۿ]/.test(preview)?preview:'Salfi Design');
+  const sample=(f.lang==='ur'||f.lang==='ar')?(preview||(f.lang==='ar'?'بسم الله الرحمن الرحيم':'محفلِ ذکر و نعت')):(preview&&!/[؀-ۿ]/.test(preview)?preview:'Salfi Design');
   return`<button class="font-row" data-font="${esc(f.name)}"><span class="font-prev">
    <span class="sample" style="font-family:'${esc(f.name)}'">${esc(sample)}</span>
    <small>${esc(f.name)}</small></span>
@@ -894,6 +895,8 @@ function fontListHTML(preview){
   ||'<p class="sub">No font found. Try Google Fonts tab.</p>';
 }
 function bindFontRows(el,target,rerender){
+ /* v14 lazy font previews: load a font file only when its row nears the screen */
+ try{const rows=el.querySelectorAll('[data-font]');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);ensureFont(en.target.dataset.font)}})},{rootMargin:'240px'});rows.forEach(r=>io.observe(r))}else rows.forEach(r=>ensureFont(r.dataset.font))}catch(e){}
  el.querySelectorAll('[data-font]').forEach(b=>b.onclick=async()=>{
   const name=b.dataset.font;await ensureFont(name);
   if(target&&isText(target)){target.set('fontFamily',name);
@@ -912,14 +915,14 @@ function bindFontRows(el,target,rerender){
 }
 function fontSheet(target){
  const preview=target?target.text.split('\n')[0].slice(0,26):'';
- const chips=[['all','All'],['ur','اردو'],['en','English'],['google','Google Fonts'],['installed','Installed']];
+ const chips=[['all','All'],['ur','اردو'],['ar','عربي'],['en','English'],['google','Google Fonts'],['installed','Installed']];
  openSheet('Fonts',`<div class="album-search"><input id="fontQ" type="search" placeholder="Search fonts…" value="${esc(fontQuery)}">
   <button class="pill gold" id="fontUploadBtn">Upload Font</button></div>
   <div class="chips">${chips.map(([v,l])=>`<button class="chip ${fontFilter===v?'on':''}" data-ff="${v}">${l}</button>`).join('')}</div>
   <p class="sub">Only real fonts are listed. Search Google Fonts online for more, or upload your own font file.</p>
   <div id="fontRows">${fontListHTML(preview)}</div>`,el=>{
   const bind=()=>{bindFontRows(el,target,()=>fontSheet(target));bindGoogleSearch(el,preview,target,()=>fontSheet(target))};
-  bind();ensureAllBundled().then(()=>{const r=$('#fontRows');if(r&&!r._done&&fontFilter!=='google'){r._done=true;r.innerHTML=fontListHTML(preview);bind()}});
+  bind();
   el.querySelector('#fontQ').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();$('#fontRows').innerHTML=fontListHTML(preview);bind()};
   el.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.ff;fontSheet(target)});
   el.querySelector('#fontUploadBtn').onclick=()=>{pendingFontName=null;$('#fontInput').click()};
@@ -1389,6 +1392,10 @@ const BUILTIN_FONT_FILES={'PDMS Kalam':'fonts/pdms-kalam.ttf','Noto Naskh Arabic
 let _hbPromise=null;const _fontBufCache={};
 function loadHarfBuzz(){
  if(!_hbPromise)_hbPromise=(async()=>{
+  const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  if(typeof opentype==='undefined')await loadScript('lib/opentype.min.js?v=14');
+  if(typeof createHarfBuzz==='undefined')await loadScript('lib/hb.js?v=14');
+  if(typeof hbjs==='undefined')await loadScript('lib/hbjs.js?v=14');
   if(typeof createHarfBuzz==='undefined'||typeof hbjs==='undefined'||typeof opentype==='undefined')throw new Error('libs missing');
   const mod=await createHarfBuzz({locateFile:f=>'lib/'+f});
   return hbjs(mod);
@@ -2381,13 +2388,13 @@ function renderFolderAssets(){
 }
 function renderHomeFonts(){
  $('#fontSummary').textContent=`${obtainedFonts().length} real fonts ready • ${GOOGLE_CATALOG.length} Google Fonts searchable online • upload your own. All free.`;
- const chips=[['all','All'],['ur','اردو'],['en','English'],['google','Google Fonts'],['installed','Installed']];
+ const chips=[['all','All'],['ur','اردو'],['ar','عربي'],['en','English'],['google','Google Fonts'],['installed','Installed']];
  $('#homeFontChips').innerHTML=chips.map(([v,l])=>`<button class="chip ${fontFilter===v?'on':''}" data-hff="${v}">${l}</button>`).join('');
  $$('#homeFontChips [data-hff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.hff;renderHomeFonts()});
  $('#homeFonts').innerHTML=fontListHTML('');
  bindFontRows($('#homeFonts'),null,renderHomeFonts);
  bindGoogleSearch($('#homeFonts'),'',null,renderHomeFonts);
- if(!renderHomeFonts._done){renderHomeFonts._done=true;ensureAllBundled().then(()=>{if(!$('#view-fonts').hidden)renderHomeFonts()})}
+ 
 }
 const TUTORIALS=[
  ['How to create a new design?','Tap New Design, enter width and height or pick a size, then Create Design.'],

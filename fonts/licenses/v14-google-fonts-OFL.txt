@@ -1,0 +1,53 @@
+Urdu Editor v14 added fonts (20 Urdu, 10 Arabic, 20 English) from Google Fonts, SIL Open Font License 1.1:
+- Cairo (ur) fonts/Cairo.ttf
+- Almarai (ur) fonts/Almarai.ttf
+- IBM Plex Sans Arabic (ur) fonts/IBMPlexSansArabic.ttf
+- Vazirmatn (ur) fonts/Vazirmatn.ttf
+- Noto Sans Arabic (ur) fonts/NotoSansArabic.ttf
+- Noto Kufi Arabic (ur) fonts/NotoKufiArabic.ttf
+- Changa (ur) fonts/Changa.ttf
+- Alexandria (ur) fonts/Alexandria.ttf
+- Playpen Sans Arabic (ur) fonts/PlaypenSansArabic.ttf
+- Marhey (ur) fonts/Marhey.ttf
+- El Messiri (ur) fonts/ElMessiri.ttf
+- Lemonada (ur) fonts/Lemonada.ttf
+- Rakkas (ur) fonts/Rakkas.ttf
+- Aref Ruqaa (ur) fonts/ArefRuqaa.ttf
+- Reem Kufi (ur) fonts/ReemKufi.ttf
+- Harmattan (ur) fonts/Harmattan.ttf
+- Beiruti (ur) fonts/Beiruti.ttf
+- Zain (ur) fonts/Zain.ttf
+- Handjet (ur) fonts/Handjet.ttf
+- Cairo Play (ur) fonts/CairoPlay.ttf
+- Amiri (ar) fonts/Amiri.ttf
+- Amiri Quran (ar) fonts/AmiriQuran.ttf
+- Scheherazade New (ar) fonts/ScheherazadeNew.ttf
+- Markazi Text (ar) fonts/MarkaziText.ttf
+- Alkalami (ar) fonts/Alkalami.ttf
+- Aref Ruqaa Ink (ar) fonts/ArefRuqaaInk.ttf
+- Reem Kufi Ink (ar) fonts/ReemKufiInk.ttf
+- Lateef (ar) fonts/Lateef.ttf
+- Mirza (ar) fonts/Mirza.ttf
+- Reem Kufi Fun (ar) fonts/ReemKufiFun.ttf
+- Poppins (en) fonts/Poppins.ttf
+- Inter (en) fonts/Inter.ttf
+- Lato (en) fonts/Lato.ttf
+- Oswald (en) fonts/Oswald.ttf
+- Playfair Display (en) fonts/PlayfairDisplay.ttf
+- Merriweather (en) fonts/Merriweather.ttf
+- Nunito (en) fonts/Nunito.ttf
+- Work Sans (en) fonts/WorkSans.ttf
+- DM Sans (en) fonts/DMSans.ttf
+- DM Serif Display (en) fonts/DMSerifDisplay.ttf
+- Anton (en) fonts/Anton.ttf
+- Archivo (en) fonts/Archivo.ttf
+- Barlow (en) fonts/Barlow.ttf
+- Cabin (en) fonts/Cabin.ttf
+- Karla (en) fonts/Karla.ttf
+- Libre Baskerville (en) fonts/LibreBaskerville.ttf
+- Pacifico (en) fonts/Pacifico.ttf
+- Caveat (en) fonts/Caveat.ttf
+- Great Vibes (en) fonts/GreatVibes.ttf
+- Lobster (en) fonts/Lobster.ttf
+
+ADD NEW Draw/Tools/Pen Tool icons: Lucide icons (paintbrush, wrench, hammer, pen-tool), ISC License, Copyright (c) Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute for any purpose with or without fee is granted provided copyright and permission notice appear in all copies.
