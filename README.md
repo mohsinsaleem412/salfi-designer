@@ -55,6 +55,9 @@ Panel placement/behaviour matched to reference videos frame-by-frame (own emeral
 ## v13 (22 Dec 2026)
 - ADD NEW icons corrected per reference screenshot: Draw is a paint brush (handle, ferrule, bristle tip), Tools is crossed wrench + hammer, Special Text tile shows the English word "Special" in calligraphy script (bundled Dancing Script). All other ADD NEW glyphs checked against the screenshot. Cache v13.
 
+## v15 (22 Dec 2026)
+- ADD NEW Tools / Pen Tool / Draw icons replaced with Mohsin-supplied icons (white on coloured tiles). Cache v15.
+
 ## v14 (22 Dec 2026)
 - ADD NEW Draw/Tools/Pen Tool icons replaced with clean Lucide (ISC) paintbrush, crossed wrench+hammer, straight pen-tool in box.
 - Added 50 real free fonts (Google Fonts, OFL): 20 Urdu, 10 Arabic (Amiri/Scheherazade Naskh, Aref Ruqaa, Rakkas/Mirza display-cursive, Kufi; closest free Thuluth/Diwani-style faces, existing Katibeh retained), 20 English. Arabic chip added. All Urdu fonts verified to contain Urdu-specific letters.
