@@ -14,5 +14,18 @@ Rebuilt after Mohsin rebuke: every visible button genuinely works (automated tap
 
 Renamed to Urdu Editor (English interface). Responsive mobile/tablet/computer. .udxz export matches original internal format (UrduDesigner_Inkpot-_<ts>.jpg/.udx + .ObjectX PNGs, Fabric 3.9.2 JSON, capacitor image paths) so it opens in the original app; filename ends .udxz, never .zip.
 
+## v6 (22 Dec 2026)
+- Selection box like reference: purple outline, white circle corner handles, white pill mid handles, rotate handle, floating mini toolbar (move/delete/duplicate/menu) below object.
+- Text effects rebuilt properly (Photoshop Bevel & Emboss model): style/technique/depth/direction/size/soften + angle/altitude/gloss contour/highlight/shadow colour+mode+opacity/shine, presets; Inner Shadow/Texture/Glass/Outlines/Glow/Long Shadow/Reflection with settings; effects follow object, also for shapes.
+- Break Apart: text in ANY font converts to vector paths, ungrouped per word/letter/dot (nuqta separate), each part movable/recolourable. September word in Mohsin's .udxz tested.
+- Fonts: names without actual font files removed — only 27 real obtained fonts listed. Google Fonts tab: search 1961 families online, download+apply, saved for reuse (internet needed first time). Upload own font kept.
+- 68 free-license Islamic SVG assets (CC0/public domain/CC-BY/MIT/Apache, credits in assets/CREDITS.txt) added to Stock/Logos/Png/Borders/Shapes albums; Ungroup separates parts.
+- Move + Layers panels draggable anywhere via drag icon. Deep audit fixes: guides/rulers/distances/fold overlays work, handle size/padding real, Transparent BG/BG Color/transparent PNG work, Tools reachable for selected object, Join Paths with transforms, Group/Multi-Select real, page thumbnails/rename/reorder, .gz + SVG import, hex colour, Text BG, Copy/Paste object, Select Multiple, resize-paper scales contents, zoom pan, Translate All, Bevel Shine.
+- Tests: targeted 15/15, deep feature/settings 75/76 (Google download verified standalone; headless has no internet), assets albums 5/5, Move drag PASS. Cache v6.
+
 ## v5 (22 Dec 2026)
 Panel placement/behaviour matched to reference videos frame-by-frame (own emerald/gold style/icons): Move = floating panel under top bar with 3x3 arrows + rotate + sliders toggle (not bottom sheet); ADD NEW = floating popover card with pointer above bottom bar, button becomes X; albums (Stock/Shapes/Special/Png/Backgrounds/Logos/Templates) = full screen; Borders = bottom sheet; Layers/Pages = floating top-left; Object Menu = tall bottom sheet over dimmed canvas with Delete/Duplicate/Opacity/Blend/Close top row; Add Text/New Design/Table = centred modal cards; colour/shadow/format/curve/effects/etc = compact bottom panels. Cache v5. Automated test 35/35 PASS.
+
+## v7 (22 Dec 2026)
+- Autosave fixed: current design auto-saves into My Designs (same record, no duplicates) on every change, on Go Home, and when app is closed/hidden (pagehide/visibility). Reopening app shows it in My Designs, editable. Blank designs don't pollute My Designs; deleted designs stay deleted; old v6 autosave recovered once into My Designs.
+- Autosave no longer clears selection. Full audit retest: screens home/online/my/folder/fonts/tutorials, editor features (deep 75/76, Google Amiri verified isolated PASS), assets 5/5, targeted 15/15, autosave audit 23/23, responsive mobile/tablet/desktop. Cache v7.
