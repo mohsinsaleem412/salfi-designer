@@ -441,3 +441,12 @@ input[type=color]{width:44px;height:44px;border:0;padding:0;background:none}
 .gf-search input:focus{outline:2px solid #0a7a5c88;border-color:#0a7a5c}
 
 .add-ic img{width:34px;height:34px;object-fit:contain}
+
+/* v19 effects stack, sun dial, table edit */
+.fx-row{display:flex;align-items:center;gap:6px;background:#f4faf7;border:1.5px solid #0a7a5c33;border-radius:13px;padding:8px;margin:7px 0}
+.fx-row.off{opacity:.45}.fx-row button{padding:7px 9px;border-radius:9px;background:#fff;font-weight:800}
+.fx-row .fx-name{flex:1;text-align:left;background:transparent;font-size:15px}
+.sun-wrap{display:flex;align-items:center;gap:14px;margin:10px 0;font-weight:700}
+.sun-dial{position:relative;width:104px;height:104px;flex:0 0 104px;border-radius:50%;background:radial-gradient(circle,#fff7d6,#dbeafe);border:2px solid #c9a227;touch-action:none;cursor:pointer}
+.sun-dot{position:absolute;transform:translate(-50%,-50%);font-size:24px;color:#d97706;pointer-events:none}
+.table-edit{display:grid;gap:6px}.table-edit input{min-width:0;padding:11px 6px;border:1.5px solid #0a7a5c55;border-radius:10px;text-align:center;font-size:15px}

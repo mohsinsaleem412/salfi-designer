@@ -1,4 +1,9 @@
-# Urdu Editor — Urdu Design Editor
+# Urdu Editor
+
+## v19 (22 Dec 2026)
+- Poster side only: no premium/coins/video/audio/AI. Text Effects stack (several at once, reorder, duplicate, on/off, copy/paste effects), bevel thickness/offset/segments, sun-drag light direction, glow/inner/reflection intensity, long-shadow length/opacity, texture picker + strength.
+- 60 new own SVG assets (medallions, badges, arch frames, crescents, dividers, lanterns, corners, tiles, domes, books), 12 new templates (24 total), more shapes/borders/backgrounds/special text/logos.
+- Table cell editing (edit text, add/remove row/column, cell colour), Pen waypoint dragging + straight/curve/Bézier/closed/insert midpoint, Draw brushes (pencil/marker/spray/circles/pattern/eraser + opacity), My Folder search/sort/rename/delete, align/distribute selected objects to each other, 3D Studio presets/depth/direction/side colour, add page from My Designs. Cache v19. — Urdu Design Editor
 Urdu Islamic poster/design editor PWA. Open .udxz design files, edit layers/text/color, own templates (mehfil, khutba, admission, flex, dua, dars), export high-res PNG/JPG, save project/.udxz, offline installable.
 Designed by Hafiz Mohsin Salfi.
 
