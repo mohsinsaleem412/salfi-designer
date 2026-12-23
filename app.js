@@ -1,5 +1,5 @@
 'use strict';
-/* Urdu Editor v10 — free Urdu design editor. Own UI/icons/templates; no AI image/video, no premium/ads. */
+/* Urdu Editor v22 — free Urdu design editor. No AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
@@ -163,7 +163,7 @@ function mapFont(n){if(!n)return 'Noto Nastaliq Urdu';const k=String(n).toLowerC
  if(BUILTIN.includes(n)||installedFonts[n]||googleFonts[n])return n;
  const g=googleCatalogEntry(n);if(g)return g.n;
  return /[؀-ۿ]/.test(n)?'Noto Nastaliq Urdu':'Roboto'}
-/* ---------- own templates (generated, editable layers) ---------- */
+/* ---------- templates (user-supplied .udxz designs) ---------- */
 function T(o){o._name=o._name||'';return o}
 function bgRect(w,h,fill){return{type:'rect',left:0,top:0,width:w,height:h,fill,selectable:false,_name:'Background'}}
 function frame(w,h,color,inset){return{type:'rect',left:inset,top:inset,width:w-inset*2,height:h-inset*2,fill:'transparent',stroke:color,strokeWidth:3,rx:18,ry:18,_name:'Frame'}}
@@ -180,30 +180,16 @@ function tplMake(cfg){return()=>{const w=cfg.w,h=cfg.h;const objs=[bgRect(w,h,cf
  txtO(cfg.footer,h-96,24,cfg.fg,w,{fontFamily:'PDMS Kalam'})];
  return{background:cfg.bg,objects:objs}}}
 const TEMPLATES=[
- {id:'mehfil',name:'محفلِ ذکر و نعت',cat:'Mehfil',w:540,h:675,thumb:'thumbs/mehfil.png',make:tplMake({w:540,h:675,bg:'#053b2e',accent:'#e8c766',fg:'#ffffff',kicker:'بسم اللہ الرحمن الرحیم',title:'محفلِ ذکر و نعت',sub:'تمام احباب کو شرکت کی دعوت ہے',detail:'بروز جمعہ • بعد نمازِ عشاء',footer:'مقام: جامع مسجد • رابطہ: 0300-0000000'})},
- {id:'khutba',name:'خطبۂ جمعہ',cat:'Khutba',w:540,h:675,thumb:'thumbs/khutba.png',make:tplMake({w:540,h:675,bg:'#ffffff',accent:'#c9a227',fg:'#053b2e',kicker:'خطبۂ جمعہ',title:'سیرتِ نبوی ﷺ',sub:'خطیب: مولانا صاحب',detail:'بروز جمعہ • 12:30 بجے',footer:'جامع مسجد اہلِ حدیث'})},
- {id:'admission',name:'داخلہ اشتہار',cat:'Ads',w:540,h:675,thumb:'thumbs/admission.png',make:tplMake({w:540,h:675,bg:'#1e3a8a',accent:'#facc15',fg:'#ffffff',kicker:'داخلہ جاری ہے',title:'نورانی قاعدہ و حفظ',sub:'بچوں اور بچیوں کے لیے',detail:'صبح و شام کی کلاسیں',footer:'رابطہ: 0300-0000000'})},
- {id:'flex',name:'فلیکس بینر',cat:'Flex',w:900,h:450,thumb:'thumbs/flex.png',make:tplMake({w:900,h:450,bg:'#7c2d12',accent:'#fde68a',fg:'#ffffff',kicker:'سالانہ اجتماع',title:'عظیم الشان کانفرنس',ts:64,lineY:252,sub:'تمام مسلمانوں کو دعوتِ عام ہے',detail:'بروز اتوار • صبح 9 بجے',footer:'مقام: مرکزی گراؤنڈ'})},
- {id:'dua',name:'دعائیہ پوسٹ',cat:'Dua',w:540,h:540,thumb:'thumbs/dua.png',make:tplMake({w:540,h:540,bg:'#312e81',accent:'#e8c766',fg:'#ffffff',kicker:'دعا',title:'یا اللہ! رحم فرما',ts:52,lineY:262,sub:'ہمارے گناہ معاف فرما اور ہمیں ہدایت دے۔ آمین',detail:'',footer:'حافظ محسن سلفی'})},
- {id:'dars',name:'درسِ قرآن',cat:'Dars',w:540,h:675,thumb:'thumbs/dars.png',make:tplMake({w:540,h:675,bg:'#fffbeb',accent:'#b45309',fg:'#451a03',kicker:'ہفتہ وار درس',title:'درسِ قرآن مجید',sub:'سورۃ الکہف کی تفسیر',detail:'بروز ہفتہ • بعد نمازِ مغرب',footer:'جامع مسجد • خواتین کے لیے پردے کا انتظام'})},
- {id:'mehfil2',name:'محفلِ میلاد',cat:'Mehfil',w:540,h:675,make:tplMake({w:540,h:675,bg:'#500724',accent:'#fda4af',fg:'#ffffff',kicker:'محفلِ نعت',title:'نعت خوانی کی محفل',sub:'مشہور نعت خواں تشریف لائیں گے',detail:'بروز ہفتہ • بعد نمازِ عشاء',footer:'مقام: مرکزی جامع مسجد'})},
- {id:'khutba2',name:'جمعہ مبارک',cat:'Khutba',w:540,h:540,make:tplMake({w:540,h:540,bg:'#064e3b',accent:'#ffffff',fg:'#ffffff',kicker:'جمعہ مبارک',title:'جمعہ کا دن',ts:56,lineY:262,sub:'درود شریف کی کثرت کریں',detail:'سورۃ الکہف کی تلاوت کریں',footer:'حافظ محسن سلفی'})},
- {id:'business',name:'کاروباری اشتہار',cat:'Business',w:540,h:675,make:tplMake({w:540,h:675,bg:'#111827',accent:'#38bdf8',fg:'#ffffff',kicker:'خصوصی پیشکش',title:'آپ کا کاروبار',sub:'معیاری خدمت، مناسب قیمت',detail:'آج ہی رابطہ کریں',footer:'فون: 0300-0000000'})},
- {id:'quote',name:'اقوالِ زریں',cat:'Quotes',w:540,h:540,make:tplMake({w:540,h:540,bg:'#f8fafc',accent:'#0a7a5c',fg:'#12211c',kicker:'اقوالِ زریں',title:'علم نور ہے',ts:58,lineY:262,sub:'جو علم حاصل کرتا ہے، وہ روشنی پاتا ہے۔',detail:'',footer:'Salfi Graphics'})},
- {id:'ramadan',name:'رمضان مبارک',cat:'Islamic',w:540,h:675,make:tplMake({w:540,h:675,bg:'#0c2d48',accent:'#e8c766',fg:'#ffffff',kicker:'رمضان مبارک',title:'ماہِ رمضان',sub:'روزہ، نماز اور تلاوت کا مہینہ',detail:'اللہ ہم سب کی عبادت قبول فرمائے',footer:'حافظ محسن سلفی'})},
- {id:'eid',name:'عید مبارک',cat:'Islamic',w:540,h:540,make:tplMake({w:540,h:540,bg:'#14532d',accent:'#fde68a',fg:'#ffffff',kicker:'عید مبارک',title:'عید کی خوشیاں',ts:54,lineY:262,sub:'اللہ آپ کی زندگی خوشیوں سے بھر دے۔ آمین',detail:'',footer:'حافظ محسن سلفی'})},
- {id:'seerat',name:'سیرت کانفرنس',cat:'Mehfil',w:540,h:675,make:tplMake({w:540,h:675,bg:'#1c1917',accent:'#e8c766',fg:'#fff',kicker:'سالانہ',title:'سیرت کانفرنس',sub:'مقررین کی تقاریر',detail:'بروز اتوار • صبح 10 بجے',footer:'مقام: مرکزی ہال'})},
- {id:'hifz',name:'حفظ تقریب',cat:'Education',w:540,h:675,make:tplMake({w:540,h:675,bg:'#fdf6e3',accent:'#b45309',fg:'#451a03',kicker:'تقریبِ تکمیلِ حفظ',title:'مبارک ہو',sub:'حافظِ قرآن کی دستار بندی',detail:'بروز جمعہ • بعد نمازِ عصر',footer:'مدرسہ • رابطہ: 0300-0000000'})},
- {id:'onlinequran',name:'آن لائن قرآن کلاس',cat:'Education',w:540,h:540,make:tplMake({w:540,h:540,bg:'#0f766e',accent:'#fde68a',fg:'#fff',kicker:'آن لائن کلاس',title:'قرآن سیکھیں',ts:54,lineY:262,sub:'ناظرہ • حفظ • تجوید',detail:'پہلی کلاس مفت',footer:'WhatsApp: 0300-0000000'})},
- {id:'shop',name:'دکان سیل',cat:'Business',w:540,h:540,make:tplMake({w:540,h:540,bg:'#7f1d1d',accent:'#facc15',fg:'#fff',kicker:'خصوصی سیل',title:'50% رعایت',ts:60,lineY:262,sub:'تمام اشیا پر',detail:'صرف تین دن',footer:'آپ کی دکان • فون: 0300-0000000'})},
- {id:'wedding',name:'دعوتِ ولیمہ',cat:'Invitation',w:540,h:675,make:tplMake({w:540,h:675,bg:'#fff7ed',accent:'#9a3412',fg:'#431407',kicker:'بسم اللہ الرحمن الرحیم',title:'دعوتِ ولیمہ',sub:'آپ کی شرکت ہمارے لیے باعثِ مسرت ہوگی',detail:'بروز اتوار • دوپہر 1 بجے',footer:'مقام: میرج ہال'})},
- {id:'janaza',name:'اعلانِ جنازہ',cat:'Announcement',w:540,h:540,make:tplMake({w:540,h:540,bg:'#f8fafc',accent:'#334155',fg:'#0f172a',kicker:'إنا لله وإنا إليه راجعون',title:'نمازِ جنازہ',ts:52,lineY:262,sub:'مرحوم کا نام یہاں لکھیں',detail:'آج بعد نمازِ عصر',footer:'مقام: جنازہ گاہ'})},
- {id:'muharram',name:'محرم الحرام',cat:'Islamic',w:540,h:540,make:tplMake({w:540,h:540,bg:'#111827',accent:'#d1d5db',fg:'#fff',kicker:'محرم الحرام',title:'یومِ عاشورہ',ts:54,lineY:262,sub:'روزہ رکھیں اور دعا کریں',detail:'10 محرم',footer:'حافظ محسن سلفی'})},
- {id:'shab',name:'شبِ برات',cat:'Islamic',w:540,h:540,make:tplMake({w:540,h:540,bg:'#312e81',accent:'#e8c766',fg:'#fff',kicker:'شبِ برات',title:'مغفرت کی رات',ts:52,lineY:262,sub:'اللہ ہم سب کی مغفرت فرمائے۔ آمین',detail:'',footer:'حافظ محسن سلفی'})},
- {id:'flex2',name:'اجتماع فلیکس',cat:'Flex',w:900,h:450,make:tplMake({w:900,h:450,bg:'#053b2e',accent:'#e8c766',fg:'#fff',kicker:'دعوتِ عام',title:'سالانہ اجتماع',ts:64,lineY:252,sub:'تمام احباب کو شرکت کی دعوت ہے',detail:'بروز جمعہ • بعد نمازِ عشاء',footer:'مقام: جامع مسجد'})},
- {id:'story',name:'اسٹوری پوسٹ',cat:'Quotes',w:540,h:960,make:tplMake({w:540,h:960,bg:'#0c2d48',accent:'#e8c766',fg:'#fff',kicker:'آج کا پیغام',title:'صبر کرو',ts:64,lineY:430,sub:'اللہ صبر کرنے والوں کے ساتھ ہے',detail:'',footer:'حافظ محسن سلفی'})},
- {id:'youtube',name:'یوٹیوب تھمب نیل',cat:'Business',w:960,h:540,make:tplMake({w:960,h:540,bg:'#7f1d1d',accent:'#facc15',fg:'#fff',kicker:'نئی ویڈیو',title:'عنوان یہاں لکھیں',ts:66,lineY:300,sub:'مکمل ویڈیو دیکھیں',detail:'',footer:'آپ کا چینل'})},
- {id:'certificate',name:'سرٹیفکیٹ',cat:'Education',w:842,h:595,make:tplMake({w:842,h:595,bg:'#fffbeb',accent:'#b45309',fg:'#451a03',kicker:'سرٹیفکیٹ',title:'حسنِ کارکردگی',ts:56,lineY:300,sub:'نام: __________________',detail:'کورس: نورانی قاعدہ',footer:'مدرسہ • دستخط: __________'})}];
+ {id:'design-1',name:'محفلِ دینی پروگرام',cat:'Mehfil',w:340,h:340,thumb:'thumbs/design-1.jpg',file:'templates/design-1.udxz'},
+ {id:'design-2',name:'دعوتِ دینی تقریب',cat:'Invitation',w:389,h:584,thumb:'thumbs/design-2.jpg',file:'templates/design-2.udxz'},
+ {id:'design-3',name:'جلد آ رہا ہے',cat:'Announcement',w:405,h:607,thumb:'thumbs/design-3.jpg',file:'templates/design-3.udxz'},
+ {id:'design-4',name:'دعائیہ پوسٹ',cat:'Dua',w:340,h:340,thumb:'thumbs/design-4.jpg',file:'templates/design-4.udxz'},
+ {id:'design-5',name:'اصلاحِ معاشرہ',cat:'Conference',w:335,h:502,thumb:'thumbs/design-5.jpg',file:'templates/design-5.udxz'},
+ {id:'design-6',name:'خطبۂ جمعہ المبارک',cat:'Khutba',w:358,h:537,thumb:'thumbs/design-6.jpg',file:'templates/design-6.udxz'},
+ {id:'design-7',name:'درسِ قرآن',cat:'Dars',w:315,h:472,thumb:'thumbs/design-7.jpg',file:'templates/design-7.udxz'},
+ {id:'design-8',name:'الحافظ شہد',cat:'Business',w:340,h:340,thumb:'thumbs/design-8.jpg',file:'templates/design-8.udxz'},
+ {id:'design-9',name:'تبلیغی و اصلاحی کانفرنس',cat:'Conference',w:440,h:570,thumb:'thumbs/design-9.jpg',file:'templates/design-9.udxz'},
+ {id:'design-10',name:'مذہبی تقریب',cat:'Mehfil',w:353,h:529,thumb:'thumbs/design-10.jpg',file:'templates/design-10.udxz'}];
 const SIZES=[['Poster 4:5',540,675],['Square 1:1',600,600],['Story 9:16',540,960],['Flex 2:1',900,450],['A4',595,842],['یوٹیوب 16:9',960,540],['Card',640,400],['Banner',1000,360]];
 /* own shape / element libraries (SVG paths generated here) */
 function polyPath(n,r,inner){let d='';const m=inner?n*2:n;for(let i=0;i<m;i++){const a=Math.PI*2*i/m-Math.PI/2,rr=inner&&i%2?r*inner:r;d+=(i?'L':'M')+(100+rr*Math.cos(a)).toFixed(1)+' '+(100+rr*Math.sin(a)).toFixed(1)+' '}return d+'Z'}
@@ -363,7 +349,7 @@ function sanitize(obj,imgMap){
   if(imgMap&&(imgMap[obj.src]||imgMap[base]))obj.src=imgMap[obj.src]||imgMap[base];
   else if(!/^(data:|blob:|https?:)/.test(obj.src))obj.src='';}
  if(obj.fontFamily)obj.fontFamily=mapFont(obj.fontFamily);
- if(obj.styles)for(const k in obj.styles)for(const j in obj.styles[k])if(obj.styles[k][j].fontFamily)obj.styles[k][j].fontFamily=mapFont(obj.styles[k][j].fontFamily);
+ if(obj.styles){for(const k in obj.styles)for(const j in obj.styles[k]){const st=obj.styles[k][j];if(st.fontFamily)st.fontFamily=mapFont(st.fontFamily);delete st.deltaX;delete st.deltaY;if(!Object.keys(st).length)delete obj.styles[k][j]}for(const k in obj.styles)if(!Object.keys(obj.styles[k]).length)delete obj.styles[k]}
  delete obj.clipPath;
  if(Array.isArray(obj.filters)&&obj.filters.length){
   const known=['Brightness','Contrast','Saturation','Blur','Grayscale','Sepia','Invert','HueRotation','Noise','Pixelate','RemoveColor','Gamma','Vibrance','BlendColor','BlendImage','Resize','Convolute'];
@@ -395,6 +381,7 @@ async function newDesign(w,h,name){flushAutosave();
  showEditor();await loadPage(0);rememberSize(w,h);toast('New design ready');
 }
 async function openTemplate(t){
+ if(t.file){busy(true,'Opening template…');try{const r=await fetch(t.file);if(!r.ok)throw new Error(r.status);const b=await r.blob();await importFile(new File([b],t.id+'.udxz'));designName=t.name;persistCurrentDesign()}catch(e){console.error('TEMPLATE_ERROR',e&&e.stack||e);busy(false);toast('Could not open this template')}return}
  busy(true,'Opening template…');flushAutosave();designId=null;designName=t.name;designFolder='Unfiled';
  pages=[{name:'Page 1',w:t.w,h:t.h,bg:'#ffffff',json:t.make()}];pageIdx=0;showEditor();
  await ensureAllBundled();await loadPage(0);persistCurrentDesign();busy(false);toast(t.name+' opened — tap text to edit');
@@ -425,7 +412,7 @@ async function importFile(file){
    for(const name of Object.keys(zip.files)){
     const f=zip.files[name];if(f.dir)continue;
     if(/\.udx$/i.test(name)||/\.json$/i.test(name))jsonText=await f.async('string');
-    else if(/\.(objectx|png|jpe?g|webp)$/i.test(name)){const blob=await f.async('blob');const url=await blobToDataURL(new Blob([blob],{type:'image/png'}));imgMap[name]=url;imgMap[name.split('/').pop().replace(/\.[^.]+$/,'')]=url;}
+    else if(/\.(objectx|png|jpe?g|webp)$/i.test(name)){const blob=await f.async('blob');const mime=/\.jpe?g$/i.test(name)?'image/jpeg':/\.webp$/i.test(name)?'image/webp':'image/png';const url=await blobToDataURL(new Blob([blob],{type:mime}));imgMap[name]=url;imgMap[name.split('/').pop().replace(/\.[^.]+$/,'')]=url;}
    }
    if(!jsonText)throw new Error('no design json');
    data=JSON.parse(jsonText);

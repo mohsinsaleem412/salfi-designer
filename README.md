@@ -1,5 +1,8 @@
 # Urdu Editor
 
+## v22 (23 Dec 2026)
+- Templates replaced: removed the 24 built-in generated designs; added the 10 user-supplied .udxz designs (templates/design-1..10.udxz) with their thumbnails. Cache v22.
+
 ## v20 (22 Dec 2026)
 - Bevel & Emboss rebuilt as alpha-heightmap lighting inside the shape (APK Embossed filter behaviour): text and PNG calligraphy get highlight/shadow on the bevel band only, no offset ghost copy and no drop shadow behind. Settings sheet in screenshot arrangement: presets Pillow/Chisel/Carved/Gold/Pillow Soft/Glass/Metal, Bevel / Light 120 / Highlight / Shadow row, Depth 100, Size 32, Technique Chisel Hard-Smooth, Soften, Elevation 58, Shine 14. Move panel smart smaller box (228px). Cache v20.
 
