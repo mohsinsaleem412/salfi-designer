@@ -1,5 +1,13 @@
 # Urdu Editor
 
+## v23 (24 Dec 2026) — speed
+- First load: only app.js+styles up front; Fabric/JSZip/font+asset registries lazy-load on first use and idle-preload after home is interactive. Banner icon 256px, thumbnails WebP, Roboto/Dancing woff2.
+- Service worker cache-first for static assets (shell precache only, runtime cache fills on use); navigation network-first with offline fallback. Repeat opens no longer re-download everything.
+- His 10 templates recompressed: embedded images WebP q88 (same dimensions, alpha kept), duplicates/unused dropped, JSON minified: 24MB -> 3.7MB. .udxz export converts WebP images back to PNG ObjectX for original-app compatibility.
+- All bundled fonts get woff2 display files (~1/3 bytes); TTF/OTF kept for Break Apart outlines.
+- Editing: history interns image dataURLs + coalesces slider drags; autosave debounced 1.2s, dirty-checked, no duplicate snapshot write; My Designs parsed once and cached; toolbar/float-top/object-tools/overlays rebuild only when changed; drag updates rAF-throttled; pinch uses CSS transform and commits zoom on release; canvas retina capped at 2x; layers thumbnails cached per object; album/font/template search debounced and grid-only updates; lazy images + content-visibility on long lists; gallery photos downscaled to 1600px on add; PNG export draws canvas directly without encode/decode roundtrip; bevel raster capped 800px.
+- Dead files (app/styles/index v1-v2, patch-v2.py, fonts-src) excluded from the publish ZIP. Cache salfi-designer-v23.
+
 ## v22 (23 Dec 2026)
 - Templates replaced: removed the 24 built-in generated designs; added the 10 user-supplied .udxz designs (templates/design-1..10.udxz) with their thumbnails. Cache v22.
 

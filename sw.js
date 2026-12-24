@@ -1,5 +1,22 @@
-const C='salfi-designer-v22';
-const ASSETS=[".", "index.html", "styles.css?v=22", "app.js?v=22", "fonts-registry.js?v=22", "manifest.json", "icons/icon-16.png", "icons/icon-32.png", "icons/icon-48.png", "icons/icon-72.png", "icons/icon-96.png", "icons/icon-128.png", "icons/icon-144.png", "icons/icon-152.png", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-256.png", "icons/icon-384.png", "icons/icon-512.png", "icons/icon-1024.png", "icons/maskable-192.png", "icons/maskable-512.png", "favicon.ico", "favicon.png", "manifest.json?v=22", "lib/fabric.min.js","fonts/pdms-kalam.ttf","fonts/NotoNastaliqUrdu-Regular.ttf","fonts/NotoNastaliqUrdu-Bold.ttf","fonts/NotoNaskhArabic-Regular.ttf", "lib/jszip.min.js", "lib/google-fonts.js?v=22","assets/assets.js?v=22", "icons/icon-192.png", "icons/icon-512.png", "thumbs/design-1.jpg", "thumbs/design-2.jpg", "thumbs/design-3.jpg", "thumbs/design-4.jpg", "thumbs/design-5.jpg", "thumbs/design-6.jpg", "thumbs/design-7.jpg", "thumbs/design-8.jpg", "thumbs/design-9.jpg", "thumbs/design-10.jpg", "fonts/pdms-kalam.woff2"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+const C='salfi-designer-v23';
+const SHELL=[".","index.html","styles.css?v=23","app.js?v=23","manifest.json?v=23","icons/icon-192.png","icons/icon-256.png","icons/icon-512.png","fonts/pdms-kalam.woff2","fonts/NotoNastaliqUrdu-Regular.woff2","fonts/Roboto-Regular.woff2","thumbs/design-1.webp","thumbs/design-2.webp","thumbs/design-3.webp","thumbs/design-4.webp","thumbs/design-5.webp","thumbs/design-6.webp","thumbs/design-7.webp","thumbs/design-8.webp","thumbs/design-9.webp","thumbs/design-10.webp"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const url=new URL(e.request.url);
+ if(url.origin!==location.origin)return; /* Google Fonts etc: straight to network */
+ if(e.request.mode==='navigate'){
+  /* page: network first so updates arrive, cache fallback offline */
+  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));
+  return;
+ }
+ /* static assets (versioned ?v=, fonts, templates, images): cache first, fill cache on first use */
+ e.respondWith(caches.match(e.request,{ignoreSearch:false}).then(hit=>{
+  if(hit)return hit;
+  return fetch(e.request).then(r=>{
+   if(r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}
+   return r;
+  });
+ }));
+});

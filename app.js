@@ -1,9 +1,24 @@
 'use strict';
-/* Urdu Editor v22 — free Urdu design editor. No AI image/video, no premium/ads. */
+/* Urdu Editor v23 — free Urdu design editor. No AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* v23 speed: heavy libraries load only when needed (editor/fonts/albums),
+   and are idle-preloaded after home is interactive. */
+const _libCache={};
+function loadLib(src){if(!_libCache[src])_libCache[src]=new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)});return _libCache[src]}
+let GOOGLE_CATALOG=window.GOOGLE_FONTS||[],FONT_REGISTRY=window.FONT_REGISTRY||[],ASSET_DEFS=window.ASSET_DEFS||[];
+let _regPromise=null;
+function ensureRegistries(){if(FONT_REGISTRY.length&&GOOGLE_CATALOG.length&&ASSET_DEFS.length)return Promise.resolve();
+ if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=23'),loadLib('lib/google-fonts.js?v=23'),loadLib('assets/assets.js?v=23')])
+  .then(()=>{GOOGLE_CATALOG=window.GOOGLE_FONTS||[];FONT_REGISTRY=window.FONT_REGISTRY||[];ASSET_DEFS=window.ASSET_DEFS||[]}).catch(()=>{});
+ return _regPromise}
+function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=23')}
+function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=23')}
+function idlePreload(){const run=()=>{ensureFabric();ensureRegistries()};
+ /* wait until home has painted and first downloads settled, then preload */
+ setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else run()},2500)}
 /* ---------- own SVG icon set (stroke style, drawn for this app) ---------- */
 const P={
 home:['M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z','M9.5 21v-6h5v6z'],
@@ -109,14 +124,13 @@ const ic=(n,cls)=>{const p=P[n]||P.shapes;const d=Array.isArray(p)?p:[p,''];retu
 /* ---------- state ---------- */
 let canvas,W=540,H=675,zoom=1,history=[],hi=-1,restoring=false,saveTimer,designId=null,designName='My Design',designFolder='Unfiled';
 let pages=[{name:'Page 1',w:540,h:675,bg:'#ffffff',json:null}],pageIdx=0;
+let _dirty=true,_persistedId=null;
 let designClosed=true,canvasLocked=false,sheetStack=[],pendingFontName=null,imgPurpose='add',fontFilter='all',fontQuery='';
 let settings=Object.assign({grid:true,guides:true,rulers:false,snap:true,distances:true,fold:false,autosave:true,pinch:true,handle:14,selPad:6},JSON.parse(localStorage.getItem('salfi-settings')||'{}'));
 let recentColors=JSON.parse(localStorage.getItem('salfi-recent-colors')||'[]');
 let installedFonts={}; try{installedFonts=JSON.parse(localStorage.getItem('salfi-installed-fonts')||'{}')}catch(e){}
 let googleFonts={}; try{googleFonts=JSON.parse(localStorage.getItem('salfi-google-fonts')||'{}')}catch(e){}
-const GOOGLE_CATALOG=window.GOOGLE_FONTS||[];
 const BUILTIN=['PDMS Kalam','Noto Nastaliq Urdu','Noto Naskh Arabic','Roboto'];
-const FONT_REGISTRY=window.FONT_REGISTRY||[];
 const COLORS=['#000000','#ffffff','#064e3b','#0a7a5c','#c9a227','#e8c766','#b91c1c','#dc2626','#ea580c','#f59e0b','#facc15','#84cc16','#16a34a','#0d9488','#0891b2','#2563eb','#1e3a8a','#7c3aed','#c026d3','#db2777','#f9a8d4','#78350f','#57534e','#9ca3af'];
 const GRADIENTS=[['#064e3b','#0a7a5c'],['#c9a227','#f3dd9a'],['#1e3a8a','#38bdf8'],['#7c2d12','#f59e0b'],['#831843','#db2777'],['#111827','#6b7280'],['#065f46','#a7f3d0'],['#7c3aed','#c026d3'],['#b91c1c','#f97316'],['#0f766e','#facc15'],['#312e81','#818cf8'],['#500724','#fb7185']];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
@@ -125,7 +139,7 @@ function saveSettings(){localStorage.setItem('salfi-settings',JSON.stringify(set
 function nameOf(o){return o._name||(o.type==='textbox'||o.type==='text'||o.type==='i-text'?(o.text||'Text').split('\n')[0].slice(0,28):o.type==='image'?'Image':o.type==='group'?'Group':o.type==='path'?'Path':'Shape')}
 function isText(o){return o&&['textbox','text','i-text'].includes(o.type)}
 function sel(){return canvas?canvas.getActiveObject():null}
-function afterChange(){if(!canvas)return;canvas.requestRenderAll();pushHistory();autosave();syncToolbar();syncObjTools()}
+function afterChange(){if(!canvas)return;_dirty=true;canvas.requestRenderAll();pushHistory();autosave();syncToolbar();syncObjTools()}
 function done(){afterChange()}
 /* ---------- fonts ---------- */
 function fontEntry(n){return FONT_REGISTRY.find(f=>f.name===n)}
@@ -148,14 +162,21 @@ async function loadGoogleFont(name){
 const loadedFonts=new Set(BUILTIN);
 async function ensureFont(name){
  if(loadedFonts.has(name))return true;
+ if(!BUILTIN.includes(name)&&!installedFonts[name]&&!googleFonts[name]&&!FONT_REGISTRY.length)await ensureRegistries();
  let src=null;const e=fontEntry(name);
  if(installedFonts[name])src=installedFonts[name];
  else if(googleFonts[name])return loadGoogleFont(name);
- else if(e&&e.file)src=e.file;
+ else if(e&&e.file)src=e.file.replace(/\.(ttf|otf)$/i,'.woff2'); /* v23: woff2 is ~1/3 the bytes; ttf kept for Break Apart */
  else if(googleCatalogEntry(name))return loadGoogleFont(googleCatalogEntry(name).n);
  else return false;
  try{const ff=new FontFace(name,`url(${src})`);await ff.load();document.fonts.add(ff);loadedFonts.add(name);return true}catch(err){return false}
 }
+async function ensureFontsIn(data){const used=new Set();
+ const walk=objs=>{(objs||[]).forEach(o=>{if(o.fontFamily)used.add(mapFont(o.fontFamily));
+  if(o.styles)for(const k in o.styles)for(const j in o.styles[k])if(o.styles[k][j].fontFamily)used.add(mapFont(o.styles[k][j].fontFamily));
+  if(o.objects)walk(o.objects)})};
+ try{walk(data&&data.objects);if(data&&data.pages)data.pages.forEach(p=>walk(p.json&&p.json.objects))}catch(e){}
+ await Promise.all([...used].map(n=>ensureFont(n).catch(()=>false)))}
 async function ensureAllBundled(){/* v14 lazy: only fonts actually used in the design */const used=new Set(BUILTIN);try{if(canvas)canvas.getObjects().forEach(o=>{if(o.fontFamily)used.add(o.fontFamily);if(o.getObjects)o.getObjects().forEach(x=>x.fontFamily&&used.add(x.fontFamily))})}catch(e){}await Promise.all([...used].map(n=>ensureFont(n).catch(()=>false)))}
 const FONT_MAP={'a-jameel-noori-nastaleeq':'Noto Nastaliq Urdu','jameel noori nastaleeq':'Noto Nastaliq Urdu','alqalam-alvi-nastaleeq':'Noto Nastaliq Urdu','alqalam alvi nastaleeq':'Noto Nastaliq Urdu','aslam':'PDMS Kalam','opensans-extrabold':'OpenSans Extrabold','coolvetica':'Montserrat','roboto':'Roboto'};
 function mapFont(n){if(!n)return 'Noto Nastaliq Urdu';const k=String(n).toLowerCase();if(FONT_MAP[k])return FONT_MAP[k];
@@ -180,16 +201,16 @@ function tplMake(cfg){return()=>{const w=cfg.w,h=cfg.h;const objs=[bgRect(w,h,cf
  txtO(cfg.footer,h-96,24,cfg.fg,w,{fontFamily:'PDMS Kalam'})];
  return{background:cfg.bg,objects:objs}}}
 const TEMPLATES=[
- {id:'design-1',name:'محفلِ دینی پروگرام',cat:'Mehfil',w:340,h:340,thumb:'thumbs/design-1.jpg',file:'templates/design-1.udxz'},
- {id:'design-2',name:'دعوتِ دینی تقریب',cat:'Invitation',w:389,h:584,thumb:'thumbs/design-2.jpg',file:'templates/design-2.udxz'},
- {id:'design-3',name:'جلد آ رہا ہے',cat:'Announcement',w:405,h:607,thumb:'thumbs/design-3.jpg',file:'templates/design-3.udxz'},
- {id:'design-4',name:'دعائیہ پوسٹ',cat:'Dua',w:340,h:340,thumb:'thumbs/design-4.jpg',file:'templates/design-4.udxz'},
- {id:'design-5',name:'اصلاحِ معاشرہ',cat:'Conference',w:335,h:502,thumb:'thumbs/design-5.jpg',file:'templates/design-5.udxz'},
- {id:'design-6',name:'خطبۂ جمعہ المبارک',cat:'Khutba',w:358,h:537,thumb:'thumbs/design-6.jpg',file:'templates/design-6.udxz'},
- {id:'design-7',name:'درسِ قرآن',cat:'Dars',w:315,h:472,thumb:'thumbs/design-7.jpg',file:'templates/design-7.udxz'},
- {id:'design-8',name:'الحافظ شہد',cat:'Business',w:340,h:340,thumb:'thumbs/design-8.jpg',file:'templates/design-8.udxz'},
- {id:'design-9',name:'تبلیغی و اصلاحی کانفرنس',cat:'Conference',w:440,h:570,thumb:'thumbs/design-9.jpg',file:'templates/design-9.udxz'},
- {id:'design-10',name:'مذہبی تقریب',cat:'Mehfil',w:353,h:529,thumb:'thumbs/design-10.jpg',file:'templates/design-10.udxz'}];
+ {id:'design-1',name:'محفلِ دینی پروگرام',cat:'Mehfil',w:340,h:340,thumb:'thumbs/design-1.webp',file:'templates/design-1.udxz'},
+ {id:'design-2',name:'دعوتِ دینی تقریب',cat:'Invitation',w:389,h:584,thumb:'thumbs/design-2.webp',file:'templates/design-2.udxz'},
+ {id:'design-3',name:'جلد آ رہا ہے',cat:'Announcement',w:405,h:607,thumb:'thumbs/design-3.webp',file:'templates/design-3.udxz'},
+ {id:'design-4',name:'دعائیہ پوسٹ',cat:'Dua',w:340,h:340,thumb:'thumbs/design-4.webp',file:'templates/design-4.udxz'},
+ {id:'design-5',name:'اصلاحِ معاشرہ',cat:'Conference',w:335,h:502,thumb:'thumbs/design-5.webp',file:'templates/design-5.udxz'},
+ {id:'design-6',name:'خطبۂ جمعہ المبارک',cat:'Khutba',w:358,h:537,thumb:'thumbs/design-6.webp',file:'templates/design-6.udxz'},
+ {id:'design-7',name:'درسِ قرآن',cat:'Dars',w:315,h:472,thumb:'thumbs/design-7.webp',file:'templates/design-7.udxz'},
+ {id:'design-8',name:'الحافظ شہد',cat:'Business',w:340,h:340,thumb:'thumbs/design-8.webp',file:'templates/design-8.udxz'},
+ {id:'design-9',name:'تبلیغی و اصلاحی کانفرنس',cat:'Conference',w:440,h:570,thumb:'thumbs/design-9.webp',file:'templates/design-9.udxz'},
+ {id:'design-10',name:'مذہبی تقریب',cat:'Mehfil',w:353,h:529,thumb:'thumbs/design-10.webp',file:'templates/design-10.udxz'}];
 const SIZES=[['Poster 4:5',540,675],['Square 1:1',600,600],['Story 9:16',540,960],['Flex 2:1',900,450],['A4',595,842],['یوٹیوب 16:9',960,540],['Card',640,400],['Banner',1000,360]];
 /* own shape / element libraries (SVG paths generated here) */
 function polyPath(n,r,inner){let d='';const m=inner?n*2:n;for(let i=0;i<m;i++){const a=Math.PI*2*i/m-Math.PI/2,rr=inner&&i%2?r*inner:r;d+=(i?'L':'M')+(100+rr*Math.cos(a)).toFixed(1)+' '+(100+rr*Math.sin(a)).toFixed(1)+' '}return d+'Z'}
@@ -243,26 +264,36 @@ const STOCK_DEFS=[['Crescent & Star','Islamic'],['Arch','Islamic'],['Dome','Isla
 /* ---------- canvas core ---------- */
 function initCanvas(){
  if(canvas)return;
+ if(window.fabric&&fabric.devicePixelRatio>2)fabric.devicePixelRatio=2; /* v23: cap retina backing store */
+ /* v23: path/group object-cache creation costs more than it saves on many-layer designs */
+ if(window.fabric){fabric.Path.prototype.objectCaching=false;fabric.Group.prototype.objectCaching=false}
  fabric.Object.prototype.set({transparentCorners:false,cornerColor:'#fff',cornerStrokeColor:'#7c3aed',borderColor:'#7c3aed',cornerStyle:'circle',cornerSize:settings.handle,padding:settings.selPad,borderScaleFactor:1.6});
  setupSelectionControls();
- canvas=new fabric.Canvas('c',{preserveObjectStacking:true,enableRetinaScaling:true,stopContextMenu:true,fireRightClick:false});
+ canvas=new fabric.Canvas('c',{preserveObjectStacking:true,enableRetinaScaling:true,stopContextMenu:true,fireRightClick:false,skipOffscreen:true,renderOnAddRemove:true});
  canvas.on('selection:created',onSel);canvas.on('selection:updated',onSel);
  canvas.on('selection:cleared',()=>{syncFloatTop();syncToolbar();hideObjTools()});
  canvas.on('object:modified',e=>{syncFxCompanions(e.target);afterChange()});
- canvas.on('object:moving',e=>{snapObject(e.target);syncFxCompanions(e.target);syncObjTools()});
- canvas.on('object:scaling',e=>{syncFxCompanions(e.target);syncObjTools()});canvas.on('object:rotating',e=>{syncFxCompanions(e.target);syncObjTools()});
+ canvas.on('object:moving',e=>{snapObject(e.target);syncFxCompanions(e.target);scheduleObjTools()});
+ canvas.on('object:scaling',e=>{syncFxCompanions(e.target);scheduleObjTools()});canvas.on('object:rotating',e=>{syncFxCompanions(e.target);scheduleObjTools()});
  canvas.on('mouse:dblclick',e=>{if(isText(e.target))addTextSheet(e.target)});
- let pinchD=0;
+ let pinchD=0,pinchZoom=0;
  canvas.upperCanvasEl.addEventListener('touchmove',e=>{
    if(!settings.pinch||e.touches.length!==2)return;e.preventDefault();
    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-   if(pinchD)zoom=clamp(zoom*d/pinchD,.08,5),applyZoom();pinchD=d;
+   if(!pinchD){pinchD=d;pinchZoom=zoom;return}
+   const z=clamp(pinchZoom*d/pinchD,.08,5);
+   $('#stage').style.transform=`translate(calc(-50% + ${panX}px),calc(-50% + ${panY}px)) scale(${z/zoom})`;
+   const zp=$('#zoomPct');if(zp)zp.textContent=Math.round(z*100)+'%';
+   pinchZoom=z;pinchD=d;
  },{passive:false});
- canvas.upperCanvasEl.addEventListener('touchend',()=>pinchD=0);
+ const endPinch=()=>{if(!pinchD)return;pinchD=0;zoom=pinchZoom;
+   $('#stage').style.transform=`translate(calc(-50% + ${panX}px),calc(-50% + ${panY}px))`;applyZoom()};
+ canvas.upperCanvasEl.addEventListener('touchend',endPinch);
+ canvas.upperCanvasEl.addEventListener('touchcancel',endPinch);
 }
 function setSize(w,h){W=w;H=h;pages[pageIdx].w=w;pages[pageIdx].h=h;fitZoom()}
 function fitZoom(){const wrap=$('#stageWrap');if(!wrap.clientWidth)return;panX=0;panY=0;$('#stage').style.transform='translate(-50%,-50%)';zoom=clamp(Math.min((wrap.clientWidth-44)/W,(wrap.clientHeight-44)/H),.05,3);applyZoom()}
-function applyZoom(){if(!canvas)return;requestAnimationFrame(()=>syncOverlays());canvas.setZoom(zoom);canvas.setWidth(Math.round(W*zoom));canvas.setHeight(Math.round(H*zoom));const z=$('#zoomPct');if(z)z.textContent=Math.round(zoom*100)+'%';canvas.requestRenderAll();syncObjTools()}
+function applyZoom(){if(!canvas)return;requestAnimationFrame(()=>syncOverlays(true));canvas.setZoom(zoom);canvas.setWidth(Math.round(W*zoom));canvas.setHeight(Math.round(H*zoom));const z=$('#zoomPct');if(z)z.textContent=Math.round(zoom*100)+'%';canvas.requestRenderAll();syncObjTools()}
 window.addEventListener('resize',()=>{if(!$('#editor').hidden)fitZoom()});
 let panX=0,panY=0;
 document.addEventListener('DOMContentLoaded',()=>{
@@ -272,13 +303,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   panning={x:e.clientX-panX,y:e.clientY-panY};wrap.setPointerCapture(e.pointerId)});
  wrap.addEventListener('pointermove',e=>{if(!panning)return;
   panX=e.clientX-panning.x;panY=e.clientY-panning.y;
-  $('#stage').style.transform=`translate(calc(-50% + ${panX}px),calc(-50% + ${panY}px))`;syncOverlays()});
+  $('#stage').style.transform=`translate(calc(-50% + ${panX}px),calc(-50% + ${panY}px))`;syncOverlays(true)});
  ['pointerup','pointercancel'].forEach(ev=>wrap.addEventListener(ev,()=>panning=null));
 });
 function showEditor(){designClosed=false;$('#home').hidden=true;$('#bottomNav').hidden=true;$('#topbar').hidden=true;$('#editor').hidden=false;document.body.classList.add('editing');initCanvas();requestAnimationFrame(()=>{fitZoom();syncFloatTop();syncToolbar();syncChips()})}
 function showHome(){flushAutosave();designClosed=true;closeSheet();$('#layersPanel').hidden=true;$('#editor').hidden=true;$('#home').hidden=false;$('#bottomNav').hidden=false;$('#topbar').hidden=false;document.body.classList.remove('editing');renderMyDesigns();renderHomeRecent()}
+let _ftKey='';
 function syncFloatTop(){
  const o=sel(),bar=$('#floatTop');
+ const key=[!!o,hi<=0,hi>=history.length-1,sheetMode,!$('#sheet').hidden].join('|');
+ if(key===_ftKey&&bar.innerHTML)return;_ftKey=key;
  bar.innerHTML=`<button data-ft="menu" title="مینو">${ic('menu')}</button>`+
  (o?`<button data-ft="layers">${ic('layers')}Layers</button><button data-ft="align">${ic('align')}Align</button><button data-ft="move" class="${sheetMode==='toppop'&&!$('#sheet').hidden?'on':''}">${ic('move')}Move</button>`
    :`<button data-ft="layers">${ic('layers')}Layers</button><button data-ft="pages">${ic('pages')}Pages</button>`)+
@@ -301,16 +335,19 @@ function syncChips(){
  $('#canvasLock').onclick=()=>{canvasLocked=!canvasLocked;canvas.selection=!canvasLocked;canvas.getObjects().forEach(o=>{if(o.selectable!==false)o.evented=!canvasLocked});if(canvasLocked)canvas.discardActiveObject();canvas.requestRenderAll();syncChips();toast(canvasLocked?'Canvas locked':'Canvas unlocked')};
 }
 function hideObjTools(){$('#objTools').hidden=true}
+let _otFor=null,_otRaf=0;
+function scheduleObjTools(){if(_otRaf)return;_otRaf=requestAnimationFrame(()=>{_otRaf=0;syncObjTools()})}
 function syncObjTools(){syncOverlays();
- const o=sel(),el=$('#objTools');if(!o||!canvas){el.hidden=true;return}
+ const o=sel(),el=$('#objTools');if(!o||!canvas){el.hidden=true;_otFor=null;return}
  const r=o.getBoundingRect(),wrap=$('#stageWrap').getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
  el.hidden=false;
- el.innerHTML=`<button data-ot="move" title="Move">${ic('move')}</button><button data-ot="del" title="Delete">${ic('trash')}</button><button data-ot="dup" title="Duplicate">${ic('copy')}</button><button data-ot="menu" title="More">${ic('menu')}</button>`;
+ if(_otFor!==o){_otFor=o;
+  el.innerHTML=`<button data-ot="move" title="Move">${ic('move')}</button><button data-ot="del" title="Delete">${ic('trash')}</button><button data-ot="dup" title="Duplicate">${ic('copy')}</button><button data-ot="menu" title="More">${ic('menu')}</button>`;
+  el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{const a=b.dataset.ot;
+   if(a==='del')deleteSel();else if(a==='dup')duplicateSel();else if(a==='move')moveSheet();else objectMenu(sel()||o);});}
  el.style.left=clamp(st.left-wrap.left+r.left+r.width/2,92,wrap.width-92)+'px';
  const below=st.top-wrap.top+r.top+r.height+10;
  el.style.top=(below+52<=wrap.height?below:Math.max(8,st.top-wrap.top+r.top-58))+'px';
- el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{const a=b.dataset.ot;
-  if(a==='del')deleteSel();else if(a==='dup')duplicateSel();else if(a==='move')moveSheet();else objectMenu(o);});
 }
 function snapObject(o){
  if(!settings.snap||!o)return;const t=8/zoom,cx=o.left+o.getScaledWidth()/2,cy=o.top+o.getScaledHeight()/2;
@@ -331,18 +368,31 @@ function serialize(){
    delete j.clipPath;if(['textbox','text','i-text'].includes(j.type))delete j.path;return j})};
 }
 function snapshot(){return JSON.stringify({pages:pages.map((p,i)=>i===pageIdx?{...p,w:W,h:H,bg:canvas.backgroundColor,json:serialize()}:p),pageIdx,name:designName,folder:designFolder})}
-function pushHistory(force){if(restoring||!canvas)return;const s=snapshot();if(!force&&history[hi]===s)return;history=history.slice(0,hi+1);history.push(s);if(history.length>50)history.shift();hi=history.length-1;syncFloatTop()}
+/* v23: history entries reference big image dataURLs instead of copying MBs each step */
+const _imgIntern=new Map(),_imgInternRev=new Map();let _imgSeq=0;
+function internSnapshot(str){return str.replace(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]{2000,}/g,m=>{
+ let id=_imgIntern.get(m);if(!id){id='data:imgref:'+(++_imgSeq);_imgIntern.set(m,id);_imgInternRev.set(id,m)}return id})}
+function expandSnapshot(str){return str.replace(/data:imgref:\d+/g,m=>_imgInternRev.get(m)||m)}
+let _lastPush=0;
+function pushHistory(force){if(restoring||!canvas)return;const s=internSnapshot(snapshot());
+ if(!force&&history[hi]===s)return;
+ const now=Date.now();
+ if(!force&&hi>=0&&hi===history.length-1&&now-_lastPush<350){history[hi]=s} /* slider drag = one undo step */
+ else{history=history.slice(0,hi+1);history.push(s);if(history.length>50)history.shift();hi=history.length-1}
+ _lastPush=now;syncFloatTop()}
 function designHasContent(){if(!canvas)return false;const objs=canvas.getObjects().filter(o=>o!==bgRectObj());if(objs.length)return true;return pages.some((pg,i)=>i!==pageIdx&&pg.json&&Array.isArray(pg.json.objects)&&pg.json.objects.length>1)}
-function makeThumb(){try{const src=canvas.lowerCanvasEl;const c=document.createElement('canvas');const w=240;c.width=w;c.height=Math.max(1,Math.round(w*H/W));const x=c.getContext('2d');x.fillStyle=canvas.backgroundColor||'#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}catch(e){return ''}}
-function persistCurrentDesign(){if(!canvas||restoring||designClosed)return false;if(!designId&&!designHasContent())return false;stashPage();if(!designId)designId=uid();
+function makeThumb(){try{const src=canvas.lowerCanvasEl;const c=document.createElement('canvas');const w=200;c.width=w;c.height=Math.max(1,Math.round(w*H/W));const x=c.getContext('2d');x.fillStyle=canvas.backgroundColor||'#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.65)}catch(e){return ''}}
+function persistCurrentDesign(){if(!canvas||restoring||designClosed)return false;if(!designId&&!designHasContent())return false;
+ if(!_dirty&&_persistedId===designId&&designId)return true; /* nothing changed since last save */
+ stashPage();if(!designId)designId=uid();
  const rec={id:designId,name:designName||'My Design',folder:designFolder||'Unfiled',thumb:makeThumb(),updated:Date.now(),data:{pages:JSON.parse(JSON.stringify(pages)),pageIdx,name:designName,folder:designFolder}};
  const list=myDesigns().filter(x=>x.id!==rec.id);list.unshift(rec);
- try{saveMyDesigns(list)}catch(e){try{rec.thumb='';saveMyDesigns(list)}catch(e2){try{localStorage.setItem('urdu-editorer-autosave',snapshot())}catch(e3){}return false}}
- try{localStorage.setItem('urdu-editorer-autosave',snapshot())}catch(e){}
+ try{saveMyDesigns(list)}catch(e){try{rec.thumb='';saveMyDesigns(list)}catch(e2){return false}}
+ _dirty=false;_persistedId=designId;
  if(!$('#home').hidden){renderMyDesigns();renderHomeRecent()}return true}
 function flushAutosave(){clearTimeout(saveTimer);if(settings.autosave)persistCurrentDesign()}
-function autosave(){if(!settings.autosave)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>persistCurrentDesign(),700)}
-async function restore(s){restoring=true;try{const d=JSON.parse(s);pages=d.pages;pageIdx=d.pageIdx||0;designName=d.name||designName;await loadPage(pageIdx,true)}finally{restoring=false;syncFloatTop();syncToolbar()}}
+function autosave(){_dirty=true;if(!settings.autosave)return;clearTimeout(saveTimer);saveTimer=setTimeout(()=>persistCurrentDesign(),1200)}
+async function restore(s){restoring=true;try{const d=JSON.parse(expandSnapshot(s));pages=d.pages;pageIdx=d.pageIdx||0;designName=d.name||designName;await loadPage(pageIdx,true)}finally{restoring=false;syncFloatTop();syncToolbar()}}
 function sanitize(obj,imgMap){
  if(!obj||typeof obj!=='object')return obj;
  if(obj.type==='image'&&obj.src){const base=String(obj.src).split('/').pop().replace(/\.[^.]+$/,'');
@@ -360,31 +410,33 @@ function sanitize(obj,imgMap){
  if(Array.isArray(obj.objects))obj.objects=obj.objects.map(o=>sanitize(o,imgMap)).filter(Boolean);
  return obj;
 }
-async function loadDesign(data,w,h,imgMap){
+async function loadDesign(data,w,h,imgMap,fresh){
  initCanvas();W=w||data.width||540;H=h||data.height||675;
- const d=JSON.parse(JSON.stringify(data));
+ const d=fresh?data:JSON.parse(JSON.stringify(data));
  d.objects=(d.objects||[]).map(o=>sanitize(o,imgMap)).filter(o=>!(o.type==='image'&&!o.src));
  canvas.backgroundColor=d.background||'#ffffff';
+ canvas.renderOnAddRemove=false;
  await new Promise(res=>canvas.loadFromJSON(d,()=>res()));
+ canvas.renderOnAddRemove=true;
  canvas.getObjects().forEach(o=>{o.set({cornerSize:settings.handle,padding:settings.selPad,borderColor:'#7c3aed',cornerColor:'#fff',cornerStrokeColor:'#7c3aed',cornerStyle:'circle',transparentCorners:false});if(o._curve&&isText(o))applyCurve(o,o._curve);if(o._locked)o.set({lockMovementX:true,lockMovementY:true,lockScalingX:true,lockScalingY:true,lockRotation:true})});
  canvas.discardActiveObject();fitZoom();canvas.requestRenderAll();syncFloatTop();syncToolbar();hideObjTools();
 }
-async function loadPage(i,keepHistory){
+async function loadPage(i,keepHistory,fresh){
  pageIdx=clamp(i,0,pages.length-1);const p=pages[pageIdx];W=p.w;H=p.h;
- await loadDesign(p.json||{background:p.bg||'#ffffff',objects:[bgRect(p.w,p.h,p.bg||'#ffffff')]},p.w,p.h);
+ await loadDesign(p.json||{background:p.bg||'#ffffff',objects:[bgRect(p.w,p.h,p.bg||'#ffffff')]},p.w,p.h,null,fresh);
  if(!keepHistory){history=[];hi=-1;pushHistory(true)}
 }
 function stashPage(){if(canvas){pages[pageIdx]={...pages[pageIdx],w:W,h:H,bg:canvas.backgroundColor,json:serialize(),thumb:makeThumb()}}}
-async function newDesign(w,h,name){flushAutosave();
- designId=null;designName=name||'My Design';designFolder='Unfiled';
+async function newDesign(w,h,name){flushAutosave();await ensureFabric();
+ designId=null;_dirty=true;designName=name||'My Design';designFolder='Unfiled';
  pages=[{name:'Page 1',w,h,bg:'#ffffff',json:{background:'#ffffff',objects:[bgRect(w,h,'#ffffff')]}}];pageIdx=0;
  showEditor();await loadPage(0);rememberSize(w,h);toast('New design ready');
 }
 async function openTemplate(t){
- if(t.file){busy(true,'Opening template…');try{const r=await fetch(t.file);if(!r.ok)throw new Error(r.status);const b=await r.blob();await importFile(new File([b],t.id+'.udxz'));designName=t.name;persistCurrentDesign()}catch(e){console.error('TEMPLATE_ERROR',e&&e.stack||e);busy(false);toast('Could not open this template')}return}
- busy(true,'Opening template…');flushAutosave();designId=null;designName=t.name;designFolder='Unfiled';
+ if(t.file){busy(true,'Opening template…');try{const [r]=await Promise.all([fetch(t.file),ensureFabric(),ensureJSZip(),ensureRegistries()]);if(!r.ok)throw new Error(r.status);const b=await r.blob();await importFile(new File([b],t.id+'.udxz'));designName=t.name;_dirty=true;autosave()}catch(e){console.error('TEMPLATE_ERROR',e&&e.stack||e);busy(false);toast('Could not open this template')}return}
+ busy(true,'Opening template…');await ensureFabric();flushAutosave();designId=null;_dirty=true;designName=t.name;designFolder='Unfiled';
  pages=[{name:'Page 1',w:t.w,h:t.h,bg:'#ffffff',json:t.make()}];pageIdx=0;showEditor();
- await ensureAllBundled();await loadPage(0);persistCurrentDesign();busy(false);toast(t.name+' opened — tap text to edit');
+ await loadPage(0);autosave();busy(false);toast(t.name+' opened — tap text to edit');
 }
 function rememberSize(w,h){let r=JSON.parse(localStorage.getItem('salfi-recent-sizes')||'[]');r=[[w,h],...r.filter(s=>s[0]!==w||s[1]!==h)].slice(0,4);localStorage.setItem('salfi-recent-sizes',JSON.stringify(r))}
 /* ---------- import .udxz / .udx / json ---------- */
@@ -392,6 +444,7 @@ function blobToDataURL(b){return new Promise(r=>{const fr=new FileReader();fr.on
 async function importFile(file){
  busy(true,'Opening file…');
  try{
+  await Promise.all([ensureFabric(),ensureJSZip(),ensureRegistries()]);
   let buf=await file.arrayBuffer();let head=new Uint8Array(buf.slice(0,2));
   if(head[0]===0x1f&&head[1]===0x8b&&window.DecompressionStream){
    buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -409,27 +462,27 @@ async function importFile(file){
   let data=null,imgMap={};
   if(head[0]===0x50&&head[1]===0x4b){ /* ZIP = .udxz */
    const zip=await JSZip.loadAsync(buf);let jsonText=null;
-   for(const name of Object.keys(zip.files)){
-    const f=zip.files[name];if(f.dir)continue;
+   await Promise.all(Object.keys(zip.files).map(async name=>{
+    const f=zip.files[name];if(f.dir)return;
     if(/\.udx$/i.test(name)||/\.json$/i.test(name))jsonText=await f.async('string');
     else if(/\.(objectx|png|jpe?g|webp)$/i.test(name)){const blob=await f.async('blob');const mime=/\.jpe?g$/i.test(name)?'image/jpeg':/\.webp$/i.test(name)?'image/webp':'image/png';const url=await blobToDataURL(new Blob([blob],{type:mime}));imgMap[name]=url;imgMap[name.split('/').pop().replace(/\.[^.]+$/,'')]=url;}
-   }
+   }));
    if(!jsonText)throw new Error('no design json');
    data=JSON.parse(jsonText);
   }else{
    data=JSON.parse(new TextDecoder().decode(buf));
   }
   if(data.pages&&Array.isArray(data.pages)){ /* our project */
-   flushAutosave();pages=data.pages;pageIdx=data.pageIdx||0;designName=data.name||file.name.replace(/\.[^.]+$/,'');designId=null;
-   showEditor();await ensureAllBundled();await loadPage(pageIdx);
+   flushAutosave();pages=data.pages;pageIdx=data.pageIdx||0;designName=data.name||file.name.replace(/\.[^.]+$/,'');designId=null;_dirty=true;
+   showEditor();await ensureFontsIn(data);await loadPage(pageIdx);
   }else{
    const w=data.width||440,h=data.height||570;
-   flushAutosave();designName=file.name.replace(/\.(udxz|gz|zip|json|udx)(\.[^.]+)?$/i,'').replace(/_\d+_[a-z0-9]+$/i,'');designId=null;designFolder='Unfiled';
+   flushAutosave();designName=file.name.replace(/\.(udxz|gz|zip|json|udx)(\.[^.]+)?$/i,'').replace(/_\d+_[a-z0-9]+$/i,'');designId=null;_dirty=true;designFolder='Unfiled';
    pages=[{name:'Page 1',w,h,bg:data.background||'#ffffff',json:data}];pageIdx=0;
-   showEditor();await ensureAllBundled();
-   W=w;H=h;await loadDesign(data,w,h,imgMap);history=[];hi=-1;pushHistory(true);stashPage();
+   showEditor();await ensureFontsIn(data);
+   W=w;H=h;await loadDesign(data,w,h,imgMap,true);history=[];hi=-1;pushHistory(true);
   }
-  persistCurrentDesign();busy(false);toast('Design opened — '+canvas.getObjects().length+' layers');
+  autosave();busy(false);toast('Design opened — '+canvas.getObjects().length+' layers');
  }catch(e){busy(false);toast('Could not open this file. Choose a .udxz or project file.')}
 }
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -447,15 +500,22 @@ function exportDataURL(fmt,scale,transparent){
 function dataURLToBytes(url){const b=atob(url.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 /* Render the page at exactly outW x outH pixels (ratio locked in the dialog). */
 async function renderExactBlob(fmt,outW,outH,transparent){
- await ensureAllBundled();
+ await ensureFontsIn({objects:canvas.getObjects().map(o=>({fontFamily:o.fontFamily}))});
  const scale=Math.max(outW/W,outH/H);
- const src=exportDataURL(fmt==='pdf'?'jpeg':fmt,scale,transparent&&fmt==='png');
- const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+ const prevBg=canvas.backgroundColor,prevZoom=zoom,prevSel=canvas.getActiveObject();
+ canvas.discardActiveObject();canvas.setZoom(1);
+ const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true;
+ if(transparent&&fmt==='png'){canvas.backgroundColor=null;if(bgR)bgR.visible=false}
+ else if(!canvas.backgroundColor&&!bgR)canvas.backgroundColor='#ffffff';
+ canvas.setWidth(W);canvas.setHeight(H);canvas.renderAll();
+ const srcEl=canvas.toCanvasElement(scale);
+ canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;zoom=prevZoom;applyZoom();
+ if(prevSel&&canvas.getObjects().includes(prevSel))canvas.setActiveObject(prevSel);canvas.requestRenderAll();
  const c=document.createElement('canvas');c.width=outW;c.height=outH;
  const x=c.getContext('2d');
  if(!(transparent&&fmt==='png')){x.fillStyle='#ffffff';x.fillRect(0,0,outW,outH)}
  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
- x.drawImage(img,0,0,outW,outH);
+ x.drawImage(srcEl,0,0,outW,outH);
  if(fmt==='pdf'){
    const jpg=c.toDataURL('image/jpeg',.94);
    return makePdfBlob(dataURLToBytes(jpg),outW,outH);
@@ -501,6 +561,7 @@ async function exportExact(fmt,outW,outH,name,transparent){
 const FONT_EXPORT_MAP={'PDMS Kalam':'aslam','Noto Nastaliq Urdu':'a-jameel-noori-nastaleeq','Noto Naskh Arabic':'alqalam-alvi-nastaleeq','Roboto':'roboto','OpenSans Extrabold':'opensans-extrabold','Montserrat':'coolvetica'};
 function randId(n){const c='abcdefghijklmnopqrstuvwxyz0123456789';let r='';for(let i=0;i<n;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
 async function buildUdxz(){
+ await ensureJSZip();
  stashPage();
  const zip=new JSZip();const d=serialize();const objectFiles=[];
  const stamp=Date.now();const base='UrduDesigner_Inkpot-_'+stamp;
@@ -517,7 +578,13 @@ async function buildUdxz(){
      if(o._origFilters)o.filters=o._origFilters;else if(!o.filters)o.filters=[];
      if(o.src&&o.src.startsWith('data:')){
        const name=randId(20);
-       objectFiles.push([name+'.ObjectX',o.src.split(',')[1]]);
+       let b64=o.src.split(',')[1];
+       if(/^data:image\/webp/i.test(o.src)){ /* original app expects PNG ObjectX */
+         try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=o.src});
+          const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+          cv.getContext('2d').drawImage(im,0,0);b64=cv.toDataURL('image/png').split(',')[1]}catch(e){}
+       }
+       objectFiles.push([name+'.ObjectX',b64]);
        o.src='https://localhost/_capacitor_file_/storage/emulated/0/Android/data/fida.pk.urduonpicturepro/files/images/'+name+'.png';
      }
    }
@@ -533,7 +600,7 @@ async function buildUdxz(){
  zip.file(base+'.jpg',thumb.split(',')[1],{base64:true});
  zip.file(base+'.udx',JSON.stringify(udx));
  objectFiles.forEach(([n,data])=>zip.file(n,data,{base64:true}));
- const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
+ const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
  const safe=(designName||'Urdu-Editor').replace(/\.(udxz|gz|zip|json)$/i,'').replace(/[\\/:*?"<>|]/g,'-').trim()||'Urdu-Editor';
  return{blob,filename:safe+'.udxz',base};
 }
@@ -595,8 +662,11 @@ function sheetHeadIcons(){$('#sheetClose').innerHTML=ic('x')}
 function addObject(o,msg){canvas.add(o);canvas.setActiveObject(o);o.setCoords();closeSheet();afterChange();if(msg)toast(msg);return o}
 function centerObj(o){const w=o.getScaledWidth(),h=o.getScaledHeight();o.set({left:(W-w)/2,top:(H-h)/2});return o}
 function toolBtn(act,icon,label,cls){return`<button class="tool ${cls||''}" data-tool="${act}">${ic(icon)}${label}</button>`}
+let _tbKey='';
 function syncToolbar(){
  const bar=$('#toolbar');if(!canvas)return;const o=sel();
+ const key=!o?('none'+addNewOpen):isText(o)?'text':(o.type==='group'?'group':o.type==='activeSelection'?'sel':'obj');
+ if(key===_tbKey&&bar.innerHTML)return;_tbKey=key;
  let rows='';
  if(!o){
   rows=`<div class="tool-row">${toolBtn('addnew',addNewOpen?'x':'plus','ADD NEW','addnew'+(addNewOpen?' on':''))}${toolBtn('resize','resize','Resize Paper')}${toolBtn('transparent','transparent','Transparent BG')}${toolBtn('bgcolor','color','BG Color')}${toolBtn('pagecolors','gradient','Page Colors')}${toolBtn('multiselect','group','Multi-Select')}${toolBtn('updatetexts','text','Update All Texts')}${toolBtn('deleteall','trash','Delete All')}${toolBtn('settings','settings','Settings')}</div>`;
@@ -680,7 +750,6 @@ function addNewSheet(){
   el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>addAction(b.dataset.add));
  });
 }
-const ASSET_DEFS=window.ASSET_DEFS||[];
 function assetItems(album){return ASSET_DEFS.filter(a=>a.album===album)
  .map(a=>({name:a.name,cat:a.cat||'Free',kind:'asset',file:a.file,license:a.license}))}
 async function addAsset(i){
@@ -699,7 +768,8 @@ async function addAsset(i){
   }
  }catch(e){busy(false);toast('Could not add this item')}
 }
-function addAction(a){
+async function addAction(a){
+ if(['stock','logos','png','shapes','borders'].includes(a)&&!ASSET_DEFS.length){busy(true,'Loading…');await ensureRegistries();busy(false)}
  const map={gallery:()=>{imgPurpose='add';$('#imgInput').click()},stock:()=>albumSheet('Stock Images',[...assetItems('stock'),...STOCK_DEFS.map(s=>({name:s[0],cat:s[1],kind:'stock'}))],i=>i.kind==='asset'?addAsset(i):addStock(i)),
  myfolder:myFolderSheet,addtext:()=>addTextSheet(null),tools:toolsSheet,borders:bordersSheet,table:tableSheet,draw:drawSheet,pen:penSheet,
  logos:()=>albumSheet('Logos',[...assetItems('logos'),...LOGO_DEFS.map(s=>({name:s[0],cat:s[1],kind:'logo'}))],i=>i.kind==='asset'?addAsset(i):addLogo(i)),
@@ -710,20 +780,23 @@ function addAction(a){
 }
 function albumSheet(title,items,onPick,previewFn){
  const cats=['All',...new Set(items.map(i=>i.cat))];let cat='All',q='';
- const render=()=>{
-  const list=items.filter(i=>(cat==='All'||i.cat===cat)&&(!q||i.name.toLowerCase().includes(q)||i.cat.includes(q)));
-  openSheet(title,`<div class="album-search"><input id="albQ" type="search" placeholder="Search albums…" value="${esc(q)}"></div>
-   <div class="chips">${cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-   <div class="album-grid">${list.map((i,idx)=>`<button class="album-item" data-i="${items.indexOf(i)}"><span class="prev">${previewFn?previewFn(i):albumPreview(i)}</span><small>${esc(i.name)}</small></button>`).join('')||'<p class="sub">Nothing found.</p>'}</div>`,el=>{
-   el.querySelector('#albQ').oninput=e=>{q=e.target.value.trim().toLowerCase();const pos=e.target.selectionStart;render();const n=$('#albQ');n.focus();n.setSelectionRange(pos,pos)};
-   el.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;render()});
-   el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>onPick(items[+b.dataset.i]));
-  },addNewSheet);
- };
- render();
+ openSheet(title,`<div class="album-search"><input id="albQ" type="search" placeholder="Search albums…"></div>
+  <div class="chips" id="albCats"></div>
+  <div class="album-grid" id="albGrid"></div>`,el=>{
+  const grid=el.querySelector('#albGrid'),chipsEl=el.querySelector('#albCats');
+  const renderGrid=()=>{
+   const list=items.filter(i=>(cat==='All'||i.cat===cat)&&(!q||i.name.toLowerCase().includes(q)||i.cat.toLowerCase().includes(q)));
+   grid.innerHTML=list.map(i=>`<button class="album-item" data-i="${items.indexOf(i)}"><span class="prev">${previewFn?previewFn(i):albumPreview(i)}</span><small>${esc(i.name)}</small></button>`).join('')||'<p class="sub">Nothing found.</p>';
+   grid.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>onPick(items[+b.dataset.i]));
+  };
+  const renderCats=()=>{chipsEl.innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+   chipsEl.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderCats();renderGrid()})};
+  let _aqT;el.querySelector('#albQ').oninput=e=>{q=e.target.value.trim().toLowerCase();clearTimeout(_aqT);_aqT=setTimeout(renderGrid,110)};
+  renderCats();renderGrid();
+ },addNewSheet);
 }
 function albumPreview(i){
- if(i.kind==='asset')return`<img src="${esc(i.file)}" alt="" style="max-width:88%;max-height:58px;object-fit:contain">`;
+ if(i.kind==='asset')return`<img src="${esc(i.file)}" alt="" loading="lazy" decoding="async" style="max-width:88%;max-height:58px;object-fit:contain">`;
  if(i.kind==='special')return`<span class="big-word">${esc(i.name)}</span>`;
  if(i.kind==='png')return`<span style="display:block;width:82%;height:44px;border-radius:14px;background:linear-gradient(135deg,${i.c1},${i.c2})"></span>`;
  if(i.kind==='logo')return`<span style="color:#065f46">${ic('logo')}</span>`;
@@ -797,7 +870,7 @@ function backgroundsSheet(){
  },i=>`<span style="display:block;width:88%;height:56px;border-radius:13px;background:linear-gradient(135deg,${i.c1},${i.c2})"></span>`);
 }
 function templatesSheet(){
- openSheet('Templates',`<div class="album-grid">${TEMPLATES.map(t=>`<button class="album-item" data-tpl="${t.id}"><span class="prev">${t.thumb?`<img src="${t.thumb}" style="max-height:58px;border-radius:8px">`:ic('online')}</span><small>${esc(t.name)}</small></button>`).join('')}</div>`,el=>{
+ openSheet('Templates',`<div class="album-grid">${TEMPLATES.map(t=>`<button class="album-item" data-tpl="${t.id}"><span class="prev">${t.thumb?`<img src="${t.thumb}" loading="lazy" decoding="async" style="max-height:58px;border-radius:8px">`:ic('online')}</span><small>${esc(t.name)}</small></button>`).join('')}</div>`,el=>{
   el.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{const t=TEMPLATES.find(x=>x.id===b.dataset.tpl);
    const hasWork=canvas&&canvas.getObjects().filter(o=>o.selectable!==false).length>0;
    if(hasWork)confirmModal('Open template?','Your current design will be replaced. Save it first if needed.',()=>{closeSheet();openTemplate(t)});
@@ -886,10 +959,10 @@ function googleResultsHTML(preview){
 }
 function bindGoogleSearch(el,preview,target,rerender){
   const inp=el.querySelector('.gf-online-q');if(!inp)return;
-  inp.oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();
+  let _gqT;inp.oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();
     const top=el.querySelector('#fontQ')||document.querySelector('#homeFontSearch');
     if(top&&document.activeElement!==top)top.value=e.target.value;
-    const r=el.querySelector('.gf-results');if(r){r.innerHTML=googleResultsHTML(preview);bindFontRows(el,target,rerender)}};
+    clearTimeout(_gqT);_gqT=setTimeout(()=>{const r=el.querySelector('.gf-results');if(r){r.innerHTML=googleResultsHTML(preview);bindFontRows(el,target,rerender)}},110)};
 }
 function fontListHTML(preview){
  if(fontFilter==='google'){
@@ -933,7 +1006,8 @@ function bindFontRows(el,target,rerender){
   else{toast(name+' saved — select text to apply');if(rerender)rerender()}
  });
 }
-function fontSheet(target){
+async function fontSheet(target){
+ if(!FONT_REGISTRY.length){busy(true,'Loading fonts…');await ensureRegistries();busy(false)}
  const preview=target?target.text.split('\n')[0].slice(0,26):'';
  const chips=[['all','All'],['ur','اردو'],['ar','عربي'],['en','English'],['google','Google Fonts'],['installed','Installed']];
  openSheet('Fonts',`<div class="album-search"><input id="fontQ" type="search" placeholder="Search fonts…" value="${esc(fontQuery)}">
@@ -943,7 +1017,7 @@ function fontSheet(target){
   <div id="fontRows">${fontListHTML(preview)}</div>`,el=>{
   const bind=()=>{bindFontRows(el,target,()=>fontSheet(target));bindGoogleSearch(el,preview,target,()=>fontSheet(target))};
   bind();
-  el.querySelector('#fontQ').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();$('#fontRows').innerHTML=fontListHTML(preview);bind()};
+  let _fqT;el.querySelector('#fontQ').oninput=e=>{fontQuery=e.target.value.trim().toLowerCase();clearTimeout(_fqT);_fqT=setTimeout(()=>{const r=$('#fontRows');if(r){r.innerHTML=fontListHTML(preview);bind()}},110)};
   el.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{fontFilter=b.dataset.ff;fontSheet(target)});
   el.querySelector('#fontUploadBtn').onclick=()=>{pendingFontName=null;$('#fontInput').click()};
  },addNewSheet);
@@ -1219,7 +1293,7 @@ function hexRgb(hex){const n=parseInt(String(hex||'#ffffff').replace('#',''),16)
 function bevelOverlay(o,p){
  const clone=o;
  const sw=Math.max(10,clone.getScaledWidth()),sh=Math.max(10,clone.getScaledHeight());
- const k=clamp(1000/Math.max(sw,sh),1,4);
+ const k=clamp(800/Math.max(sw,sh),1,3);
  const el=clone.toCanvasElement({multiplier:k,withoutTransform:true});
  const W=el.width,H=el.height;if(!W||!H)return null;
  const src=el.getContext('2d').getImageData(0,0,W,H).data;
@@ -2036,13 +2110,23 @@ function moveSheet(){
 /* ---------- layers panel ---------- */
 let layerQuery='';
 function layersPanel(){$('#layersPanel').hidden=false;renderLayers()}
+const _layerThumbCache=new WeakMap();
 function layerThumb(o){
- try{return`<img src="${o.toDataURL({format:'png',multiplier:.25})}" alt="">`}catch(e){return esc(nameOf(o).slice(0,2))}
+ const key=[o.type,o.text||'',typeof o.fill==='string'?o.fill:'',o.stroke||'',o.fontFamily||'',
+  o.type==='image'?(o.src||'').length:'',Math.round(o.width||0),Math.round(o.height||0),
+  o.getObjects?o.getObjects().length:'',o.visible].join('|');
+ const hit=_layerThumbCache.get(o);
+ if(hit&&hit.key===key)return hit.html;
+ let html;
+ try{html=`<img src="${o.toDataURL({format:'png',multiplier:.18})}" alt="" loading="lazy" decoding="async">`}
+ catch(e){html=esc(nameOf(o).slice(0,2))}
+ _layerThumbCache.set(o,{key,html});return html;
 }
 function layerType(o){return {textbox:'Text',text:'Text',path:'Path',group:'Group',image:'Image',rect:'Shape',circle:'Shape',triangle:'Shape',line:'Line',polygon:'Shape',polyline:'Path'}[o.type]||o.type}
 function renderLayers(){
  const objs=canvas.getObjects().filter(o=>!o._fxOf).slice().reverse();
  const list=objs.filter(o=>!layerQuery||o.type===layerQuery||nameOf(o).toLowerCase().includes(layerQuery));
+ const _idx=new Map(canvas.getObjects().map((o,i)=>[o,i]));
  const hideable=objs.filter(o=>o.selectable!==false);const allHidden=hideable.length&&hideable.every(o=>!o.visible);
  $('#layersPanel').innerHTML=`
  <div class="layers-head"><button id="lpDrag" title="Drag panel" aria-label="Drag panel">${ic('move')}</button><b>Layers</b><span class="count">${objs.length}</span>
@@ -2052,16 +2136,19 @@ function renderLayers(){
   <button id="lpLockAll">${ic('lock')}<span>LOCK ALL</span></button>
   <button id="lpHideAll">${ic(allHidden?'eye':'eyeOff')}<span>${allHidden?'SHOW ALL':'HIDE ALL'}</span></button>
   <button id="lpSelAll">${ic('check')}<span>SELECT ALL</span></button></div>
- <div id="layersList">${list.map(o=>{const i=canvas.getObjects().indexOf(o);const active=sel()===o||(sel()&&sel().type==='activeSelection'&&sel().getObjects().includes(o));
+ <div id="layersList">${list.map(o=>{const i=_idx.get(o);const active=sel()===o||(sel()&&sel().type==='activeSelection'&&sel().getObjects().includes(o));
   return`<div class="layer-row ${active?'sel':''} ${o.visible?'':'hidden-layer'}" data-layer="${i}">
    <button class="layer-grip" data-grip title="Drag to reorder" aria-label="Drag to reorder">${ic('grip')}</button>
-   <span class="layer-thumb">${layerThumb(o)}</span>
+   <span class="layer-thumb" data-lthumb="${i}">${_layerThumbCache.has(o)?layerThumb(o):esc(layerType(o).slice(0,2))}</span>
    <span class="layer-name">${esc(layerType(o))}</span>
    <button class="layer-ic ${o._locked?'on':''}" data-act="lock" title="${o._locked?'Unlock':'Lock'}">${ic(o._locked?'lock':'unlock')}</button>
    <button class="layer-ic ${o.visible?'':'on'}" data-act="eye" title="${o.visible?'Hide':'Show'}">${ic(o.visible?'eye':'eyeOff')}</button>
    <button class="layer-check ${active?'on':''}" data-act="check" title="Select" aria-label="Select layer">${active?ic('check'):''}</button></div>`}).join('')||'<p class="sub" style="padding:14px">No layers.</p>'}
  </div>`;
  const el=$('#layersPanel');makeDraggable(el,el.querySelector('#lpDrag'));
+ try{const io=new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+   const o=canvas.getObjects()[+en.target.dataset.lthumb];if(o)en.target.innerHTML=layerThumb(o)})},{root:el,rootMargin:'160px'});
+  el.querySelectorAll('[data-lthumb]').forEach(t=>io.observe(t))}catch(e){}
  el.querySelector('#lpClose').onclick=()=>el.hidden=true;
  el.querySelector('#lpFilter').onclick=()=>{const types=['','textbox','path','image','group','rect'];
   const cur=types.indexOf(layerQuery);layerQuery=types[(cur+1)%types.length];
@@ -2194,7 +2281,7 @@ function canvasSettingsSheet(){
  ${fxSelect('setFold','Fold Pattern',[['none','None'],['1/2','1/2'],['1/3','1/3'],['1/4','1/4'],['all','All']],settings.foldPattern||'none')}
  ${sliderRow('setHandle','Handle Size',8,26,settings.handle)}${sliderRow('setPad','Selection Padding',0,20,settings.selPad)}
  <button class="menu-item" id="setOptimize">${ic('image')}Optimize Images — smaller file</button>`,el=>{
-  el.querySelector('#setFold').onchange=e=>{settings.foldPattern=e.target.value;settings.fold=e.target.value!=='none';saveSettings();syncOverlays()};
+  el.querySelector('#setFold').onchange=e=>{settings.foldPattern=e.target.value;settings.fold=e.target.value!=='none';saveSettings();syncOverlays(true)};
   el.querySelector('#setOptimize').onclick=()=>{let n=0;canvas.getObjects().filter(o=>o.type==='image').forEach(o=>{
    const max=1200;if(o.width>max||o.height>max){const s=max/Math.max(o.width,o.height);
     o.set({scaleX:o.scaleX*s*(o.width/max>1?max/o.width:1),scaleY:o.scaleY*s});n++}});
@@ -2205,27 +2292,37 @@ function canvasSettingsSheet(){
   bindSlider(el,'setPad',v=>{settings.selPad=v;saveSettings();applyCanvasSettings()});
  });
 }
-function syncOverlays(){
+let _ovGeo=null,_ovSig='';
+function syncOverlays(force){
  const wrap=$('#stageWrap');if(!wrap||!canvas)return;
  let ov=$('#canvasOverlays');
  if(!ov){ov=document.createElement('div');ov.id='canvasOverlays';wrap.appendChild(ov)}
- const st=$('#stage').getBoundingClientRect(),wr=wrap.getBoundingClientRect();
- const x0=st.left-wr.left,y0=st.top-wr.top,w=st.width,h=st.height;
- let html='';
- if(settings.guides)html+=`<i class="ov-guide-v" style="left:${x0+w/2}px;top:${y0}px;height:${h}px"></i><i class="ov-guide-h" style="top:${y0+h/2}px;left:${x0}px;width:${w}px"></i>`;
- const folds={none:0,'1/2':2,'1/3':3,'1/4':4,all:4}[settings.foldPattern||(settings.fold?'1/2':'none')]||0;
- for(let i=1;i<folds;i++)html+=`<i class="ov-fold" style="left:${x0+w*i/folds}px;top:${y0}px;height:${h}px"></i>`;
- if(settings.rulers){html+=`<div class="ov-ruler-x" style="left:${x0}px;top:${Math.max(0,y0-18)}px;width:${w}px"></div>
-  <div class="ov-ruler-y" style="top:${y0}px;left:${Math.max(0,x0-18)}px;height:${h}px"></div>`}
+ const sig=[settings.guides,settings.rulers,settings.distances,settings.foldPattern,settings.fold].join('|');
+ if(force||!_ovGeo||sig!==_ovSig){
+  _ovSig=sig;
+  const st=$('#stage').getBoundingClientRect(),wr=wrap.getBoundingClientRect();
+  _ovGeo={x0:st.left-wr.left,y0:st.top-wr.top,w:st.width,h:st.height,ww:wr.width};
+  const {x0,y0,w,h}=_ovGeo;let html='';
+  if(settings.guides)html+=`<i class="ov-guide-v" style="left:${x0+w/2}px;top:${y0}px;height:${h}px"></i><i class="ov-guide-h" style="top:${y0+h/2}px;left:${x0}px;width:${w}px"></i>`;
+  const folds={none:0,'1/2':2,'1/3':3,'1/4':4,all:4}[settings.foldPattern||(settings.fold?'1/2':'none')]||0;
+  for(let i=1;i<folds;i++)html+=`<i class="ov-fold" style="left:${x0+w*i/folds}px;top:${y0}px;height:${h}px"></i>`;
+  if(settings.rulers){html+=`<div class="ov-ruler-x" style="left:${x0}px;top:${Math.max(0,y0-18)}px;width:${w}px"></div><div class="ov-ruler-y" style="top:${y0}px;left:${Math.max(0,x0-18)}px;height:${h}px"></div>`}
+  html+='<span class="ov-dist" id="ovDist" hidden></span>';
+  ov.innerHTML=html;
+ }
+ const dist=ov.querySelector('#ovDist');if(!dist)return;
  const o=sel();
- if(settings.distances&&o){const r=o.getBoundingRect();
-  html+=`<span class="ov-dist" style="left:${x0+r.left*zoom}px;top:${Math.max(2,y0+r.top*zoom-20)}px">←${Math.round(r.left)} ↑${Math.round(r.top)} →${Math.round(W-r.left-r.width)} ↓${Math.round(H-r.top-r.height)}</span>`}
- ov.innerHTML=html;
+ if(settings.distances&&o){const r=o.getBoundingRect(),{x0,y0}=_ovGeo;
+  dist.hidden=false;
+  dist.style.left=(x0+r.left*zoom)+'px';dist.style.top=Math.max(2,y0+r.top*zoom-20)+'px';
+  const txt=`←${Math.round(r.left)} ↑${Math.round(r.top)} →${Math.round(W-r.left-r.width)} ↓${Math.round(H-r.top-r.height)}`;
+  if(dist.textContent!==txt)dist.textContent=txt;
+ }else dist.hidden=true;
 }
 function applyCanvasSettings(){
  $('#stageWrap').style.backgroundImage=settings.grid?'':'none';
  canvas.getObjects().forEach(o=>o.set({cornerSize:settings.handle,padding:settings.selPad,borderColor:'#7c3aed',cornerColor:'#fff',cornerStrokeColor:'#7c3aed',cornerStyle:'circle',transparentCorners:false}));
- canvas.requestRenderAll();syncOverlays();
+ canvas.requestRenderAll();syncOverlays(true);
 }
 /* ---------- tools / table / draw / pen ---------- */
 function toolsSheet(){
@@ -2424,7 +2521,7 @@ function editTableSheet(o){
  render();
 }
 /* my folder assets */
-function folderAssets(){try{return JSON.parse(localStorage.getItem('salfi-folder-assets')||'[]')}catch(e){return[]}}
+let _folderCache=null;function folderAssets(){if(_folderCache)return _folderCache;try{_folderCache=JSON.parse(localStorage.getItem('salfi-folder-assets')||'[]')}catch(e){_folderCache=[]}return _folderCache}
 function myFolderSheet(){
  let query='',sort='new';
  const render=()=>{
@@ -2453,8 +2550,8 @@ function myFolderSheet(){
  render();
 }
 /* ---------- save / editor menu ---------- */
-function myDesigns(){try{return JSON.parse(localStorage.getItem('salfi-my-designs')||'[]')}catch(e){return[]}}
-function saveMyDesigns(list){localStorage.setItem('salfi-my-designs',JSON.stringify(list))}
+let _myCache=null;function myDesigns(){if(_myCache)return _myCache;try{_myCache=JSON.parse(localStorage.getItem('salfi-my-designs')||'[]')}catch(e){_myCache=[]}return _myCache}
+function saveMyDesigns(list){localStorage.setItem('salfi-my-designs',JSON.stringify(list));_myCache=list}
 function saveToMyDesigns(){if(persistCurrentDesign())toast('Saved to My Designs');else toast('Low storage — delete old designs');renderMyDesigns();renderHomeRecent()}
 function saveSheet(){
  const TYPES=[['jpeg','JPG','Best for sharing','image'],['png','PNG','Best for complex images','image'],['pdf','PDF','Best for documents and printing','file']];
@@ -2609,7 +2706,7 @@ function newDesignSheet(){
  render();
 }
 function tplCard(t){
- return`<button class="tpl-card" data-tpl="${t.id}">${t.thumb?`<img src="${t.thumb}" alt="${esc(t.name)}">`:`<span style="display:grid;place-items:center;aspect-ratio:4/5;background:linear-gradient(160deg,#053b2e,#0a7a5c);color:#e8c766;font-family:'Noto Nastaliq Urdu';font-size:30px;padding:10px;text-align:center;line-height:1.9">${esc(t.name)}</span>`}
+ return`<button class="tpl-card" data-tpl="${t.id}">${t.thumb?`<img src="${t.thumb}" alt="${esc(t.name)}" loading="lazy" decoding="async">`:`<span style="display:grid;place-items:center;aspect-ratio:4/5;background:linear-gradient(160deg,#053b2e,#0a7a5c);color:#e8c766;font-family:'Noto Nastaliq Urdu';font-size:30px;padding:10px;text-align:center;line-height:1.9">${esc(t.name)}</span>`}
  <span class="tpl-meta"><b>${esc(t.name)}</b><small>${esc(t.cat)} • ${t.w}×${t.h}</small></span></button>`;
 }
 let tplCat='All',tplQuery='';
@@ -2620,7 +2717,7 @@ function renderTemplates(){
  const list=TEMPLATES.filter(t=>(tplCat==='All'||t.cat===tplCat)&&(!tplQuery||t.name.toLowerCase().includes(tplQuery.toLowerCase())||t.cat.toLowerCase().includes(tplQuery.toLowerCase())||t.id.includes(tplQuery.toLowerCase())));
  $('#templates').innerHTML=list.map(tplCard).join('');
  $('#tplEmpty').hidden=list.length>0;
- $('#homeTemplates').innerHTML=TEMPLATES.slice(0,6).map(tplCard).join('');
+ if(!$('#homeTemplates').innerHTML)$('#homeTemplates').innerHTML=TEMPLATES.slice(0,6).map(tplCard).join('');
  $$('[data-tpl]').forEach(b=>b.onclick=()=>openTemplate(TEMPLATES.find(t=>t.id===b.dataset.tpl)));
 }
 let myFolderFilter='All',myQuery='';
@@ -2629,7 +2726,7 @@ function designFolders(){return['All','Unfiled',...new Set(myDesigns().map(d=>d.
 function myCard(d){
  return`<div class="tpl-card"><button class="card-menu" data-mymenu="${d.id}" aria-label="Menu">${ic('dots')}</button>
  <button data-my="${d.id}" style="width:100%;text-align:start;padding:0">
- <img src="${d.thumb}" alt="${esc(d.name)}">
+ <img src="${d.thumb}" alt="${esc(d.name)}" loading="lazy" decoding="async">
  <span class="tpl-meta"><b>${esc(d.name)}</b><small>${new Date(d.updated).toLocaleDateString('ur-PK')} • ${esc(d.folder||'Unfiled')}</small></span></button></div>`;
 }
 function renderMyDesigns(){
@@ -2651,7 +2748,7 @@ function bindMyCards(root){
  root.querySelectorAll('[data-my]').forEach(b=>b.onclick=async()=>{
   const d=myDesigns().find(x=>x.id===b.dataset.my);if(!d)return;
   designId=d.id;designName=d.name;designFolder=d.folder||'Unfiled';
-  pages=d.data.pages;pageIdx=d.data.pageIdx||0;showEditor();await ensureAllBundled();await loadPage(pageIdx);
+  pages=JSON.parse(JSON.stringify(d.data.pages));pageIdx=d.data.pageIdx||0;_dirty=false;_persistedId=d.id;await ensureFabric();showEditor();await ensureFontsIn({pages});await loadPage(pageIdx,false,true);
   toast(d.name+' opened');
  });
  root.querySelectorAll('[data-mymenu]').forEach(b=>b.onclick=()=>{
@@ -2674,11 +2771,13 @@ function bindMyCards(root){
 }
 function renderFolderAssets(){
  const assets=folderAssets();
- $('#folderAssets').innerHTML=assets.map((a,i)=>`<div class="asset-card"><button class="card-menu" data-assetdel="${i}" aria-label="Delete">${ic('trash')}</button><img src="${a.src}" alt="${esc(a.name)}"></div>`).join('');
+ $('#folderAssets').innerHTML=assets.map((a,i)=>`<div class="asset-card"><button class="card-menu" data-assetdel="${i}" aria-label="Delete">${ic('trash')}</button><img src="${a.src}" alt="${esc(a.name)}" loading="lazy" decoding="async"></div>`).join('');
  $('#folderEmpty').hidden=assets.length>0;
- $$('#folderAssets [data-assetdel]').forEach(b=>b.onclick=()=>{const l=folderAssets();l.splice(+b.dataset.assetdel,1);localStorage.setItem('salfi-folder-assets',JSON.stringify(l));renderFolderAssets()});
+ $$('#folderAssets [data-assetdel]').forEach(b=>b.onclick=()=>{const l=folderAssets();l.splice(+b.dataset.assetdel,1);localStorage.setItem('salfi-folder-assets',JSON.stringify(l));_folderCache=l;renderFolderAssets()});
 }
-function renderHomeFonts(){
+async function renderHomeFonts(){
+ if(!FONT_REGISTRY.length){$('#fontSummary').textContent='Loading fonts…';await ensureRegistries();
+  if($('#view-fonts').hidden)return}
  $('#fontSummary').textContent=`${obtainedFonts().length} real fonts ready • ${GOOGLE_CATALOG.length} Google Fonts searchable online • upload your own. All free.`;
  const chips=[['all','All'],['ur','اردو'],['ar','عربي'],['en','English'],['google','Google Fonts'],['installed','Installed']];
  $('#homeFontChips').innerHTML=chips.map(([v,l])=>`<button class="chip ${fontFilter===v?'on':''}" data-hff="${v}">${l}</button>`).join('');
@@ -2702,15 +2801,30 @@ function renderTutorials(){
 }
 /* ---------- file inputs ---------- */
 $('#fileInput').addEventListener('change',e=>{if(e.target.files[0])importFile(e.target.files[0]);e.target.value=''});
+async function fileToDesignURL(f,maxDim){
+ const url=await blobToDataURL(f);
+ try{
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  if(Math.max(im.naturalWidth,im.naturalHeight)<=maxDim&&f.size<900000)return url;
+  const sc=maxDim/Math.max(im.naturalWidth,im.naturalHeight);
+  const cv=document.createElement('canvas');
+  cv.width=Math.max(1,Math.round(im.naturalWidth*Math.min(1,sc)));
+  cv.height=Math.max(1,Math.round(im.naturalHeight*Math.min(1,sc)));
+  cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  const hasAlpha=/png|webp|gif/i.test(f.type);
+  return cv.toDataURL(hasAlpha?'image/webp':'image/jpeg',.88);
+ }catch(e){return url}
+}
 $('#imgInput').addEventListener('change',async e=>{
- for(const f of e.target.files){const url=await blobToDataURL(f);
+ busy(true,'Adding image…');
+ for(const f of e.target.files){const url=await fileToDesignURL(f,1600);
   await new Promise(res=>fabric.Image.fromURL(url,img=>{img.scaleToWidth(Math.min(380,W-70));img._name=f.name.replace(/\.[^.]+$/,'');addObject(centerObj(img),'تصویر added');res()}));}
- e.target.value='';
+ busy(false);e.target.value='';
 });
 $('#assetInput').addEventListener('change',async e=>{
  const list=folderAssets();
- for(const f of e.target.files){list.unshift({name:f.name.replace(/\.[^.]+$/,''),src:await blobToDataURL(f)})}
- try{localStorage.setItem('salfi-folder-assets',JSON.stringify(list.slice(0,30)));toast('Saved to My Folder')}
+ for(const f of e.target.files){list.unshift({name:f.name.replace(/\.[^.]+$/,''),src:await fileToDesignURL(f,1200)})}
+ try{const keep=list.slice(0,30);localStorage.setItem('salfi-folder-assets',JSON.stringify(keep));_folderCache=keep;toast('Saved to My Folder')}
  catch(err){toast('Low storage — choose a smaller image')}
  renderFolderAssets();e.target.value='';
 });
@@ -2736,8 +2850,8 @@ function init(){
  $('#openBtn').onclick=()=>$('#fileInput').click();
  $$('[data-act="new"]').forEach(b=>b.onclick=newDesignSheet);
  $$('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
- $('#tplSearch').oninput=e=>{tplQuery=e.target.value.trim();renderTemplates()};
- $('#mySearch').oninput=e=>{myQuery=e.target.value.trim().toLowerCase();renderMyDesigns()};
+ let _tplT;$('#tplSearch').oninput=e=>{tplQuery=e.target.value.trim();clearTimeout(_tplT);_tplT=setTimeout(renderTemplates,110)};
+ let _myT;$('#mySearch').oninput=e=>{myQuery=e.target.value.trim().toLowerCase();clearTimeout(_myT);_myT=setTimeout(renderMyDesigns,110)};
  $('#newFolderBtn').onclick=()=>promptModal('New Folder','Folder name','',v=>{
   const f=JSON.parse(localStorage.getItem('salfi-folders')||'[]');if(!f.includes(v))f.push(v);
   localStorage.setItem('salfi-folders',JSON.stringify(f));myFolderFilter=v;renderMyDesigns();toast('Folder created')});
@@ -2747,7 +2861,7 @@ function init(){
   if(fontFilter==='google'){const r=$('#homeFonts .gf-results');if(r){r.innerHTML=googleResultsHTML('');bindFontRows($('#homeFonts'),null,renderHomeFonts);const g=$('#homeFonts .gf-online-q');if(g)g.value=e.target.value;return}}
   renderHomeFonts()};
  $('#homeFontUpload').onclick=()=>{pendingFontName=null;$('#fontInput').click()};
- ensureAllBundled();
+ idlePreload();
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  try{const auto=localStorage.getItem('urdu-editorer-migrated')?null:localStorage.getItem('urdu-editorer-autosave');localStorage.setItem('urdu-editorer-migrated','1');
   if(auto){const d=JSON.parse(auto);const has=d.pages&&d.pages.some(pg=>pg.json&&pg.json.objects&&pg.json.objects.length>1);
