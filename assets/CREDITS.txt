@@ -68,3 +68,362 @@ Urdu Editor — free asset credits
 - Eightfold Arabesque — Public domain — No attribution required (Public domain). AnonMoos via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:8symmetric-quasi-arabesque.svg (https://commons.wikimedia.org/wiki/File:8symmetric-quasi-arabesque.svg)
 - Arabesque Tailpiece — Public domain — No attribution required (Public domain). Anonymous Unknown author via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Arabesque_tailpiece_from_Serlio_1551.svg (https://commons.wikimedia.org/wiki/File:Arabesque_tailpiece_from_Serlio_1551.svg)
 - Fleuron Ornament Wide — Public domain — No attribution required (Public domain). Unknown author Unknown author via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Beschryving_van_Oud-Groenland_fleuron_08.png (https://commons.wikimedia.org/wiki/File:Beschryving_van_Oud-Groenland_fleuron_08.png)
+
+## v24 additions (24 Dec 2026)
+- Gold Red Ribbon (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/151087/goldred-ribbon
+- Red Wax Seal (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/167567/red-wax-seal
+- Red Seal Ribbon (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/174014/red-seal
+- Badges Set (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/177797/badges
+- Award Sunburst Blank (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/189878/award-template
+- Medal Sunburst Blank (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/190351/blank-award-of-medal-and-achievement
+- Gold Shield Badge (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/190442/gold-police-badge
+- Golden Starburst (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/215405/golden-starburst
+- Diamond Banner (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/237305/diamond-banner-2
+- Golden Badge (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/252103/golden-badge
+- Gold Blue Star Badge (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/312688/gold-badge
+- Wax Seal Drop (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/326890/wax-drop-seal
+- Wax Seal Drop 2 (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/326891/wax-drop-seal-2
+- Wax Seal Classic (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/326893/wax-seal-1
+- Seal Rosette Ribbon (logos) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/seal-variant/
+- Rosette Ribbon Outline (logos) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/rosette/
+- Rosette First (logos) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/rosette-first/
+- Rosette Double Ribbon (logos) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/rosette-ribbon/
+- Shield Seal (logos) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/seal-verified/
+- Rosette Asterisk (logos) — MIT — Tabler Icons by Paweł Kuna, via Iconify: https://icon-sets.iconify.design/tabler/rosette-asterisk/
+- Kaaba Line Logo (logos) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/kaaba/
+- Kaaba Arch Logo (logos) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/kaaba-01/
+- Crescent Star Logo (logos) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/islam/
+- Ramadan Lantern Logo (logos) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/ramadan-lantern/
+- Eid Gift Logo (logos) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/eid-gift/
+- Mosque Dome Logo (logos) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/islam/
+- Wax Seal Drop 3 (logos) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/326892/wax-drop-seal-3
+- Kaaba Grey Gold (logos) — Apache-2.0 — Noto Emoji by Google Inc, via Iconify: https://icon-sets.iconify.design/noto/kaaba/
+- Kaaba Detailed (logos) — CC-BY-4.0 — Emoji One (Colored) by Emoji One, via Iconify: https://icon-sets.iconify.design/emojione/kaaba/
+- Mosque Colour 1 (logos) — CC-BY-4.0 — Twitter Emoji by Twitter, via Iconify: https://icon-sets.iconify.design/twemoji/mosque/
+- Mosque Colour 2 (logos) — Apache-2.0 — Noto Emoji by Google Inc, via Iconify: https://icon-sets.iconify.design/noto/mosque/
+- Mosque Colour 3 (logos) — MIT — Fluent Emoji Flat by Microsoft Corporation, via Iconify: https://icon-sets.iconify.design/fluent-emoji-flat/mosque/
+- Mosque Colour 4 (logos) — CC-BY-4.0 — Emoji One (Colored) by Emoji One, via Iconify: https://icon-sets.iconify.design/emojione/mosque/
+- Star Crescent Purple (logos) — CC-BY-4.0 — Twitter Emoji by Twitter, via Iconify: https://icon-sets.iconify.design/twemoji/star-and-crescent/
+- Star Crescent Magenta (logos) — Apache-2.0 — Noto Emoji by Google Inc, via Iconify: https://icon-sets.iconify.design/noto/star-and-crescent/
+- Star Crescent Violet (logos) — MIT — Fluent Emoji Flat by Microsoft Corporation, via Iconify: https://icon-sets.iconify.design/fluent-emoji-flat/star-and-crescent/
+- Rosette Flower Pink (logos) — Apache-2.0 — Firefox OS Emoji by Mozilla, via Iconify: https://icon-sets.iconify.design/fxemoji/rosette/
+- Rosette Flower Orange (logos) — MIT — Fluent Emoji Flat by Microsoft Corporation, via Iconify: https://icon-sets.iconify.design/fluent-emoji-flat/rosette/
+- Rosette Solid Gold (logos) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/rosette-first/
+- Shield Star Outline (logos) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/badge-outline/
+- Shield Badge Gold (logos) — MIT — Tabler Icons by Paweł Kuna, via Iconify: https://icon-sets.iconify.design/tabler/badge/
+- Badge Flower Outline (logos) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/badge/
+- Seal Shape Gold (logos) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/seal-shape/
+- Eight Star Seal (logos) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/seal-filled/
+- Award Ribbon Green (logos) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/rosette-ribbon/
+- Crescent Lantern Gold (logos) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/crescent-lantern/
+- Ornamental Star 4 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/253794/ornamental-star-4
+- Ornamental Star 2 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/253852/ornamental-star-2
+- Ornamental Star 10 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/254979/ornamental-star-10
+- Ornamental Star 11 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/254980/ornamental-star-11
+- Ornamental Star 12 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/254981/ornamental-star-12
+- Ornamental Star 13 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/254982/ornamental-star-13
+- Ornamental Star 5 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255799/ornamental-star-5
+- Ornamental Star 6 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255800/ornamental-star-6
+- Ornamental Star Colour (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255804/ornamental-star-14
+- Ornamental Star 20 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255972/ornamental-star-20
+- Ornamental Star 48 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/269427/ornamental-star-48
+- Ornamental Star 49 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/269428/ornamental-star-49
+- Ornamental Star 50 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/269429/ornamental-star-50
+- Dot Mandala (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/344249/dot-mandala-decorative
+- Star Polygon Line (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/4298/star-polygon
+- Hexagonal Star Pattern (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/46021/pattern-star-hexagonal
+- Arabesque Strip (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/125773/greek-arabesque-2
+- Greek Arabesque Ring (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304461/circular-greek-arabesque-frame
+- Greek Arabesque Ring 2 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304467/circular-greek-arabesque-frame-2
+- Greek Arabesque Gold Ring (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304569/circular-greek-arabesque-frame-2-colour
+- Calligraphy Oval Frame (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304631/elliptical-calligraphy-frame
+- Mosque Radial Frame (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279594/mosque-radial-2
+- Mosque Square Frame (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279595/mosque-quadrilateral
+- Pointed Arch Solid (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/arch-pointed/
+- Ceiling Medallion (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/ceiling-medallion/
+- Eight Point Star Outline (shapes) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/seal/
+- Seal Flower Outline (shapes) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/seal/
+- Badge Scallop Line (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/badge/
+- Rosette Outline (shapes) — MIT — Tabler Icons by Paweł Kuna, via Iconify: https://icon-sets.iconify.design/tabler/rosette/
+- Rosette Solid (shapes) — MIT — Tabler Icons by Paweł Kuna, via Iconify: https://icon-sets.iconify.design/tabler/rosette-filled/
+- Trefoil Arch Solid (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/arch-trefoil/
+- Ornamental Star 7 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255801/ornamental-star-7
+- Ornamental Star 8 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255802/ornamental-star-8
+- Ornamental Star 9 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255803/ornamental-star-9
+- Ornamental Star 15 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255805/ornamental-star-15
+- Ornamental Star 16 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255806/ornamental-star-16
+- Ornamental Star 17 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255807/ornamental-star-17
+- Ornamental Star 18 (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/255808/ornamental-star-18
+- Islamic Tile Blue Gold (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/223176/islamic-geometric-tile-2
+- Islamic Tile Star (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/223177/islamic-geometric-tile-3
+- Islamic Tile Rainbow (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/223183/islamic-geometric-tile-8
+- Tile Pattern Navy Gold (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/223246/tile-pattern
+- Alhambra Polished (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/224240/alhambra-polished-metal
+- Alhambra Sphere (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/224238/alhambra-sphere
+- Alhambra Triangle (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/224239/seamless-alhambra-triangle
+- Star Pattern Wood (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/284817/star-pattern
+- Greek Frame Purple (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304568/elliptical-greek-arabesque-frame-colour
+- Greek Frame Green (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304571/elliptical-greek-arabesque-frame-2-colour
+- Flourish Divider Red (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/304574/shs-design-vectorised
+- Stars Divider (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/349999/stars
+- Geometric Pattern White (shapes) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/204038/geometric-pattern
+- Shield Shape Gold (shapes) — MIT — Tabler Icons by Paweł Kuna, via Iconify: https://icon-sets.iconify.design/tabler/badge-filled/
+- Shield Star Shape (shapes) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/badge/
+- Scallop Badge Gold (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/badge/
+- Flower Badge Green (shapes) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/badge-filled/
+- Rosette Solid Green (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/rosette/
+- Rosette Flower Yellow (shapes) — CC-BY-4.0 — Twitter Emoji by Twitter, via Iconify: https://icon-sets.iconify.design/twemoji/rosette/
+- Rosette Flower Gold (shapes) — Apache-2.0 — Noto Emoji by Google Inc, via Iconify: https://icon-sets.iconify.design/noto/rosette/
+- Rosette Flower Magenta (shapes) — CC-BY-4.0 — Emoji One (Colored) by Emoji One, via Iconify: https://icon-sets.iconify.design/emojione/rosette/
+- Ogee Arch Solid (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/arch-ogee/
+- Onion Dome Solid (shapes) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/onion-dome/
+- Mughal Dome Gold (shapes) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/dome-mughal/
+- Minaret Shape (shapes) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/minaret/
+- Prayer Mat Shape (shapes) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/prayer-mat/
+- Mosque Silhouette 3 (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/222224/mosque-3
+- Mosque Silhouette Wide (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/272071/mosque-silhouette
+- Badshahi Mosque Lahore (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279592/badshahi-mosque-lahore-pakistan-silhouette
+- Badshahi Mosque Colour (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282439/polychromatic-low-poly-badshahi-mosque-lahore-pakistan-silho
+- Mosque Silhouette Dome (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/289069/mosque-silhouette
+- Fujairah Mosque (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/296291/fujairah-mosque-silhouette
+- Sheikh Zayed Mosque Oman (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/296292/sheikh-zayed-grand-mosque-oman-silhouette
+- Mosque With Minarets (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/306707/mosque-with-minarets-silhouette
+- Simple Mosque (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/307703/simple-mosque-silhouette
+- Sheikh Zayed Mosque (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/311132/sheikh-zayed-mosque-silhouette
+- Blue Mosque Turkey (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/313424/blue-mosque-turkey-landscape-silhouette
+- Simple Mosque Line (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/316513/simple-mosque-silhouette
+- Mosque Radial Frame (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279593/mosque-radial
+- Mosque Octagonal (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279596/mosque-octagonal
+- Mosque Heart Frame (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/279598/mosque-heart
+- Mecca Illustration (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/240515/mecca
+- Golden Crescent Star (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/235099/golden-crescent-moon-and-star-without-background
+- Chain Crescent Star (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/311153/decorative-chain-crescent-and-star
+- Vintage Crescent Star (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/311947/vintage-frame-line-art-crescent-moon-and-star
+- Art Deco Crescent (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/315718/art-deco-style-crescent-and-star
+- Starry Moon Black (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/316240/starry-moon
+- Starry Moon Colour (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/316242/starry-moon-prismatic
+- Prismatic Crescent (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/238846/polyprismatic-tiled-crescent-and-star
+- Yellow Moon Star (png) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/220484/yellow-moon-and-star-icon
+- Crescent Moon Emoji (png) — CC-BY-4.0 — Twitter Emoji by Twitter, via Iconify: https://icon-sets.iconify.design/twemoji/crescent-moon/
+- Crescent Moon Gold (png) — Apache-2.0 — Noto Emoji by Google Inc, via Iconify: https://icon-sets.iconify.design/noto/crescent-moon/
+- Star Crescent Lilac (png) — CC-BY-4.0 — Emoji One (Colored) by Emoji One, via Iconify: https://icon-sets.iconify.design/emojione/star-and-crescent/
+- Kaaba Black Gold (png) — CC-BY-4.0 — Twitter Emoji by Twitter, via Iconify: https://icon-sets.iconify.design/twemoji/kaaba/
+- Quran Stand Gold (png) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/quran-stand/
+- Quran Book Crescent (png) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/quran-03/
+- Dates Fruit Green (png) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/dates/
+- Dates Bowl Gold (png) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/dates-bowl/
+- Fanoos Lantern Gold (png) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/lantern-fanoos/
+- Lantern Flame Green (png) — CC-BY-3.0 — Game Icons by GameIcons, via Iconify: https://icon-sets.iconify.design/game-icons/lantern-flame/
+- Old Lantern Gold (png) — CC-BY-3.0 — Game Icons by GameIcons, via Iconify: https://icon-sets.iconify.design/game-icons/old-lantern/
+- Eid Lantern Green (png) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/eid-mubarak-lantern/
+- Eid Mubarak Crescent (png) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/eid-mubarak/
+- Mosque Dome Green (png) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/islam/
+- Crescent Star Gold (png) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/islam-filled/
+- Eid Gift Green (png) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/eid-gift/
+- Eid Calendar Gold (png) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/eid-calendar/
+- Tasbeeh Dots Green (png) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/prayer-beads-tasbih/
+- Kaaba Front Green (png) — MIT — Huge Icons by Hugeicons, via Iconify: https://icon-sets.iconify.design/hugeicons/kaaba-02/
+- Dates Bowl Green (png) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/dates-bowl/
+- Round Lantern Gold (png) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/lantern-round/
+- Lantern Arch Green (png) — Apache-2.0 — MingCute Icon by MingCute Design, via Iconify: https://icon-sets.iconify.design/mingcute/lantern-2-fill/
+- Crescent Outline Green (png) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/crescent/
+- Crescent Solid Gold (png) — MIT — UIX Icons Solid by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix-solid/crescent/
+- Star Crescent Outline (png) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/crescent-star-moon/
+- Decorative Oval Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/176386/decorative-frame-2
+- Ornate Frame Gold 1 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249907/ornate-frame-24-derived-2
+- Ornate Ring Gold (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249909/ornate-frame-24-derived-4
+- Ornate Square Gold (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249911/ornate-frame-24-derived-6
+- Ornate Frame Gold 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249913/ornate-frame-24-derived-8
+- Ornate Banner Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249920/ornate-frame-24-derived-12
+- Ornate Round Black 1 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258134/ornate-frame-25
+- Ornate Round Black 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258136/ornate-frame-27
+- Ornate Circles Ring (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258137/ornate-frame-28
+- Ornate Thin Ring (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258138/ornate-frame-29
+- Ornate Oval Black (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258741/ornate-frame-33
+- Corner Ornament Square (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282418/corner-ornament-derivation
+- Corner Ornament X (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282422/corner-ornament-derivation-5
+- Corner Star Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282423/corner-ornament-derivation-6
+- Corner Frame Classic (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282424/corner-ornament-derivation-7
+- Corner Octagon Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282425/corner-ornament-derivation-8
+- Corner Eight Star Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282426/corner-ornament-derivation-9
+- Ornate Round Border (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282428/corner-ornament-derivation-11
+- Leafy Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/292874/leafy-frame-23
+- Ornate Frame Gold Leaf (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/294733/ornate-frame-35
+- Rectangular Corner Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/298955/rectangular-frame-7
+- Floral Corner Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/301668/floral-frame-36
+- Floral Frame 47 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/306023/floral-frame-47
+- Simple Frame 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/306940/frame-2
+- Decorative Square 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228182/decorative-square-frame-2
+- Decorative Square 4 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228184/decorative-square-frame-4
+- Decorative Square 6 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228186/decorative-square-frame-6
+- Frame 58 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/247186/frame-58
+- Divider Ornament 174 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/262107/decorative-divider-174
+- Border 30 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/264452/border-30
+- Decorative Circles Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/277428/decorative-circles-frame
+- Frame 221 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/289947/frame-221
+- Ornate Picture Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/295514/bnsonger47s-ornate-picture-frame-redrawn
+- Ornate Frame Revised (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/295771/ornate-picture-frame-revised
+- Rectangular Frame 19 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/306284/rectangular-frame-19
+- Circle Decorative Border (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/320310/circle-with-decorative-border
+- Flourish Corner (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/64891/flourish-five-corner
+- Leaf Ornament Pair (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/168526/leaf-ornament
+- Gold Flourish Ornament (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/247212/chromatic-gold-flourish-ornament-6-silhouette
+- Ornate Frame Gold 3 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249908/ornate-frame-24-derived-3
+- Ornate Ring Gold 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249910/ornate-frame-24-derived-5
+- Ornate Frame Gold 4 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249912/ornate-frame-24-derived-7
+- Ornate Grid Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249914/ornate-frame-24-derived-9
+- Ornate Cross Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249915/ornate-frame-24-derived-10
+- Ornate Frame Gold 5 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249916/ornate-frame-24-derived-11
+- Ornate Corner Trio (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249921/ornate-frame-24-derived-13
+- Ornate Triangle Frame (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/249922/ornate-frame-24-derived-14
+- Frame Orange Floral (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258065/frame-100
+- Ornate Round Black 3 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258135/ornate-frame-26
+- Ornate Thin Ring 2 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258139/ornate-frame-30
+- Ornate Oval Ring (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/258140/ornate-frame-31
+- Corner Ornament Black (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/282420/corner-ornament-derivation-3
+- Circles Frame Prismatic (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/277429/decorative-circles-frame-prismatic
+- Decorative Square 3 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228183/decorative-square-frame-3
+- Decorative Square 5 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228185/decorative-square-frame-5
+- Decorative Square 7 (borders) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/228187/decorative-square-frame-7
+- Arabesque Divider 1 (borders) — Public domain — Not determined, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:O_mandarim_(1889)_-_Arabesque_03.png
+- Arabesque Divider 2 (borders) — Public domain — Not determined, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:O_mandarim_(1889)_-_Arabesque_04.png
+- Arabesque Divider 3 (borders) — Public domain — Not determined, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:O_mandarim_(1889)_-_Arabesque_01.png
+- Arabesque Divider 4 (borders) — Public domain — Not determined, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:O_mandarim_(1889)_-_Arabesque_02.png
+- Allah Green Calligraphy (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/1203/allah-green
+- Allah Calligraphy Green 2 (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/181433/allah-calligraphy
+- Bismillah Black Calligraphy (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/263518/bismillah
+- Bismillah Silver (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/263520/silver-bismillah-no-background
+- Bismillah Gold (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/263522/gold-bismillah-no-background
+- Bismillah Gold 2 (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/263524/gold-bismillah-2-no-background
+- Bismillah Kufic Gold (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/264224/gold-bismallah-in-kufic-style-2-no-background
+- Kalima Shahada Gold (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/276771/la-elah-ella-allah-gold
+- Alhamdulillah Black (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/305408/alhamdulillah-calligraphy-type-ii
+- Alhamdulillah Gold (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/305412/alhamdulillah-calligraphy-type-ii-gold-2-no-bg
+- Ramadan Kareem Crescent (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/308028/ramadan-kareem-no-bg
+- Allah Gold Calligraphy (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/308796/allah-calligraphy-no-bg
+- Bismillah Gold Script (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/316511/bismillah-gold-no-bg
+- Salawat Green Calligraphy (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/303935/arabic-calligraphy
+- Allah Black Calligraphy (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/260872/allah-allh
+- Allah Blue Calligraphy (special) — Public domain — Alfasst, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Allah_in_Dodger_Blue.svg
+- Allah Calligraphy Style 2 (special) — Public domain — File:Allah.svg, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Allah3.svg
+- Bismillah Calligraphy CC0 (special) — CC0 — Created: Asadwarraich
+Colorized &amp; optimized: Mdktb, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Bismillah_Calligraphy.svg
+- Allah Green Transparent (special) — Public domain — No machine-readable author provided. JohnsAr~commonswiki assumed (based on copyright claims)., via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Allah-green-transparent.png
+- Allah Kufic Calligraphy (special) — CC0 — كلية الفنون والعمارة الإسلامية: مريم ابو طالب، هلا الحياري, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Allah_Kufic_Calligraphy.png
+- Muhammad Name Calligraphy (special) — Public domain — Original uploader: Bakkouz ; modification by yosf22ww, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Calligraphic_representation_of_Muhammad%27s_name.png
+- Muhammad Name Gold (special) — CC BY 3.0 — Morgan Phoenix, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Muhammad_(name).png
+- Allah Medallion Green Gold (special) — Public domain — OatCookies, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Allah_God_Calligraphy.png
+- Basmala Calligraphy Wide (special) — Public domain — Islamic calligrapher, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Basmala_-_calligraphy.png
+- Shahada Green Calligraphy (special) — Public domain — Unknown authorUnknown author, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Green_Shahada.png
+- Eid Mubarak Greeting (special) — CC0 1.0 — OpenClipart: https://openclipart.org/detail/336778/eid-mubarak-greeting
+- Mashallah Emerald (special) — Rendered as image with ArefRuqaa.ttf (SIL Open Font License 1.1, bundled in app) — text: ماشاء اللہ
+- Mashallah Gold (special) — Rendered as image with Rakkas.ttf (SIL Open Font License 1.1, bundled in app) — text: ماشاء اللہ
+- Inshallah Emerald (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: ان شاء اللہ
+- Inshallah Gold (special) — Rendered as image with Katibeh-Regular.ttf (SIL Open Font License 1.1, bundled in app) — text: ان شاء اللہ
+- Jazakallah Khairan (special) — Rendered as image with ScheherazadeNew.ttf (SIL Open Font License 1.1, bundled in app) — text: جزاک اللہ خیرا
+- Jazakallah Gold (special) — Rendered as image with Rakkas.ttf (SIL Open Font License 1.1, bundled in app) — text: جزاک اللہ
+- Ramadan Mubarak Emerald (special) — Rendered as image with Katibeh-Regular.ttf (SIL Open Font License 1.1, bundled in app) — text: رمضان مبارک
+- Ramadan Mubarak Gold (special) — Rendered as image with ArefRuqaa.ttf (SIL Open Font License 1.1, bundled in app) — text: رمضان مبارک
+- Eid Mubarak Emerald (special) — Rendered as image with Rakkas.ttf (SIL Open Font License 1.1, bundled in app) — text: عید مبارک
+- Eid Mubarak Gold (special) — Rendered as image with Katibeh-Regular.ttf (SIL Open Font License 1.1, bundled in app) — text: عید مبارک
+- Jummah Mubarak Emerald (special) — Rendered as image with ArefRuqaa.ttf (SIL Open Font License 1.1, bundled in app) — text: جمعہ مبارک
+- Jummah Mubarak Gold (special) — Rendered as image with Mirza.ttf (SIL Open Font License 1.1, bundled in app) — text: جمعہ مبارک
+- Ya Allah Gold (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: یا اللہ
+- Ya Allah Emerald (special) — Rendered as image with ScheherazadeNew.ttf (SIL Open Font License 1.1, bundled in app) — text: یا اللہ
+- Muhammad SAW Emerald (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: محمد ﷺ
+- Allahu Akbar Emerald (special) — Rendered as image with Rakkas.ttf (SIL Open Font License 1.1, bundled in app) — text: اللہ اکبر
+- Allahu Akbar Gold (special) — Rendered as image with Katibeh-Regular.ttf (SIL Open Font License 1.1, bundled in app) — text: اللہ اکبر
+- Subhanallah Gold (special) — Rendered as image with ArefRuqaa.ttf (SIL Open Font License 1.1, bundled in app) — text: سبحان اللہ
+- Bismillah Urdu Emerald (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: بسم اللہ الرحمن الرحیم
+- Bismillah Arabic Gold (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+- Assalamu Alaikum Emerald (special) — Rendered as image with ArefRuqaa.ttf (SIL Open Font License 1.1, bundled in app) — text: السلام علیکم
+- Assalamu Alaikum Gold (special) — Rendered as image with Rakkas.ttf (SIL Open Font License 1.1, bundled in app) — text: السلام علیکم
+- Wa Alaikum Assalam (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: وعلیکم السلام
+- Barakallahu Feek (special) — Rendered as image with ScheherazadeNew.ttf (SIL Open Font License 1.1, bundled in app) — text: بارک اللہ فیک
+- Taqabbalallah Minna (special) — Rendered as image with Amiri.ttf (SIL Open Font License 1.1, bundled in app) — text: تقبل اللہ منا ومنکم
+- Khush Aamdeed (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: خوش آمدید
+- Mehfil-e-Naat (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: محفلِ نعت
+- Dars-e-Quran (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: درسِ قرآن
+- Khutba-e-Jummah (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: خطبۂ جمعہ
+- Alhamdulillah Urdu (special) — Rendered as image with NotoNastaliqUrdu-Bold.ttf (SIL Open Font License 1.1, bundled in app) — text: الحمدللہ
+- Kalan Mosque Interior (stock) — CC0 — Bgag, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kalan_Mosque_04.jpg
+- Ubudiah Mosque Dome (stock) — CC0 — Linken-nightmare, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ubudiah_Mosque_interior_dome.jpg
+- Kuwait Grand Mosque Pattern (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Emir%27s_Room_Ceiling_2.jpg
+- Prophet Mosque Interior (stock) — CC BY 2.0 — Richard Mortel, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Interior_of_the_Prophet%27s_Mosque,_Madinah,_Saudi_Arabia.jpg
+- Sheikh Zayed Mosque Avenue (stock) — CC BY 2.0 — Guilhem Vellut from Annecy, France, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(15856602738).jpg
+- Sheikh Zayed Mosque Plaza (stock) — CC BY 2.0 — Guilhem Vellut from Annecy, France, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_@_Abu_Dhabi_(16044120925).jpg
+- Mosque Fountain Night (stock) — CC BY 3.0 — giggel, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Abu_Dhabi_-_View_of_Sheikh_Zayed_Mosque_at_night_-_%D9%86%D8%B8%D8%B1%D8%A7_%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%B4%D9%8A%D8%AE_%D8%B2%D8%A7%D9%8A%D8%AF_%D9%81%D9%8A_%D8%A7%D9%84%D9%84%D9%8A%D9%84_-_panoramio_(3).jpg
+- Mosque Marble Motif (stock) — CC0 — Neezasty, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Motif_Selasar_Masjid_Sheikh_Zayed_Solo.jpg
+- Blue Tile Mihrab (stock) — CC0 — Wikimedia Commons, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Clevelandart_1962.23.jpg
+- Kuwait Mosque Dome Blue (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Dome_1.jpg
+- Kuwait Mosque Dome Gold (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Dome_3.jpg
+- Kuwait Mosque Muqarnas (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Dome_5.jpg
+- Kuwait Mosque Dome White (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Emir%27s_Entrance_Area_Dome_1.jpg
+- Sheikh Lotfollah Ceiling (stock) — CC BY 3.0 — Phillip Maiwald Nikopol, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sheikh-Lotf-Allah_mosque_wall_and_ceiling.jpg
+- Sheikh Lotfollah Interior (stock) — CC BY 2.0 — Nick Taylor, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sheikh_Lotf_Allah_Mosque_interior_ceiling_dome_Esfahan.jpg
+- Islamic Carved Pattern (stock) — CC BY 2.0 — Mike Prince from Bangalore, India, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Islamic_Art_(4782216896).jpg
+- Mihrab Jaali Marble (stock) — CC BY 2.0 — https://www.flickr.com/photos/tanaka_juuyoh/, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Details_of_Mihrab_over_the_jaali,_marble_lattice_screen_in_Humayun%27s_Tomb,_Delhi.jpg
+- Education City Mosque (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Ar-Rayyan_Education_City_Mosque_Exterior_09.jpg
+- Istanbul Firuz Aga Mosque (stock) — CC BY 2.0 — Steve Evans from Citizen of the World, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Istanbul_032_(Firuz_A%C4%9Fa_Mosque).jpg
+- Muhammad Ali Mosque Chandelier (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Massive_chandelier_-_Mosque_of_Muhammad_Ali_(14772980946).jpg
+- Asafi Mosque Minaret (stock) — CC0 — Gkm563, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Minaret_spire_silhouette_of_Asafi_Mosque_against_twilight_sky,_Lucknow.jpg
+- Muhammad Ali Mosque Courtyard (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali_(14609126119).jpg
+- Muhammad Ali Mosque Exterior (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali_(14772985376).jpg
+- Muhammad Ali Mosque Arches (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali_(14795810155).jpg
+- Bilal Mosque Monastir (stock) — CC0 — Houss 2020, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Bilal_Mosque_(Monastir)_04.jpg
+- El Bachamria Mosque (stock) — CC BY 4.0 — Rawen Ab, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:El_Bachamria_Mosque_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%A8%D8%B4%D8%A7%D9%85%D8%B1%D9%8A%D9%91%D8%A9.jpg
+- Emir Abdelkader Mosque (stock) — CC BY 4.0 — Poi8, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Emir_Abdelkader_Mosque_in_Algeria,_2022.jpg
+- Hajjah Rahimabi Mosque (stock) — CC BY 4.0 — M. Adrian Jurhami, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Hajjah_Rahimabi_Mosque_03.jpg
+- Green Dome Madinah (stock) — CC0 — TheHadiRahim, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Close-up_shot_of_the_Green_Dome_(with_silver_dome)_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg
+- Doha Mosque Interior (stock) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Doha_Abdullah_bin_Zaid_al_Mahmoud_Islamic_Cultural_Center_Mosque_Interior_Dome_1.jpg
+- Dome of the Rock (stock) — CC BY 2.0 — Ray in Manila, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dome_of_The_Rock,_Jerusalem.jpg
+- Dome of the Rock View (stock) — CC0 — From different sites and photographers, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_(5).jpg
+- Kaaba Crowds (stock) — CC BY 3.0 — muba2muba, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Crowds_around_the_Kaaba,_2008.jpg
+- Kaaba Close View (stock) — CC BY 2.0 — omar_chatriwala, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg
+- Kaaba Makkah (stock) — CC BY 3.0 — Pras, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kaaba_Mecca.jpg
+- Al-Aqsa Mosque (stock) — CC BY 2.0 — Jorge Láscar from Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Al-Aqsa_Mosque_(10805862123).jpg
+- Islamic Geometric Pattern Photo (stock) — CC BY 2.0 — David Merrett from Daventry, England, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Islamic_Geometric_Pattern_(38927862194).jpg
+- Ahmed Bey Mosque Interior (stock) — CC0 — Heartland Monarchist, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Interior_of_Ahmed_Bey_Mosque,_Giannitsa.jpg
+- Aisha Bakkar Mosque Night (stock) — Public domain — باسم, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Aisha_Bakkar_Mosque_at_Night_(1).jpg
+- Akhmad Kadyrov Mosque Night (stock) — CC BY 4.0 — Vyacheslav Argenberg, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Akhmad_Kadyrov_Mosque_at_night,_Grozny,_Chechnya,_Russia.jpg
+- Al Qubaib Mosque Night (stock) — CC BY 4.0 — Chainwit., via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Al_Qubaib_Mosque,_Doha_-_night_(2023)_-_img_01.jpg
+- Mosque Dome Background (backgrounds) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Dome_3.jpg
+- Mosque Interior Background (backgrounds) — CC BY 2.0 — Richard Mortel, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Interior_of_the_Prophet%27s_Mosque,_Madinah,_Saudi_Arabia.jpg
+- Blue Tile Background (backgrounds) — CC0 — Wikimedia Commons, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Clevelandart_1962.23.jpg
+- Carved Pattern Background (backgrounds) — CC BY 2.0 — Mike Prince from Bangalore, India, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Islamic_Art_(4782216896).jpg
+- Mosque Night Background (backgrounds) — CC BY 4.0 — Vyacheslav Argenberg, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Akhmad_Kadyrov_Mosque_at_night,_Grozny,_Chechnya,_Russia.jpg
+- Green Dome Background (backgrounds) — CC0 — TheHadiRahim, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Close-up_shot_of_the_Green_Dome_(with_silver_dome)_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg
+- Kaaba Background (backgrounds) — CC BY 2.0 — omar_chatriwala, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kaaba,_Never_still.jpg
+- Dome of the Rock Background (backgrounds) — CC0 — From different sites and photographers, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Dome_of_the_Rock_(5).jpg
+- Blue Mihrab Background (backgrounds) — CC BY 2.0 — David Merrett from Daventry, England, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Islamic_Geometric_Pattern_(38927862194).jpg
+- Mosque Chandelier Background (backgrounds) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Massive_chandelier_-_Mosque_of_Muhammad_Ali_(14772980946).jpg
+- Sheikh Lotfollah Background (backgrounds) — CC BY 3.0 — Phillip Maiwald Nikopol, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Sheikh-Lotf-Allah_mosque_wall_and_ceiling.jpg
+- Kuwait Dome Background (backgrounds) — CC BY 4.0 — Zairon, via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Interior_Dome_1.jpg
+- Emerald Mosque Sunset (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/272071/mosque-silhouette over a gradient/pattern
+- Navy Mosque Night (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/279592/badshahi-mosque-lahore-pakistan-silhouette over a gradient/pattern
+- Maroon Mosque Dusk (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/289069/mosque-silhouette over a gradient/pattern
+- Teal Mosque Dawn (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/296291/fujairah-mosque-silhouette over a gradient/pattern
+- Purple Mosque Evening (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/311132/sheikh-zayed-mosque-silhouette over a gradient/pattern
+- Golden Mosque Sunset (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/313424/blue-mosque-turkey-landscape-silhouette over a gradient/pattern
+- Green Mosque Night (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/316513/simple-mosque-silhouette over a gradient/pattern
+- Blue Mosque Twilight (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/306707/mosque-with-minarets-silhouette over a gradient/pattern
+- Cream Mosque Light (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/222224/mosque-3 over a gradient/pattern
+- White Green Mosque (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/307703/simple-mosque-silhouette over a gradient/pattern
+- Crescent Night Navy (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/235099/golden-crescent-moon-and-star-without-background over a gradient/pattern
+- Crescent Night Emerald (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/235099/golden-crescent-moon-and-star-without-background over a gradient/pattern
+- Crescent Night Maroon (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/235099 over a gradient
+- Islamic Tile Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/223176/islamic-geometric-tile-2 over a gradient/pattern
+- Islamic Tile Dark Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/223183/islamic-geometric-tile-8 over a gradient/pattern
+- Navy Gold Tile Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/223357
+- Alhambra Pattern Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/224240/alhambra-polished-metal over a gradient/pattern
+- Star Pattern Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/224181
+- White Geometric Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/204038/geometric-pattern over a gradient/pattern
+- Pink Geometric Background (backgrounds) — Composed in app from CC0 1.0 OpenClipart artwork https://openclipart.org/detail/324788/pink-background-with-geometric-pattern over a gradient/pattern
+- Seal Star Ribbon (logos) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/seal/
+- Crescent Star Bold (logos) — Apache-2.0 — Material Design Icons by Pictogrammers, via Iconify: https://icon-sets.iconify.design/mdi/religion-islamic/
+- Gateway Arch (shapes) — MIT — IconOven by Appic Marketing, via Iconify: https://icon-sets.iconify.design/iconoven/gateway-arch/
+- Trefoil Arch (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/arch-trefoil/
+- Dome Building (shapes) — ISC — Lucide by Lucide Contributors, via Iconify: https://icon-sets.iconify.design/lucide/dome/
+- Dome Outline (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/dome/
+- Eight Point Star Solid (shapes) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/seal-filled/
+- Badge Flower Line (shapes) — ISC — Lucide by Lucide Contributors, via Iconify: https://icon-sets.iconify.design/lucide/badge/

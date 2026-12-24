@@ -1,5 +1,10 @@
 # Urdu Editor
 
+## v24 (24 Dec 2026) — much more asset data
+- +356 new assets, all free-licence (CC0/Public Domain/MIT/Apache/CC-BY with credit in assets/CREDITS.txt; no NC/ND/SA, no watermark, nothing copied from Urdu Designer): Logos +48 (27 SVG + 21 PNG transparent), Shapes +70 (34 SVG + 36 PNG), Png Images +49 transparent PNG (mosque silhouettes incl. Badshahi Lahore, crescents, Kaaba, tasbeeh, Quran/rehal, dates, lanterns, Eid), Backgrounds +32 image backgrounds (12 darkened mosque/pattern photos + 20 composed gradient mosque-silhouette/crescent/Islamic-pattern, cover-fit locked background layer, Transparent BG hides it, gradient/colour replaces it), Borders +60 (30 SVG + 30 PNG ornate frames/corners/dividers), Stock Images +41 mosque/Kaaba/Madinah/Dome of the Rock/Al-Aqsa/dome-interior photos (WebP), Special Text +56 calligraphy as SVG/PNG images (not typed text): internet Bismillah/Allah/Shahada/Alhamdulillah/Ramadan Kareem/salawat/Muhammad name calligraphy + 30 Urdu phrases rendered as transparent PNG with bundled OFL calligraphy fonts (ماشاء اللہ، ان شاء اللہ، جزاک اللہ، رمضان/عید/جمعہ مبارک، یا اللہ، محمد ﷺ، اللہ اکبر، سبحان اللہ، السلام علیکم، محفلِ نعت، درسِ قرآن، خطبۂ جمعہ etc., emerald/gold).
+- Speed kept: new registry assets/assets-v24.js (70KB) loads only on first album open (not home, not idle preload); album previews use small lazy WebP thumbnails (200-280px); photos WebP max ~1100-1280px, PNGs trimmed/quantized max 1200px; service worker cache salfi-designer-v24, shell unchanged.
+- Inserted asset PNG/background now survives autosave/My Designs reopen (relative assets/ src kept) and .udxz export embeds bundled asset images as PNG ObjectX (round-trip verified), so files still open in the original app.
+
 ## v23 (24 Dec 2026) — speed
 - First load: only app.js+styles up front; Fabric/JSZip/font+asset registries lazy-load on first use and idle-preload after home is interactive. Banner icon 256px, thumbnails WebP, Roboto/Dancing woff2.
 - Service worker cache-first for static assets (shell precache only, runtime cache fills on use); navigation network-first with offline fallback. Repeat opens no longer re-download everything.

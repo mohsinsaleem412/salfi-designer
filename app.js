@@ -1,5 +1,5 @@
 'use strict';
-/* Urdu Editor v23 — free Urdu design editor. No AI image/video, no premium/ads. */
+/* Urdu Editor v24 — free Urdu design editor. No AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
@@ -11,11 +11,15 @@ function loadLib(src){if(!_libCache[src])_libCache[src]=new Promise((res,rej)=>{
 let GOOGLE_CATALOG=window.GOOGLE_FONTS||[],FONT_REGISTRY=window.FONT_REGISTRY||[],ASSET_DEFS=window.ASSET_DEFS||[];
 let _regPromise=null;
 function ensureRegistries(){if(FONT_REGISTRY.length&&GOOGLE_CATALOG.length&&ASSET_DEFS.length)return Promise.resolve();
- if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=23'),loadLib('lib/google-fonts.js?v=23'),loadLib('assets/assets.js?v=23')])
-  .then(()=>{GOOGLE_CATALOG=window.GOOGLE_FONTS||[];FONT_REGISTRY=window.FONT_REGISTRY||[];ASSET_DEFS=window.ASSET_DEFS||[]}).catch(()=>{});
+ if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=24'),loadLib('lib/google-fonts.js?v=24'),loadLib('assets/assets.js?v=24')])
+  .then(()=>{GOOGLE_CATALOG=window.GOOGLE_FONTS||[];FONT_REGISTRY=window.FONT_REGISTRY||[];ASSET_DEFS=(window.ASSET_DEFS||[]).concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
  return _regPromise}
-function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=23')}
-function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=23')}
+let _v24Promise=null;
+function ensureAssetsV24(){if(window.ASSET_DEFS_V24)return Promise.resolve();
+ if(!_v24Promise)_v24Promise=loadLib('assets/assets-v24.js?v=24').then(()=>{ASSET_DEFS=ASSET_DEFS.concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
+ return _v24Promise}
+function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=24')}
+function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=24')}
 function idlePreload(){const run=()=>{ensureFabric();ensureRegistries()};
  /* wait until home has painted and first downloads settled, then preload */
  setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else run()},2500)}
@@ -380,7 +384,7 @@ function pushHistory(force){if(restoring||!canvas)return;const s=internSnapshot(
  if(!force&&hi>=0&&hi===history.length-1&&now-_lastPush<350){history[hi]=s} /* slider drag = one undo step */
  else{history=history.slice(0,hi+1);history.push(s);if(history.length>50)history.shift();hi=history.length-1}
  _lastPush=now;syncFloatTop()}
-function designHasContent(){if(!canvas)return false;const objs=canvas.getObjects().filter(o=>o!==bgRectObj());if(objs.length)return true;return pages.some((pg,i)=>i!==pageIdx&&pg.json&&Array.isArray(pg.json.objects)&&pg.json.objects.length>1)}
+function designHasContent(){if(!canvas)return false;const objs=canvas.getObjects().filter(o=>o!==bgRectObj()&&o._name!=='Background Image');if(objs.length)return true;return pages.some((pg,i)=>i!==pageIdx&&pg.json&&Array.isArray(pg.json.objects)&&pg.json.objects.length>1)}
 function makeThumb(){try{const src=canvas.lowerCanvasEl;const c=document.createElement('canvas');const w=200;c.width=w;c.height=Math.max(1,Math.round(w*H/W));const x=c.getContext('2d');x.fillStyle=canvas.backgroundColor||'#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.65)}catch(e){return ''}}
 function persistCurrentDesign(){if(!canvas||restoring||designClosed)return false;if(!designId&&!designHasContent())return false;
  if(!_dirty&&_persistedId===designId&&designId)return true; /* nothing changed since last save */
@@ -397,7 +401,7 @@ function sanitize(obj,imgMap){
  if(!obj||typeof obj!=='object')return obj;
  if(obj.type==='image'&&obj.src){const base=String(obj.src).split('/').pop().replace(/\.[^.]+$/,'');
   if(imgMap&&(imgMap[obj.src]||imgMap[base]))obj.src=imgMap[obj.src]||imgMap[base];
-  else if(!/^(data:|blob:|https?:)/.test(obj.src))obj.src='';}
+  else if(!/^(data:|blob:|https?:|assets\/)/.test(obj.src))obj.src='';}
  if(obj.fontFamily)obj.fontFamily=mapFont(obj.fontFamily);
  if(obj.styles){for(const k in obj.styles)for(const j in obj.styles[k]){const st=obj.styles[k][j];if(st.fontFamily)st.fontFamily=mapFont(st.fontFamily);delete st.deltaX;delete st.deltaY;if(!Object.keys(st).length)delete obj.styles[k][j]}for(const k in obj.styles)if(!Object.keys(obj.styles[k]).length)delete obj.styles[k]}
  delete obj.clipPath;
@@ -418,7 +422,8 @@ async function loadDesign(data,w,h,imgMap,fresh){
  canvas.renderOnAddRemove=false;
  await new Promise(res=>canvas.loadFromJSON(d,()=>res()));
  canvas.renderOnAddRemove=true;
- canvas.getObjects().forEach(o=>{o.set({cornerSize:settings.handle,padding:settings.selPad,borderColor:'#7c3aed',cornerColor:'#fff',cornerStrokeColor:'#7c3aed',cornerStyle:'circle',transparentCorners:false});if(o._curve&&isText(o))applyCurve(o,o._curve);if(o._locked)o.set({lockMovementX:true,lockMovementY:true,lockScalingX:true,lockScalingY:true,lockRotation:true})});
+ canvas.getObjects().forEach(o=>{o.set({cornerSize:settings.handle,padding:settings.selPad,borderColor:'#7c3aed',cornerColor:'#fff',cornerStrokeColor:'#7c3aed',cornerStyle:'circle',transparentCorners:false});if(o._curve&&isText(o))applyCurve(o,o._curve);if(o._locked)o.set({lockMovementX:true,lockMovementY:true,lockScalingX:true,lockScalingY:true,lockRotation:true});
+  if(o._name==='Background Image')o.set({selectable:false,evented:false})});
  canvas.discardActiveObject();fitZoom();canvas.requestRenderAll();syncFloatTop();syncToolbar();hideObjTools();
 }
 async function loadPage(i,keepHistory,fresh){
@@ -489,12 +494,12 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 function exportDataURL(fmt,scale,transparent){
  const prevBg=canvas.backgroundColor,prevZoom=zoom,prevSel=canvas.getActiveObject();
  canvas.discardActiveObject();canvas.setZoom(1);
- const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true;
- if(transparent){canvas.backgroundColor=null;if(bgR)bgR.visible=false}
+ const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true,bgI=bgImgObj(),bgIVis=bgI?bgI.visible:true;
+ if(transparent){canvas.backgroundColor=null;if(bgR)bgR.visible=false;if(bgI)bgI.visible=false}
  else if(!canvas.backgroundColor&&!bgR)canvas.backgroundColor='#ffffff';
  canvas.setWidth(W);canvas.setHeight(H);canvas.renderAll();
  const url=canvas.toDataURL({format:fmt==='jpeg'?'jpeg':'png',quality:.94,multiplier:scale||2,enableRetinaScaling:false});
- canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;zoom=prevZoom;applyZoom();if(prevSel&&canvas.getObjects().includes(prevSel))canvas.setActiveObject(prevSel);canvas.requestRenderAll();
+ canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;if(bgI)bgI.visible=bgIVis;zoom=prevZoom;applyZoom();if(prevSel&&canvas.getObjects().includes(prevSel))canvas.setActiveObject(prevSel);canvas.requestRenderAll();
  return url;
 }
 function dataURLToBytes(url){const b=atob(url.split(',')[1]);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
@@ -504,12 +509,12 @@ async function renderExactBlob(fmt,outW,outH,transparent){
  const scale=Math.max(outW/W,outH/H);
  const prevBg=canvas.backgroundColor,prevZoom=zoom,prevSel=canvas.getActiveObject();
  canvas.discardActiveObject();canvas.setZoom(1);
- const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true;
- if(transparent&&fmt==='png'){canvas.backgroundColor=null;if(bgR)bgR.visible=false}
+ const bgR=bgRectObj(),bgVis=bgR?bgR.visible:true,bgI=bgImgObj(),bgIVis=bgI?bgI.visible:true;
+ if(transparent&&fmt==='png'){canvas.backgroundColor=null;if(bgR)bgR.visible=false;if(bgI)bgI.visible=false}
  else if(!canvas.backgroundColor&&!bgR)canvas.backgroundColor='#ffffff';
  canvas.setWidth(W);canvas.setHeight(H);canvas.renderAll();
  const srcEl=canvas.toCanvasElement(scale);
- canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;zoom=prevZoom;applyZoom();
+ canvas.backgroundColor=prevBg;if(bgR)bgR.visible=bgVis;if(bgI)bgI.visible=bgIVis;zoom=prevZoom;applyZoom();
  if(prevSel&&canvas.getObjects().includes(prevSel))canvas.setActiveObject(prevSel);canvas.requestRenderAll();
  const c=document.createElement('canvas');c.width=outW;c.height=outH;
  const x=c.getContext('2d');
@@ -576,11 +581,16 @@ async function buildUdxz(){
    if(o.fill&&o.fill.colorStops)o.fill.colorStops.forEach(cs=>{if(cs.opacity===undefined)cs.opacity='1'});
    if(o.type==='image'){
      if(o._origFilters)o.filters=o._origFilters;else if(!o.filters)o.filters=[];
-     if(o.src&&o.src.startsWith('data:')){
+     let dataUrl=(o.src&&o.src.startsWith('data:'))?o.src:null;
+     if(!dataUrl&&o.src){ /* bundled asset / same-origin file: fetch + embed as ObjectX */
+       try{const b=await(await fetch(o.src)).blob();
+        dataUrl=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)})}catch(e){}
+     }
+     if(dataUrl){
        const name=randId(20);
-       let b64=o.src.split(',')[1];
-       if(/^data:image\/webp/i.test(o.src)){ /* original app expects PNG ObjectX */
-         try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=o.src});
+       let b64=dataUrl.split(',')[1];
+       if(!/^data:image\/png/i.test(dataUrl)){ /* original app expects PNG ObjectX */
+         try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=dataUrl});
           const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
           cv.getContext('2d').drawImage(im,0,0);b64=cv.toDataURL('image/png').split(',')[1]}catch(e){}
        }
@@ -684,11 +694,14 @@ function syncToolbar(){
 function deleteSel(){const o=sel();if(!o)return;if(o.type==='activeSelection'){o.getObjects().slice().forEach(x=>canvas.remove(x));canvas.discardActiveObject()}else canvas.remove(o);hideObjTools();afterChange();toast('Deleted')}
 function duplicateSel(){const o=sel();if(!o)return;o.clone(cl=>{if(o._curve)applyCurve(cl,o._curve);cl.set({left:o.left+26,top:o.top+26});cl._name=nameOf(o)+' copy';canvas.add(cl);canvas.setActiveObject(cl);afterChange()},['_name','_effect','_effects','_fxBase'])}
 function bgRectObj(){return canvas?canvas.getObjects().find(o=>o._name==='Background'&&o.selectable===false):null}
-function setPageBg(v){canvas.backgroundColor=v;const bg=bgRectObj();
+function bgImgObj(){return canvas?canvas.getObjects().find(o=>o._name==='Background Image'):null}
+function removeBgImage(){if(canvas)canvas.getObjects().filter(o=>o._name==='Background Image').forEach(o=>canvas.remove(o))}
+function setPageBg(v,keepImg){canvas.backgroundColor=v;const bg=bgRectObj(),bi=bgImgObj();
+ if(bi){if(keepImg)bi.visible=v!==null;else canvas.remove(bi)}
  if(bg){bg.visible=v!==null;if(v!==null)bg.set('fill',v)}canvas.requestRenderAll()}
 function toolAction(a){
  const o=sel();
- const map={addnew:()=>addNewOpen?closeSheet():addNewSheet(),resize:resizePaperSheet,transparent:()=>{const on=!canvas.backgroundColor;setPageBg(on?'#ffffff':null);afterChange();toast(on?'Background restored':'Background transparent')},
+ const map={addnew:()=>addNewOpen?closeSheet():addNewSheet(),resize:resizePaperSheet,transparent:()=>{const on=!canvas.backgroundColor;setPageBg(on?'#ffffff':null,true);afterChange();toast(on?'Background restored':'Background transparent')},
  bgcolor:()=>colorSheet('BG Color',typeof canvas.backgroundColor==='string'?canvas.backgroundColor:'#ffffff',c=>{setPageBg(c);afterChange()}),
  pagecolors:pageColorsSheet,multiselect:multiSelectMode,updatetexts:updateAllTextsSheet,
  deleteall:()=>confirmModal('Delete everything?','All layers on this page will be deleted.',()=>{canvas.getObjects().slice().forEach(x=>{if(x.selectable!==false)canvas.remove(x)});canvas.discardActiveObject();afterChange();toast('All deleted')}),
@@ -751,7 +764,7 @@ function addNewSheet(){
  });
 }
 function assetItems(album){return ASSET_DEFS.filter(a=>a.album===album)
- .map(a=>({name:a.name,cat:a.cat||'Free',kind:'asset',file:a.file,license:a.license}))}
+ .map(a=>({name:a.name,cat:a.cat||'Free',kind:'asset',file:a.file,thumb:a.thumb,album:a.album,dark:a.dark,license:a.license}))}
 async function addAsset(i){
  busy(true,'Adding…');
  try{
@@ -759,21 +772,21 @@ async function addAsset(i){
    const txt=await(await fetch(i.file)).text();
    fabric.loadSVGFromString(txt,(objs,opts)=>{
     const g=fabric.util.groupSVGElements(objs,opts);g._name=i.name;
-    const sc=Math.min(320/g.width,320/g.height,4);g.scale(sc);centerObj(g);
+    const md=i.album==='special'?450:320,sc=Math.min(md/g.width,md/g.height,4);g.scale(sc);centerObj(g);
     busy(false);addObject(g,i.name+' added — Ungroup separates parts')});
   }else{
    fabric.Image.fromURL(i.file,img=>{
-    img._name=i.name;const sc=Math.min(340/img.width,340/img.height,3);img.scale(sc);centerObj(img);
+    img._name=i.name;const md=i.album==='special'?450:(i.album==='borders'?460:340),sc=Math.min(md/img.width,md/img.height,3);img.scale(sc);centerObj(img);
     busy(false);addObject(img,i.name+' added')},{crossOrigin:'anonymous'});
   }
  }catch(e){busy(false);toast('Could not add this item')}
 }
 async function addAction(a){
- if(['stock','logos','png','shapes','borders'].includes(a)&&!ASSET_DEFS.length){busy(true,'Loading…');await ensureRegistries();busy(false)}
+ if(['stock','logos','png','shapes','borders','backgrounds','special'].includes(a)&&!window.ASSET_DEFS_V24){busy(true,'Loading…');await ensureRegistries();await ensureAssetsV24();busy(false)}
  const map={gallery:()=>{imgPurpose='add';$('#imgInput').click()},stock:()=>albumSheet('Stock Images',[...assetItems('stock'),...STOCK_DEFS.map(s=>({name:s[0],cat:s[1],kind:'stock'}))],i=>i.kind==='asset'?addAsset(i):addStock(i)),
  myfolder:myFolderSheet,addtext:()=>addTextSheet(null),tools:toolsSheet,borders:bordersSheet,table:tableSheet,draw:drawSheet,pen:penSheet,
  logos:()=>albumSheet('Logos',[...assetItems('logos'),...LOGO_DEFS.map(s=>({name:s[0],cat:s[1],kind:'logo'}))],i=>i.kind==='asset'?addAsset(i):addLogo(i)),
- special:()=>albumSheet('Special Text',SPECIAL_TEXT.map(s=>({name:s[0],cat:s[1],kind:'special'})),addSpecial),
+ special:()=>albumSheet('Special Text',[...assetItems('special'),...SPECIAL_TEXT.map(s=>({name:s[0],cat:s[1],kind:'special'}))],i=>i.kind==='asset'?addAsset(i):addSpecial(i)),
  shapes:shapesSheet,png:()=>albumSheet('Png Images',[...assetItems('png'),...PNG_DEFS.map(s=>({name:s[0],cat:s[1],kind:'png',c1:s[2],c2:s[3]}))],i=>i.kind==='asset'?addAsset(i):addPng(i)),
  backgrounds:backgroundsSheet,templates:templatesSheet,fonts:()=>fontSheet(sel()&&isText(sel())?sel():null)};
  if(map[a])map[a]();
@@ -796,7 +809,10 @@ function albumSheet(title,items,onPick,previewFn){
  },addNewSheet);
 }
 function albumPreview(i){
- if(i.kind==='asset')return`<img src="${esc(i.file)}" alt="" loading="lazy" decoding="async" style="max-width:88%;max-height:58px;object-fit:contain">`;
+ if(i.kind==='asset'){const src=esc(i.thumb||i.file);
+  if(i.album==='special'||i.dark)return`<span style="display:grid;place-items:center;width:94%;height:58px;border-radius:10px;background:${i.dark?'#053b2e':'#f7f3e8'}"><img src="${src}" alt="" loading="lazy" decoding="async" style="max-width:92%;max-height:50px;object-fit:contain"></span>`;
+  if(i.album==='backgrounds'||i.album==='stock')return`<img src="${src}" alt="" loading="lazy" decoding="async" style="width:94%;height:58px;object-fit:cover;border-radius:10px">`;
+  return`<img src="${src}" alt="" loading="lazy" decoding="async" style="max-width:88%;max-height:58px;object-fit:contain">`}
  if(i.kind==='special')return`<span class="big-word">${esc(i.name)}</span>`;
  if(i.kind==='png')return`<span style="display:block;width:82%;height:44px;border-radius:14px;background:linear-gradient(135deg,${i.c1},${i.c2})"></span>`;
  if(i.kind==='logo')return`<span style="color:#065f46">${ic('logo')}</span>`;
@@ -859,15 +875,30 @@ function addBorder(i){
  objs.forEach(o=>o._name=i.name);
  const g=new fabric.Group(objs);g._name='Border: '+i.name;addObject(g,'Border added — Ungroup separates its parts');
 }
+function applyBgImage(i){
+ busy(true,'Applying background…');
+ fabric.Image.fromURL(i.file,img=>{
+  removeBgImage();
+  const sc=Math.max(W/img.width,H/img.height);
+  img.set({left:(W-img.width*sc)/2,top:(H-img.height*sc)/2,scaleX:sc,scaleY:sc,selectable:false,evented:false});
+  img._name='Background Image';
+  canvas.backgroundColor='#ffffff';
+  const bg=bgRectObj();if(bg){bg.visible=true;bg.set('fill','#ffffff')}
+  canvas.add(img);canvas.sendToBack(img);if(bg)canvas.sendToBack(bg);
+  busy(false);closeSheet();afterChange();toast('Background applied');
+ },{crossOrigin:'anonymous'});
+}
 function backgroundsSheet(){
- albumSheet('Backgrounds',BG_DEFS.map(s=>({name:s[0],cat:s[1],c1:s[2],c2:s[3],kind:'bg'})),i=>{
+ albumSheet('Backgrounds',[...assetItems('backgrounds'),...BG_DEFS.map(s=>({name:s[0],cat:s[1],c1:s[2],c2:s[3],kind:'bg'}))],i=>{
+  if(i.kind==='asset')return applyBgImage(i);
+  removeBgImage();
   const grad=new fabric.Gradient({type:'linear',gradientUnits:'pixels',coords:{x1:0,y1:0,x2:W,y2:H},colorStops:[{offset:0,color:i.c1},{offset:1,color:i.c2}]});
   canvas.backgroundColor=grad;
   const bg=canvas.getObjects().find(o=>o._name==='Background'&&o.selectable===false);
-  if(bg)bg.set('fill',grad);
+  if(bg){bg.visible=true;bg.set('fill',grad)}
   if(i.cat==='islamic arch'){const a=new fabric.Path(`M ${W*.14} ${H} L ${W*.14} ${H*.3} Q ${W*.14} ${H*.06} ${W/2} ${H*.03} Q ${W*.86} ${H*.06} ${W*.86} ${H*.3} L ${W*.86} ${H} Z`,{fill:'transparent',stroke:'rgba(232,199,102,.8)',strokeWidth:4});a._name='Arch Background';canvas.add(a);canvas.sendToBack(a);if(bg)canvas.sendToBack(bg)}
   closeSheet();afterChange();toast('Background applied');
- },i=>`<span style="display:block;width:88%;height:56px;border-radius:13px;background:linear-gradient(135deg,${i.c1},${i.c2})"></span>`);
+ },i=>i.kind==='asset'?albumPreview(i):`<span style="display:block;width:88%;height:56px;border-radius:13px;background:linear-gradient(135deg,${i.c1},${i.c2})"></span>`);
 }
 function templatesSheet(){
  openSheet('Templates',`<div class="album-grid">${TEMPLATES.map(t=>`<button class="album-item" data-tpl="${t.id}"><span class="prev">${t.thumb?`<img src="${t.thumb}" loading="lazy" decoding="async" style="max-height:58px;border-radius:8px">`:ic('online')}</span><small>${esc(t.name)}</small></button>`).join('')}</div>`,el=>{
@@ -2266,7 +2297,7 @@ function resizePaperSheet(){
 function pageColorsSheet(){
  openSheet('Page Colors',`<div class="sec-title">Colour</div>${swatchesHTML('#ffffff')}
  <div class="sec-title">Gradient</div><div class="preset-row">${GRADIENTS.map((g,i)=>`<button class="preset" data-pg="${i}"><span class="pbox" style="background:linear-gradient(135deg,${g[0]},${g[1]})"></span></button>`).join('')}</div>`,el=>{
-  const setBg=v=>{canvas.backgroundColor=v;const bg=canvas.getObjects().find(o=>o._name==='Background'&&o.selectable===false);if(bg)bg.set('fill',v);afterChange()};
+  const setBg=v=>{removeBgImage();canvas.backgroundColor=v;const bg=canvas.getObjects().find(o=>o._name==='Background'&&o.selectable===false);if(bg){bg.visible=true;bg.set('fill',v)}afterChange()};
   el.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>setBg(b.dataset.color));
   el.querySelector('#colorPick').oninput=e=>setBg(e.target.value);
   el.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const[c1,c2]=GRADIENTS[+b.dataset.pg];
@@ -2872,6 +2903,6 @@ function init(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutosave()});
  window.__SD={get canvas(){return canvas},get pages(){return pages},get W(){return W},get H(){return H},
   newDesign,openTemplate,importFile,addAction,toolAction,objectAction,ungroupObject,applyEffect,
-  textEffectsSheet,editTableSheet,drawSheet,penSheet,myFolderSheet,alignSheet,convert3D,renderEffects,fxStack,copyEffects,pasteEffects,saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,renderExactBlob,makePdfBlob,exportExact,saveSheet,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,TEMPLATES,SHAPES};
+  textEffectsSheet,editTableSheet,drawSheet,penSheet,myFolderSheet,alignSheet,convert3D,renderEffects,fxStack,copyEffects,pasteEffects,saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,renderExactBlob,makePdfBlob,exportExact,saveSheet,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,assetItems,addAsset,applyBgImage,ensureAssetsV24,get ASSET_DEFS(){return ASSET_DEFS},TEMPLATES,SHAPES};
 }
 document.addEventListener('DOMContentLoaded',init);
