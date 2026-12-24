@@ -128,7 +128,7 @@ body.editing #topbar,body.editing #bottomNav,body.editing #home{display:none}
 .album-search{display:flex;gap:9px;margin-bottom:10px}
 .album-search input{flex:1;min-width:0;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#f4f8f6;outline:none}
 .album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.album-item{background:#f4f8f6;border:1px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;justify-content:center}
+.album-item{background:#f4f8f6;border:1px solid var(--line);border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:104px;justify-content:center;content-visibility:auto;contain-intrinsic-size:auto 104px}
 .album-item .prev{height:58px;display:grid;place-items:center;width:100%}
 .album-item .prev svg{max-width:88%;max-height:58px}
 .album-item small{color:var(--mut);font-size:12px;line-height:1.4;text-align:center}

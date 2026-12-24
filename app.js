@@ -1,5 +1,5 @@
 'use strict';
-/* Urdu Editor v24 — free Urdu design editor. No AI image/video, no premium/ads. */
+/* Urdu Editor v25 — free Urdu design editor. No AI image/video, no premium/ads. */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>'o'+Math.random().toString(36).slice(2,10);
@@ -11,15 +11,27 @@ function loadLib(src){if(!_libCache[src])_libCache[src]=new Promise((res,rej)=>{
 let GOOGLE_CATALOG=window.GOOGLE_FONTS||[],FONT_REGISTRY=window.FONT_REGISTRY||[],ASSET_DEFS=window.ASSET_DEFS||[];
 let _regPromise=null;
 function ensureRegistries(){if(FONT_REGISTRY.length&&GOOGLE_CATALOG.length&&ASSET_DEFS.length)return Promise.resolve();
- if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=24'),loadLib('lib/google-fonts.js?v=24'),loadLib('assets/assets.js?v=24')])
+ if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=25'),loadLib('lib/google-fonts.js?v=25'),loadLib('assets/assets.js?v=25')])
   .then(()=>{GOOGLE_CATALOG=window.GOOGLE_FONTS||[];FONT_REGISTRY=window.FONT_REGISTRY||[];ASSET_DEFS=(window.ASSET_DEFS||[]).concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
  return _regPromise}
 let _v24Promise=null;
 function ensureAssetsV24(){if(window.ASSET_DEFS_V24)return Promise.resolve();
- if(!_v24Promise)_v24Promise=loadLib('assets/assets-v24.js?v=24').then(()=>{ASSET_DEFS=ASSET_DEFS.concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
+ if(!_v24Promise)_v24Promise=loadLib('assets/assets-v24.js?v=25').then(()=>{ASSET_DEFS=ASSET_DEFS.concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
  return _v24Promise}
-function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=24')}
-function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=24')}
+/* v25: 1000+ new assets split per album; a registry file loads only when
+   that album is first opened, never on home. */
+const _v25Loaded={};
+function ensureAlbumAssets(album){
+ if(_v25Loaded[album])return _v25Loaded[album];
+ _v25Loaded[album]=ensureAssetsV24()
+  .then(()=>loadLib('assets/assets-v25-'+album+'.js?v=25'))
+  .then(()=>{const key='ASSET_DEFS_V25_'+album.toUpperCase();
+   const have=new Set(ASSET_DEFS.map(a=>a.album+'|'+a.file));
+   ASSET_DEFS=ASSET_DEFS.concat((window[key]||[]).filter(a=>!have.has(a.album+'|'+a.file)))})
+  .catch(()=>{});
+ return _v25Loaded[album]}
+function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=25')}
+function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=25')}
 function idlePreload(){const run=()=>{ensureFabric();ensureRegistries()};
  /* wait until home has painted and first downloads settled, then preload */
  setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else run()},2500)}
@@ -362,14 +374,14 @@ function onSel(){syncFloatTop();syncToolbar();syncObjTools();if(!$('#layersPanel
 function serialize(){
  return{version:'salfi3',width:W,height:H,background:canvas.backgroundColor||'#ffffff',
   objects:canvas.getObjects().map(o=>{let j;
-   try{j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase'])}
+   try{j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase','_svg'])}
    catch(e){/* Pattern-brush strokes hold a canvas pattern fabric cannot serialise;
      save the path with a plain colour instead of crashing autosave/history. */
     const f=o.fill,st=o.stroke;
     if(f&&typeof f==='object'&&'source' in f)o.fill='#065f46';
     if(st&&typeof st==='object'&&'source' in st)o.stroke='#065f46';
     try{j=o.toObject(['_name','_effects','_fxId','_fxOf'])}finally{o.fill=f;o.stroke=st}}
-   delete j.clipPath;if(['textbox','text','i-text'].includes(j.type))delete j.path;return j})};
+   if(['textbox','text','i-text'].includes(j.type))delete j.path;return j})};
 }
 function snapshot(){return JSON.stringify({pages:pages.map((p,i)=>i===pageIdx?{...p,w:W,h:H,bg:canvas.backgroundColor,json:serialize()}:p),pageIdx,name:designName,folder:designFolder})}
 /* v23: history entries reference big image dataURLs instead of copying MBs each step */
@@ -457,11 +469,10 @@ async function importFile(file){
   const textHead=new TextDecoder().decode(buf.slice(0,512)).trim();
   if(textHead.startsWith('<')&&textHead.includes('<svg')){
    showEditor();
-   fabric.loadSVGFromString(new TextDecoder().decode(buf),(objs,opts)=>{
-    const g=fabric.util.groupSVGElements(objs,opts);g._name=file.name.replace(/\.svg$/i,'');
-    const s=Math.min((W-60)/g.width,(H-60)/g.height,3);g.scale(s);centerObj(g);
-    canvas.add(g);canvas.setActiveObject(g);busy(false);afterChange();
-    toast('SVG added — Ungroup separates its parts')});
+   const g=await svgObjectFromText(new TextDecoder().decode(buf),file.name.replace(/\.svg$/i,''));
+   const s=Math.min((W-60)/g.getScaledWidth(),(H-60)/g.getScaledHeight(),3);g.scale(s);centerObj(g);
+   canvas.add(g);canvas.setActiveObject(g);busy(false);afterChange();
+   toast('SVG added — Ungroup separates its parts');
    return;
   }
   let data=null,imgMap={};
@@ -686,7 +697,7 @@ function syncToolbar(){
  }else{
   const isGroup=o.type==='group'||o.type==='activeSelection';
   rows=`<div class="tool-row">${toolBtn('delete','trash','Delete')}${toolBtn('resizeobj','resize','Resize')}${toolBtn('border','border','Border')}${toolBtn('shadow','shadow','Shadow')}${toolBtn('duplicate','copy','Duplicate')}${toolBtn('opacity','opacity','Opacity')}${toolBtn('copy','copy','Copy')}${toolBtn('fliph','flipH','Flip H')}</div>
-  <div class="tool-row">${toolBtn('deselect','deselect','DESELECT','deselect')}${o.type==='group'?toolBtn('ungroup','ungroup','Ungroup'):o.type==='activeSelection'?toolBtn('groupsel','group','Group'):''}${toolBtn('color','color','Colors')}${toolBtn('gradient','gradient','Gradient')}${toolBtn('pattern','pattern','Pattern')}${toolBtn('texteffect','effect','Effects')}${toolBtn('skew','skew','Skew')}${toolBtn('tools','tools','Tools')}${toolBtn('more','more','More')}</div>`;
+  <div class="tool-row">${toolBtn('deselect','deselect','DESELECT','deselect')}${(o.type==='group'||o._svg)?toolBtn('ungroup','ungroup','Ungroup'):o.type==='activeSelection'?toolBtn('groupsel','group','Group'):''}${toolBtn('color','color','Colors')}${toolBtn('gradient','gradient','Gradient')}${toolBtn('pattern','pattern','Pattern')}${toolBtn('texteffect','effect','Effects')}${toolBtn('skew','skew','Skew')}${toolBtn('tools','tools','Tools')}${toolBtn('more','more','More')}</div>`;
  }
  bar.innerHTML=rows;
  bar.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>toolAction(b.dataset.tool));
@@ -765,15 +776,674 @@ function addNewSheet(){
 }
 function assetItems(album){return ASSET_DEFS.filter(a=>a.album===album)
  .map(a=>({name:a.name,cat:a.cat||'Free',kind:'asset',file:a.file,thumb:a.thumb,album:a.album,dark:a.dark,license:a.license}))}
+/*SVG-FIX-START*/
+/* v25 SVG correctness: Fabric 5.3 mishandles several legal SVG forms and the
+   result was distorted/cropped/black SVGs on canvas (Mohsin's Shahada shot):
+   1) root width/height != viewBox (e.g. width="512" viewBox="0 0 24 24", or
+      width="1em"/"135mm") -> fabric scales children but group bounds stay in
+      viewBox units, so insert scaling blows the art up and crops it.
+   2) linear/radial gradients with gradientUnits="userSpaceOnUse" and absolute
+      coords -> fabric does not transform those coords with the object, so the
+      gradient samples outside its range and clamps dark/black.
+   3) degenerate zero-area shapes -> 0-size cache canvas, createPattern crash
+      mid-render, leftover inset cache box.
+   4) editor metadata with unbound prefixes (sodipodi/inkscape/cc/dc/rdf)
+      makes the file invalid XML; DOMParser/native <img> reject it.
+   5) a single compound <path> is not a group, so no Ungroup was offered.
+   prepareSvgText normalises all of these before Fabric sees the SVG, keeping
+   real vector paths so Ungroup/Break Apart/recolour keep working. */
+function svgSplitSubpaths(d){
+  const toks=String(d).match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?/g)||[];
+  const subs=[];let cur=null,cmd='',cx=0,cy=0,sx=0,sy=0,i=0;
+  const isCmd=t=>/^[a-zA-Z]$/.test(t);
+  const num=()=>parseFloat(toks[i++]);
+  const push=()=>{if(cur&&cur.draw)subs.push(cur.parts.join(' '));cur=null};
+  while(i<toks.length){
+    if(isCmd(toks[i]))cmd=toks[i++];
+    if(!cmd)break;
+    const rel=cmd===cmd.toLowerCase(),C=cmd.toUpperCase();
+    if(C==='M'){
+      const x=num(),y=num(),ax=rel?cx+x:x,ay=rel?cy+y:y;
+      push();cur={parts:['M'+ax+' '+ay],draw:false};cx=sx=ax;cy=sy=ay;
+      cmd=rel?'l':'L'; /* implicit lineto for following pairs */
+    }else if(C==='Z'){
+      if(cur){cur.parts.push('Z');cur.draw=true}cx=sx;cy=sy;cmd='';
+    }else if(C==='L'||C==='T'){
+      const x=num(),y=num(),ax=rel?cx+x:x,ay=rel?cy+y:y;
+      if(cur){cur.parts.push((rel?'l':'L')+x+' '+y);cur.draw=true}cx=ax;cy=ay;
+    }else if(C==='H'){
+      const x=num();if(cur){cur.parts.push((rel?'h':'H')+x);cur.draw=true}cx=rel?cx+x:x;
+    }else if(C==='V'){
+      const y=num();if(cur){cur.parts.push((rel?'v':'V')+y);cur.draw=true}cy=rel?cy+y:y;
+    }else if(C==='C'){
+      const v=[num(),num(),num(),num(),num(),num()];
+      if(cur){cur.parts.push((rel?'c':'C')+v.join(' '));cur.draw=true}
+      cx=rel?cx+v[4]:v[4];cy=rel?cy+v[5]:v[5];
+    }else if(C==='S'||C==='Q'){
+      const v=[num(),num(),num(),num()];
+      if(cur){cur.parts.push((rel?C.toLowerCase():C)+v.join(' '));cur.draw=true}
+      cx=rel?cx+v[2]:v[2];cy=rel?cy+v[3]:v[3];
+    }else if(C==='A'){
+      const v=[num(),num(),num(),num(),num(),num(),num()];
+      if(cur){cur.parts.push((rel?'a':'A')+v.join(' '));cur.draw=true}
+      cx=rel?cx+v[5]:v[5];cy=rel?cy+v[6]:v[6];
+    }else break;
+  }
+  push();
+  return subs;
+}
+function svgParseTransform(str){
+  /* returns [a,b,c,d,e,f] */
+  let m=[1,0,0,1,0,0];
+  if(!str)return m;
+  const mul=(p,q)=>[p[0]*q[0]+p[2]*q[1],p[1]*q[0]+p[3]*q[1],p[0]*q[2]+p[2]*q[3],
+                     p[1]*q[2]+p[3]*q[3],p[0]*q[4]+p[2]*q[5]+p[4],p[1]*q[4]+p[3]*q[5]+p[5]];
+  const re=/(matrix|translate|scale|rotate|skewX|skewY)\s*\(([^)]*)\)/g;let g;
+  while((g=re.exec(str))){
+    const v=g[2].trim().split(/[\s,]+/).filter(Boolean).map(Number);let t=[1,0,0,1,0,0];
+    if(g[1]==='matrix'&&v.length>=6)t=v.slice(0,6);
+    else if(g[1]==='translate')t=[1,0,0,1,v[0]||0,v[1]||0];
+    else if(g[1]==='scale')t=[v[0]||1,0,0,v.length>1?v[1]:v[0]||1,0,0];
+    else if(g[1]==='rotate'){const a=(v[0]||0)*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a);
+      t=[cos,sin,-sin,cos,0,0];
+      if(v.length>=3)t=mul(mul([1,0,0,1,v[1],v[2]],t),[1,0,0,1,-v[1],-v[2]]);}
+    else if(g[1]==='skewX')t=[1,0,Math.tan((v[0]||0)*Math.PI/180),1,0,0];
+    else if(g[1]==='skewY')t=[1,Math.tan((v[0]||0)*Math.PI/180),0,1,0,0];
+    m=mul(m,t);
+  }
+  return m;
+}
+async function prepareSvgText(txt){
+  try{
+    let s=String(txt).replace(/^\uFEFF/,'')
+      .replace(/<\?xml[\s\S]*?\?>/,'').replace(/<!DOCTYPE[\s\S]*?>/i,'')
+      .replace(/\sxlink:xlink="[^"]*"/g,'');
+    /* editor metadata with unbound prefixes = invalid XML; declare the
+       namespaces instead of deleting (nested editor elements stay valid) */
+    const NSDECL={sodipodi:'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd',
+      inkscape:'http://www.inkscape.org/namespaces/inkscape',
+      cc:'http://creativecommons.org/ns#',dc:'http://purl.org/dc/elements/1.1/',
+      rdf:'http://www.w3.org/1999/02/22-rdf-syntax-ns#'};
+    let decls='';
+    Object.keys(NSDECL).forEach(p=>{
+      if((s.includes('<'+p+':')||s.includes(' '+p+':'))&&!s.includes('xmlns:'+p+'='))
+        decls+=' xmlns:'+p+'="'+NSDECL[p]+'"';});
+    if(decls)s=s.replace(/<svg\b/,'<svg'+decls);
+    const doc=new DOMParser().parseFromString(s,'image/svg+xml');
+    let svg=doc.documentElement;
+    if(!svg||svg.tagName.toLowerCase()!=='svg'||doc.querySelector('parsererror')){
+      const hd=new DOMParser().parseFromString(s,'text/html');
+      svg=hd.querySelector('svg');
+      if(!svg)return txt;
+      svg=document.importNode(svg,true);
+    }else svg=document.importNode(svg,true);
+    svg.setAttribute('xmlns','http://www.w3.org/2000/svg');
+    svg.setAttribute('xmlns:xlink','http://www.w3.org/1999/xlink');
+    /* root size must equal viewBox size or fabric group bounds go wrong */
+    const vb=(svg.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+    if(vb.length===4&&vb[2]>0&&vb[3]>0){
+      svg.setAttribute('width',vb[2]);svg.setAttribute('height',vb[3]);
+    }else{
+      const w=parseFloat(svg.getAttribute('width')),h=parseFloat(svg.getAttribute('height'));
+      if(w>0&&h>0){svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('height',h)}
+    }
+    const host=document.createElement('div');
+    host.style.cssText='position:fixed;left:-99999px;top:0;width:800px;height:800px;overflow:hidden;visibility:hidden;pointer-events:none';
+    host.appendChild(svg);document.body.appendChild(host);
+    try{
+      const q=sel=>[...svg.querySelectorAll(sel)];
+      q('script,foreignObject,metadata,animate,animateTransform,animateMotion,set').forEach(e=>e.remove());
+      q('*').forEach(e=>{
+        [...e.attributes].forEach(a=>{
+          if(/^on/i.test(a.name))e.removeAttribute(a.name);
+          else if((a.name==='href'||a.name==='xlink:href')&&/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name);
+        });
+        const st=e.getAttribute('style')||'';
+        if(/display\s*:\s*none/i.test(st)||e.getAttribute('display')==='none'){
+          if(!e.closest('defs'))e.remove();return;
+        }
+        if(/visibility\s*:\s*hidden/i.test(st)&&!e.closest('defs'))e.remove();
+      });
+      /* resolve <use> into real cloned paths so they render + ungroup */
+      for(let pass=0;pass<4;pass++){
+        const uses=q('use');if(!uses.length)break;
+        uses.forEach(u=>{
+          const href=u.getAttribute('href')||u.getAttribute('xlink:href')||'';
+          const target=href.startsWith('#')&&svg.querySelector('#'+CSS.escape(href.slice(1)));
+          if(!target){u.remove();return}
+          const clone=target.cloneNode(true);clone.removeAttribute('id');
+          const x=parseFloat(u.getAttribute('x'))||0,y=parseFloat(u.getAttribute('y'))||0;
+          const tr=[u.getAttribute('transform')||'',(x||y)?`translate(${x} ${y})`:''].join(' ').trim();
+          if(clone.tagName.toLowerCase()==='symbol'){
+            const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+            [...clone.childNodes].forEach(n=>g.appendChild(n));
+            const svb=(clone.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+            const uw=parseFloat(u.getAttribute('width')),uh=parseFloat(u.getAttribute('height'));
+            let t=tr;
+            if(svb.length===4&&uw>0&&uh>0)t+=` scale(${uw/svb[2]} ${uh/svb[3]}) translate(${-svb[0]} ${-svb[1]})`;
+            if(t)g.setAttribute('transform',t);
+            u.replaceWith(g);
+          }else{
+            if(tr)clone.setAttribute('transform',((clone.getAttribute('transform')||'')+' '+tr).trim());
+            ['fill','stroke','opacity','color'].forEach(a=>{
+              if(u.getAttribute(a)&&!clone.getAttribute(a))clone.setAttribute(a,u.getAttribute(a));});
+            u.replaceWith(clone);
+          }
+        });
+      }
+      /* fabric only reads xlink:href on <image>; mirror href both ways */
+      q('image').forEach(im=>{
+        const h=im.getAttribute('href'),x=im.getAttribute('xlink:href');
+        if(h&&!x)im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',h);
+        else if(x&&!h)im.setAttribute('href',x);
+      });
+      /* bake <pattern> tiles that contain vector art into an image tile;
+         fabric only understands pattern>image and crashes on 0-size canvas */
+      const patternTiles={};
+      for(const pat of q('pattern')){
+        if(pat.querySelector('image')&&pat.children.length===1){
+          const im0=pat.querySelector('image');
+          patternTiles[pat.id]={data:im0.getAttribute('href')||im0.getAttribute('xlink:href'),
+            w:parseFloat(pat.getAttribute('width'))||100,h:parseFloat(pat.getAttribute('height'))||100,
+            units:pat.getAttribute('patternUnits')||'objectBoundingBox',
+            x:parseFloat(pat.getAttribute('x'))||0,y:parseFloat(pat.getAttribute('y'))||0,
+            transform:pat.getAttribute('patternTransform')||''};
+          continue;
+        }
+        try{
+          const pw=parseFloat(pat.getAttribute('width'))||100,ph=parseFloat(pat.getAttribute('height'))||100;
+          const pvb=pat.getAttribute('viewBox')||`0 0 ${pw} ${ph}`;
+          const tile=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${pvb}" width="${Math.round(pw*4)}" height="${Math.round(ph*4)}">${pat.innerHTML}</svg>`;
+          const url=URL.createObjectURL(new Blob([tile],{type:'image/svg+xml'}));
+          const img=new Image();
+          await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=url});
+          const cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round(pw*4));cv.height=Math.max(1,Math.round(ph*4));
+          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+          URL.revokeObjectURL(url);
+          pat.innerHTML='';
+          const im=document.createElementNS('http://www.w3.org/2000/svg','image');
+          im.setAttribute('href',cv.toDataURL('image/png'));im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',im.getAttribute('href'));
+          im.setAttribute('width',pw);im.setAttribute('height',ph);
+          pat.appendChild(im);
+          if(!pat.getAttribute('patternUnits'))pat.setAttribute('patternUnits','userSpaceOnUse');
+          patternTiles[pat.id]={data:cv.toDataURL('image/png'),w:pw,h:ph,
+            units:pat.getAttribute('patternUnits')||'objectBoundingBox',
+            x:parseFloat(pat.getAttribute('x'))||0,y:parseFloat(pat.getAttribute('y'))||0,
+            transform:pat.getAttribute('patternTransform')||''};
+        }catch(e){/* leave pattern; fabric fallback below via fill check */}
+      }
+      /* gradients: convert userSpaceOnUse -> objectBoundingBox per element */
+      const gradById={};
+      q('linearGradient,radialGradient').forEach(g=>{if(g.id)gradById[g.id]=g});
+      const resolveGrad=(g,seen)=>{
+        seen=seen||new Set();if(!g||seen.has(g))return g;seen.add(g);
+        const href=g.getAttribute('href')||g.getAttribute('xlink:href')||'';
+        const base=href.startsWith('#')?resolveGrad(gradById[href.slice(1)],seen):null;
+        if(!base)return g;
+        const c=g.cloneNode(true);
+        ['x1','y1','x2','y2','cx','cy','r','fx','fy','fr','gradientUnits','gradientTransform','spreadMethod']
+          .forEach(a=>{if(!c.hasAttribute(a)&&base.hasAttribute(a))c.setAttribute(a,base.getAttribute(a))});
+        if(!c.querySelector('stop'))base.querySelectorAll('stop').forEach(st=>c.appendChild(st.cloneNode(true)));
+        return c;
+      };
+      let uid=0;
+      const paintEls=q('path,rect,circle,ellipse,polygon,polyline,line,text,image,use,g').filter(e=>!e.closest('defs'));
+      paintEls.forEach(el=>{
+        ['fill','stroke'].forEach(attr=>{
+          const style=el.getAttribute('style')||'';
+          const styleRe=new RegExp(attr+'\\s*:\\s*url\\(\\s*[\'"]?#([^)\'"]+)[\'"]?\\s*\\)');
+          const sm=style.match(styleRe);
+          const av=el.getAttribute(attr);
+          const am=av&&av.match(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)/);
+          const id=sm?sm[1]:(am?am[1]:null);
+          if(!id)return;
+          const raw=gradById[id];
+          if(!raw){
+            /* url() to a pattern fabric can use, or a missing def: missing
+               def would render black, so drop to a neutral gold */
+            if(!svg.querySelector('#'+CSS.escape(id))){
+              if(sm)el.setAttribute('style',style.replace(styleRe,attr+':#c9a227'));
+              else el.setAttribute(attr,'#c9a227');
+            }
+            return;
+          }
+          const grad=resolveGrad(raw);
+          const units=grad.getAttribute('gradientUnits')||'objectBoundingBox';
+          const gt=svgParseTransform(grad.getAttribute('gradientTransform')||'');
+          const hasGT=!!grad.getAttribute('gradientTransform');
+          /* fabric renders gradient STROKES ~10x too thick (gradient
+             transform scales lineWidth) in both unit modes, so stroke
+             gradients always become a solid colour sampled at centre */
+          if(units!=='userSpaceOnUse'&&!hasGT&&attr!=='stroke')return; /* already relative */
+          let bb=null;try{bb=el.getBBox()}catch(e){}
+          if(!bb||!bb.width||!bb.height)return;
+          const c=grad.cloneNode(true);
+          const nid='svgfix-grad-'+(++uid);
+          c.setAttribute('id',nid);
+          c.removeAttribute('href');c.removeAttribute('xlink:href');
+          c.removeAttribute('gradientTransform');
+          c.setAttribute('gradientUnits','objectBoundingBox');
+          const pt=(x,y)=>[gt[0]*x+gt[2]*y+gt[4],gt[1]*x+gt[3]*y+gt[5]];
+          const num=(v,d)=>{const n=parseFloat(v);return isNaN(n)?d:(String(v).trim().endsWith('%')?n/100:n)};
+          if(c.tagName.toLowerCase().includes('linear')){
+            let x1=num(c.getAttribute('x1'),0),y1=num(c.getAttribute('y1'),0),
+                x2=num(c.getAttribute('x2'),1),y2=num(c.getAttribute('y2'),0);
+            if(units==='userSpaceOnUse'){
+              [x1,y1]=pt(x1,y1);[x2,y2]=pt(x2,y2);
+              x1=(x1-bb.x)/bb.width;x2=(x2-bb.x)/bb.width;
+              y1=(y1-bb.y)/bb.height;y2=(y2-bb.y)/bb.height;
+            }else{[x1,y1]=pt(x1,y1);[x2,y2]=pt(x2,y2)}
+            c.setAttribute('x1',x1.toFixed(5));c.setAttribute('y1',y1.toFixed(5));
+            c.setAttribute('x2',x2.toFixed(5));c.setAttribute('y2',y2.toFixed(5));
+          }else{
+            let cx=num(c.getAttribute('cx'),.5),cy=num(c.getAttribute('cy'),.5),
+                r=num(c.getAttribute('r'),.5),
+                fx=num(c.getAttribute('fx'),cx),fy=num(c.getAttribute('fy'),cy);
+            if(units==='userSpaceOnUse'){
+              [cx,cy]=pt(cx,cy);[fx,fy]=pt(fx,fy);
+              const rs=Math.hypot(gt[0],gt[1])||1;
+              r=r*rs/Math.sqrt((bb.width*bb.width+bb.height*bb.height)/2);
+              cx=(cx-bb.x)/bb.width;fx=(fx-bb.x)/bb.width;
+              cy=(cy-bb.y)/bb.height;fy=(fy-bb.y)/bb.height;
+            }else{[cx,cy]=pt(cx,cy);[fx,fy]=pt(fx,fy)}
+            c.setAttribute('cx',cx.toFixed(5));c.setAttribute('cy',cy.toFixed(5));
+            c.setAttribute('r',Math.abs(r).toFixed(5));
+            c.setAttribute('fx',fx.toFixed(5));c.setAttribute('fy',fy.toFixed(5));
+            c.removeAttribute('fr');
+          }
+          c.querySelectorAll('stop').forEach(st=>{
+            const sst=st.getAttribute('style')||'';
+            const cm=sst.match(/stop-color\s*:\s*([^;]+)/i),om=sst.match(/stop-opacity\s*:\s*([^;]+)/i);
+            if(cm&&!st.hasAttribute('stop-color'))st.setAttribute('stop-color',cm[1].trim());
+            if(om&&!st.hasAttribute('stop-opacity'))st.setAttribute('stop-opacity',om[1].trim());
+          });
+          /* Extreme converted coords (thin path, huge userSpace gradient
+             span) make fabric paint barcode bands. The gradient barely
+             changes across such a path, so sample its colour at the
+             path centre and use that solid colour instead. */
+          const coords=['x1','y1','x2','y2','cx','cy','r','fx','fy']
+            .map(a=>parseFloat(c.getAttribute(a))).filter(v=>!isNaN(v));
+          if(attr==='stroke'||coords.some(v=>Math.abs(v)>4)){
+            const stops=[...c.querySelectorAll('stop')].map(st=>{
+              let off=parseFloat(st.getAttribute('offset'));if(isNaN(off))off=0;
+              if(String(st.getAttribute('offset')||'').includes('%'))off/=100;
+              return {off,col:st.getAttribute('stop-color')||'#000000'}})
+              .sort((a,b)=>a.off-b.off);
+            let t=0.5;
+            if(c.tagName.toLowerCase().includes('linear')){
+              const x1=+c.getAttribute('x1'),y1=+c.getAttribute('y1'),
+                    x2=+c.getAttribute('x2'),y2=+c.getAttribute('y2');
+              const dx=x2-x1,dy=y2-y1,den=dx*dx+dy*dy;
+              if(den)t=((0.5-x1)*dx+(0.5-y1)*dy)/den;
+            }else{
+              const cx=+c.getAttribute('cx'),cy=+c.getAttribute('cy'),r=Math.abs(+c.getAttribute('r'))||1;
+              t=Math.hypot(0.5-cx,0.5-cy)/r;
+            }
+            t=Math.max(0,Math.min(1,t));
+            const parseCol=s=>{
+              s=String(s).trim().toLowerCase();
+              const named={black:[0,0,0],white:[255,255,255],red:[255,0,0],gold:[255,215,0],transparent:[0,0,0]};
+              if(named[s])return named[s];
+              let m=s.match(/^#([0-9a-f]{3})$/);if(m)return [...m[1]].map(ch=>parseInt(ch+ch,16));
+              m=s.match(/^#([0-9a-f]{6})/);if(m)return [0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16));
+              m=s.match(/rgba?\(([^)]+)\)/);if(m)return m[1].split(',').slice(0,3).map(v=>parseFloat(v));
+              return [201,162,39];
+            };
+            let col=stops.length?parseCol(stops[stops.length-1].col):[201,162,39];
+            for(let i=0;i<stops.length;i++){
+              if(t<=stops[i].off||i===stops.length-1){
+                if(i===0)col=parseCol(stops[0].col);
+                else{
+                  const a=stops[i-1],b=stops[i],f=b.off>a.off?(t-a.off)/(b.off-a.off):0;
+                  const ca=parseCol(a.col),cb=parseCol(b.col);
+                  col=ca.map((v,j)=>Math.round(v+(cb[j]-v)*Math.max(0,Math.min(1,f))));
+                }
+                break;
+              }
+            }
+            const solid='#'+col.map(v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,'0')).join('');
+            if(sm)el.setAttribute('style',style.replace(styleRe,attr+':'+solid));
+            else el.setAttribute(attr,solid);
+            return;
+          }
+          (svg.querySelector('defs')||svg).appendChild(c);
+          if(sm)el.setAttribute('style',style.replace(styleRe,attr+':url(#'+nid+')'));
+          else el.setAttribute(attr,'url(#'+nid+')');
+        });
+      });
+      /* filters/masks: fabric ignores or breaks on them; dropping a blur
+         shadow is far better than a broken black shape. Clip paths fabric
+         does parse, so keep those that resolve. */
+      q('*').forEach(e=>{
+        if(e.hasAttribute('filter'))e.removeAttribute('filter');
+        if(e.hasAttribute('mask'))e.removeAttribute('mask');
+        const st=e.getAttribute('style');
+        if(st&&/(filter|mask)\s*:/i.test(st))
+          e.setAttribute('style',st.replace(/(filter|mask)\s*:[^;]+;?/gi,''));
+        const cp=e.getAttribute('clip-path')||'';
+        const cm=cp.match(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)/);
+        if(cm&&!svg.querySelector('#'+CSS.escape(cm[1])))e.removeAttribute('clip-path');
+        ['fill','stroke','color'].forEach(a=>{
+          if((e.getAttribute(a)||'').trim().toLowerCase()==='currentcolor')e.setAttribute(a,'#111111');
+        });
+        if(st&&/currentcolor/i.test(st))e.setAttribute('style',st.replace(/currentcolor/gi,'#111111'));
+      });
+      /* pattern fills: fabric leaves fill="url(#pattern)" unresolved and
+         canvas paints it black. Replace with a pre-tiled image clipped to
+         the shape (still a separate movable part after Ungroup). */
+      if(Object.keys(patternTiles).length){
+        let pUid=0;
+        q('path,rect,circle,ellipse,polygon,polyline').filter(e=>!e.closest('defs')).forEach(el=>{
+          const style=el.getAttribute('style')||'';
+          const sm=style.match(/fill\s*:\s*url\(\s*['"]?#([^)'"]+)['"]?\s*\)/);
+          const av=el.getAttribute('fill')||'';
+          const am=av.match(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)/);
+          const tile=patternTiles[sm?sm[1]:(am?am[1]:'')];
+          if(!tile||!tile.data)return;
+          let bb=null;try{bb=el.getBBox()}catch(e){}
+          if(!bb||!bb.width||!bb.height)return;
+          const tw=tile.units==='userSpaceOnUse'?tile.w:tile.w*bb.width;
+          const th=tile.units==='userSpaceOnUse'?tile.h:tile.h*bb.height;
+          if(!(tw>0&&th>0))return;
+          const tm=svgParseTransform(tile.transform);
+          let ox=tile.units==='userSpaceOnUse'?tile.x+tm[4]:bb.x+tile.x*bb.width;
+          let oy=tile.units==='userSpaceOnUse'?tile.y+tm[5]:bb.y+tile.y*bb.height;
+          /* place the tiled image in ROOT user space: local bbox + copied
+             transform breaks when ancestors/element carry transforms
+             (rotated ellipse pattern rendered empty). Clip clone gets the
+             full local->root matrix; image gets inverse-parent transform
+             so it can stay a sibling (z-order preserved). */
+          const vb=svg.viewBox&&svg.viewBox.baseVal;
+          const rect=svg.getBoundingClientRect();
+          const vs=(vb&&vb.width&&rect.width)?rect.width/vb.width:1;
+          const toRoot=m=>m?[m.a/vs,m.b/vs,m.c/vs,m.d/vs,m.e/vs+(vb?vb.x:0),m.f/vs+(vb?vb.y:0)]:[1,0,0,1,0,0];
+          const elM=toRoot(el.getCTM&&el.getCTM());
+          const par=el.parentNode;
+          const parM=(par&&par!==svg&&par.getCTM)?toRoot(par.getCTM()):[1,0,0,1,0,0];
+          const det=parM[0]*parM[3]-parM[1]*parM[2]||1;
+          const invPar=[parM[3]/det,-parM[1]/det,-parM[2]/det,parM[0]/det,
+            (parM[2]*parM[5]-parM[3]*parM[4])/det,(parM[1]*parM[4]-parM[0]*parM[5])/det];
+          const apply=(m,x,y)=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]];
+          const corners=[[bb.x,bb.y],[bb.x+bb.width,bb.y],[bb.x,bb.y+bb.height],
+            [bb.x+bb.width,bb.y+bb.height]].map(c=>apply(elM,c[0],c[1]));
+          const rx=Math.min(...corners.map(c=>c[0])),ry=Math.min(...corners.map(c=>c[1]));
+          const rw=Math.max(...corners.map(c=>c[0]))-rx,rh=Math.max(...corners.map(c=>c[1]))-ry;
+          const tScale=Math.sqrt(Math.abs(elM[0]*elM[3]-elM[1]*elM[2]))||1;
+          [ox,oy]=apply(parM,ox,oy);
+          const NS='http://www.w3.org/2000/svg';
+          /* fabric clipPath breaks under rotated transforms, so the
+             pattern is masked into the shape silhouette on canvas below
+             (destination-in) instead of using clip-path. */
+          const tag=el.tagName.toLowerCase();
+          const numA=n=>parseFloat(el.getAttribute(n))||0;
+          let shapeD=el.getAttribute('d')||'';
+          if(tag==='rect')shapeD=`M${numA('x')} ${numA('y')}h${numA('width')}v${numA('height')}h${-numA('width')}Z`;
+          else if(tag==='circle'||tag==='ellipse'){
+            const cx=numA('cx'),cy=numA('cy'),rrx=tag==='circle'?numA('r'):numA('rx'),rry=tag==='circle'?numA('r'):numA('ry');
+            shapeD=`M${cx-rrx} ${cy}a${rrx} ${rry} 0 1 0 ${2*rrx} 0a${rrx} ${rry} 0 1 0 ${-2*rrx} 0Z`;
+          }else if(tag==='polygon'||tag==='polyline'){
+            const pts=(el.getAttribute('points')||'').trim().split(/[\s,]+/).map(Number);
+            shapeD=pts.reduce((s,v,i)=>s+(i%2?(i===1?' ':' '):(i===0?'M':'L'))+v,'')+'Z';
+          }
+          const img=document.createElementNS(NS,'image');
+          img.setAttribute('href',tile.data);img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',tile.data);
+          img.setAttribute('x',rx);img.setAttribute('y',ry);
+          img.setAttribute('width',rw);img.setAttribute('height',rh);
+          img.setAttribute('preserveAspectRatio','none');
+          img.setAttribute('transform',`matrix(${invPar.join(' ')})`);
+          if(el.getAttribute('opacity'))img.setAttribute('opacity',el.getAttribute('opacity'));
+          img.dataset.tile=JSON.stringify({tw:tw*tScale,th:th*tScale,ox,oy,bx:rx,by:ry,
+            d:shapeD,m:elM,rule:(el.getAttribute('fill-rule')||'').includes('evenodd')?'evenodd':'nonzero'});
+          el.parentNode.insertBefore(img,el);
+          /* keep outline: original shape with no fill */
+          const cs=getComputedStyle(el);
+          if(cs.stroke&&cs.stroke!=='none'&&parseFloat(cs.strokeWidth)>0){
+            if(sm)el.setAttribute('style',style.replace(/fill\s*:\s*url\([^)]+\)/,'fill:none'));
+            else el.setAttribute('fill','none');
+          }else el.remove();
+        });
+        /* tile the pattern image over the bbox on a canvas (async load) */
+        for(const img of q('image[data-tile]')){
+          try{
+            const t=JSON.parse(img.dataset.tile);delete img.dataset.tile;
+            const bw=parseFloat(img.getAttribute('width')),bh=parseFloat(img.getAttribute('height'));
+            const scale=Math.min(3,1600/Math.max(bw,bh));
+            const cv=document.createElement('canvas');
+            cv.width=Math.max(1,Math.round(bw*scale));cv.height=Math.max(1,Math.round(bh*scale));
+            const cx2=cv.getContext('2d');
+            const tileImg=new Image();
+            await new Promise((res,rej)=>{tileImg.onload=res;tileImg.onerror=rej;tileImg.src=img.getAttribute('href')});
+            const startX=((t.ox-t.bx)%t.tw+t.tw)%t.tw-t.tw;
+            const startY=((t.oy-t.by)%t.th+t.th)%t.th-t.th;
+            for(let y=startY;y<bh;y+=t.th)for(let x=startX;x<bw;x+=t.tw)
+              cx2.drawImage(tileImg,x*scale,y*scale,t.tw*scale,t.th*scale);
+            if(t.d){ /* mask tiles into the shape silhouette */
+              cx2.globalCompositeOperation='destination-in';
+              cx2.setTransform(scale,0,0,scale,-t.bx*scale,-t.by*scale);
+              cx2.transform(t.m[0],t.m[1],t.m[2],t.m[3],t.m[4],t.m[5]);
+              cx2.fillStyle='#000';
+              cx2.fill(new Path2D(t.d),t.rule==='evenodd'?'evenodd':'nonzero');
+              cx2.setTransform(1,0,0,1,0,0);
+              cx2.globalCompositeOperation='source-over';
+            }
+            img.setAttribute('href',cv.toDataURL('image/png'));img.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',img.getAttribute('href'));
+          }catch(e){delete img.dataset.tile}
+        }
+      }
+      /* drop art lying wholly outside the viewBox: native SVG clips it,
+         but fabric group bounds include it and shrink/shift the visible
+         art on insert (hexagonal pattern oval sat off-centre) */
+      try{
+        const vb3=svg.viewBox&&svg.viewBox.baseVal;
+        if(vb3&&vb3.width>0){
+          const rect3=svg.getBoundingClientRect();
+          const vs3=rect3.width?rect3.width/vb3.width:1;
+          q('path,rect,circle,ellipse,polygon,polyline,line,image,text').forEach(e=>{
+            if(e.closest('defs')||e.closest('clipPath'))return;
+            let b=null,m=null;
+            try{b=e.getBBox();m=e.getCTM()}catch(err){}
+            if(!b||!m)return;
+            const cs=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]]
+              .map(c=>[ (m.a*c[0]+m.c*c[1]+m.e)/vs3+vb3.x, (m.b*c[0]+m.d*c[1]+m.f)/vs3+vb3.y ]);
+            const x0=Math.min(...cs.map(c=>c[0])),x1=Math.max(...cs.map(c=>c[0]));
+            const y0=Math.min(...cs.map(c=>c[1])),y1=Math.max(...cs.map(c=>c[1]));
+            if(x1<vb3.x||x0>vb3.x+vb3.width||y1<vb3.y||y0>vb3.y+vb3.height)e.remove();
+          });
+        }
+      }catch(e){}
+      /* split compound paths so Ungroup separates real parts; subpaths
+         contained inside another stay with it (holes/counters preserved) */
+      let pathCount=q('path').length;
+      q('path').forEach(p=>{
+        if(p.closest('defs')||p.closest('clipPath')||pathCount>420)return;
+        const subs=svgSplitSubpaths(p.getAttribute('d')||'');
+        if(subs.length<2)return;
+        const fill=(p.getAttribute('fill')||'').trim().toLowerCase();
+        const style=p.getAttribute('style')||'';
+        const noFill=fill==='none'||/fill\s*:\s*none/i.test(style);
+        const boxes=subs.map(d=>{
+          const t=p.cloneNode(false);t.setAttribute('d',d);
+          p.parentNode.insertBefore(t,p);
+          let b=null;try{b=t.getBBox()}catch(e){}
+          t.remove();return b;
+        });
+        /* Filigree/meander line-work: subpath bboxes overlap partially
+           (neither disjoint nor contained). Splitting those breaks the
+           winding/hole logic and fills thin detail into solid blobs.
+           Keep such a path whole — still movable/recolourable as one
+           part; Ungroup honestly reports a single part. */
+        if(!noFill){
+          let messy=false;
+          for(let i=0;i<boxes.length&&!messy;i++){
+            const a=boxes[i];if(!a||!a.width||!a.height)continue;
+            for(let j=i+1;j<boxes.length;j++){
+              const b=boxes[j];if(!b||!b.width||!b.height)continue;
+              const ox=Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x);
+              const oy=Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y);
+              if(ox<=0||oy<=0)continue;
+              const aInB=a.x>=b.x-0.01&&a.y>=b.y-0.01&&a.x+a.width<=b.x+b.width+0.01&&a.y+a.height<=b.y+b.height+0.01;
+              const bInA=b.x>=a.x-0.01&&b.y>=a.y-0.01&&b.x+b.width<=a.x+a.width+0.01&&b.y+b.height<=a.y+a.height+0.01;
+              if(!aInB&&!bInA&&ox*oy>0.02*Math.min(a.width*a.height,b.width*b.height)){messy=true;break}
+            }
+          }
+          if(messy)return;
+        }
+        /* containment depth: even depth = outer shape (own part),
+           odd depth = hole, stays with its immediate outer shape.
+           Nested frame rings (outer/hole/island/hole) keep working. */
+        const containers=subs.map((d,idx)=>{
+          const b=boxes[idx];const list=[];
+          if(noFill||!b||!b.width||!b.height)return list;
+          boxes.forEach((ob,j)=>{
+            if(j===idx||!ob||!ob.width||!ob.height)return;
+            const inside=b.x>=ob.x-0.01&&b.y>=ob.y-0.01&&
+              b.x+b.width<=ob.x+ob.width+0.01&&b.y+b.height<=ob.y+ob.height+0.01;
+            if(inside&&ob.width*ob.height>b.width*b.height)list.push(j);
+          });
+          return list.sort((a,c)=>boxes[a].width*boxes[a].height-boxes[c].width*boxes[c].height);
+        });
+        const merged=[];
+        subs.forEach((d,idx)=>{
+          const depth=containers[idx].length;
+          const host=depth%2===1?containers[idx][0]:idx;
+          let g=merged.find(m=>m.host===host);
+          if(!g){g={host,ds:[]};merged.push(g)}
+          g.ds.push(d);
+        });
+        if(merged.length<2)return;
+        pathCount+=merged.length-1;
+        let origBB=null;try{origBB=p.getBBox()}catch(e){}
+        const clones=merged.map(g=>{
+          const c=p.cloneNode(false);
+          c.removeAttribute('id');
+          c.setAttribute('d',g.ds.join(' '));
+          p.parentNode.insertBefore(c,p);
+          return c;
+        });
+        /* objectBoundingBox gradients are relative to the WHOLE path;
+           after splitting, each part would repaint the full gradient
+           (gold flourish -> barcode bands). Re-express the gradient
+           coords in each part's own bbox so colours stay in place. */
+        if(origBB&&origBB.width&&origBB.height)clones.forEach(c=>{
+          let cb=null;try{cb=c.getBBox()}catch(e){}
+          if(!cb||!cb.width||!cb.height)return;
+          ['fill','stroke'].forEach(attr=>{
+            const style=c.getAttribute('style')||'';
+            const styleRe=new RegExp(attr+'\\s*:\\s*url\\(\\s*[\'"]?#([^)\'"]+)[\'"]?\\s*\\)');
+            const sm=style.match(styleRe);
+            const av=c.getAttribute(attr);
+            const am=av&&av.match(/url\(\s*['"]?#([^)'"]+)['"]?\s*\)/);
+            const id=sm?sm[1]:(am?am[1]:null);
+            if(!id)return;
+            const grad=svg.querySelector('#'+CSS.escape(id));
+            if(!grad||!/gradient$/i.test(grad.tagName))return;
+            if((grad.getAttribute('gradientUnits')||'objectBoundingBox')!=='objectBoundingBox')return;
+            const g2=grad.cloneNode(true);
+            const nid='svgfix-splitgrad-'+(++uid);
+            g2.setAttribute('id',nid);
+            const adjX=v=>(origBB.x+v*origBB.width-cb.x)/cb.width;
+            const adjY=v=>(origBB.y+v*origBB.height-cb.y)/cb.height;
+            const num2=(a,d)=>{const n=parseFloat(g2.getAttribute(a));return isNaN(n)?d:(String(g2.getAttribute(a)).trim().endsWith('%')?n/100:n)};
+            if(g2.tagName.toLowerCase().includes('linear')){
+              g2.setAttribute('x1',adjX(num2('x1',0)).toFixed(5));
+              g2.setAttribute('y1',adjY(num2('y1',0)).toFixed(5));
+              g2.setAttribute('x2',adjX(num2('x2',1)).toFixed(5));
+              g2.setAttribute('y2',adjY(num2('y2',0)).toFixed(5));
+            }else{
+              g2.setAttribute('cx',adjX(num2('cx',.5)).toFixed(5));
+              g2.setAttribute('cy',adjY(num2('cy',.5)).toFixed(5));
+              g2.setAttribute('fx',adjX(num2('fx',num2('cx',.5))).toFixed(5));
+              g2.setAttribute('fy',adjY(num2('fy',num2('cy',.5))).toFixed(5));
+              const od=Math.sqrt((origBB.width**2+origBB.height**2)/2);
+              const cd=Math.sqrt((cb.width**2+cb.height**2)/2)||1;
+              g2.setAttribute('r',(Math.abs(num2('r',.5))*od/cd).toFixed(5));
+            }
+            (svg.querySelector('defs')||svg).appendChild(g2);
+            if(sm)c.setAttribute('style',style.replace(styleRe,attr+':url(#'+nid+')'));
+            else c.setAttribute(attr,'url(#'+nid+')');
+          });
+        });
+        p.remove();
+      });
+      /* remove degenerate zero-area shapes (0-size cache crash / inset box) */
+      q('path,polygon,polyline,rect,circle,ellipse,image').forEach(e=>{
+        if(e.closest('defs')||e.closest('clipPath'))return;
+        let b=null;try{b=e.getBBox()}catch(err){}
+        if(b&&(b.width<0.5||b.height<0.5)){
+          const cs=getComputedStyle(e);
+          const sw=(cs.stroke&&cs.stroke!=='none')?parseFloat(cs.strokeWidth)||0:0;
+          /* a dot drawn as a 0.01-long stroke with round caps has a
+             near-zero bbox but renders strokeWidth wide — keep it.
+             Only truly invisible shapes (no stroke, ~zero area, e.g.
+             the Shahada degenerate polygon) are removed. */
+          const ew=b.width+sw,eh=b.height+sw;
+          if(ew<0.5&&eh<0.5)e.remove();
+          else if(!sw&&(b.width<0.01||b.height<0.01))e.remove();
+        }
+      });
+      /* clip art that spills outside the viewBox (native SVG clips it;
+         fabric would show the spill and distort group bounds) */
+      try{
+        const vb2=(svg.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);
+        if(vb2.length===4&&vb2[2]>0&&vb2[3]>0){
+          let cb=null;try{cb=svg.getBBox()}catch(e){}
+          const tol=Math.max(vb2[2],vb2[3])*0.005;
+          if(cb&&(cb.x<vb2[0]-tol||cb.y<vb2[1]-tol||
+                  cb.x+cb.width>vb2[0]+vb2[2]+tol||cb.y+cb.height>vb2[1]+vb2[3]+tol)){
+            const NS='http://www.w3.org/2000/svg';
+            let defs=svg.querySelector('defs');
+            if(!defs){defs=document.createElementNS(NS,'defs');svg.insertBefore(defs,svg.firstChild)}
+            const clip=document.createElementNS(NS,'clipPath');
+            clip.setAttribute('id','svgfix-vbclip');
+            const rect=document.createElementNS(NS,'rect');
+            rect.setAttribute('x',vb2[0]);rect.setAttribute('y',vb2[1]);
+            rect.setAttribute('width',vb2[2]);rect.setAttribute('height',vb2[3]);
+            clip.appendChild(rect);defs.appendChild(clip);
+            const g=document.createElementNS(NS,'g');
+            g.setAttribute('clip-path','url(#svgfix-vbclip)');
+            [...svg.childNodes].forEach(n=>{if(n!==defs)g.appendChild(n)});
+            svg.appendChild(g);
+          }
+        }
+      }catch(e){}
+      return new XMLSerializer().serializeToString(svg);
+    }finally{host.remove()}
+  }catch(e){
+    return txt;
+  }
+}
+function svgObjectFromText(txt,name){
+  return prepareSvgText(txt).then(clean=>new Promise((resolve,reject)=>{
+    fabric.loadSVGFromString(clean,(objs,opts)=>{
+      try{
+        objs=(objs||[]).filter(o=>o&&(o.width||o.height));
+        if(!objs.length){reject(new Error('empty svg'));return}
+        let g=fabric.util.groupSVGElements(objs,opts);
+        if(!g||g.type!=='group')g=new fabric.Group(objs);
+        g._name=name;g._svg=true;
+        const walk=o=>{o.objectCaching=false;
+          ['fill','stroke'].forEach(k=>{
+            const v=o[k];
+            if(v&&typeof v==='object'&&v.colorStops&&v.colorStops.length&&(o.width<2||o.height<2))
+              o[k]=v.colorStops[Math.floor(v.colorStops.length/2)].color;
+          });
+          if(o.getObjects)o.getObjects().forEach(walk)};
+        walk(g);
+        resolve(g);
+      }catch(e){reject(e)}
+    });
+  }));
+}
+/*SVG-FIX-END*/
 async function addAsset(i){
  busy(true,'Adding…');
  try{
   if(/\.svg$/i.test(i.file)){
    const txt=await(await fetch(i.file)).text();
-   fabric.loadSVGFromString(txt,(objs,opts)=>{
-    const g=fabric.util.groupSVGElements(objs,opts);g._name=i.name;
-    const md=i.album==='special'?450:320,sc=Math.min(md/g.width,md/g.height,4);g.scale(sc);centerObj(g);
-    busy(false);addObject(g,i.name+' added — Ungroup separates parts')});
+   const g=await svgObjectFromText(txt,i.name);
+   const md=i.album==='special'?450:320,sc=Math.min(md/g.getScaledWidth(),md/g.getScaledHeight(),4);g.scale(sc);centerObj(g);
+   busy(false);addObject(g,i.name+' added — Ungroup separates parts');
   }else{
    fabric.Image.fromURL(i.file,img=>{
     img._name=i.name;const md=i.album==='special'?450:(i.album==='borders'?460:340),sc=Math.min(md/img.width,md/img.height,3);img.scale(sc);centerObj(img);
@@ -782,7 +1452,7 @@ async function addAsset(i){
  }catch(e){busy(false);toast('Could not add this item')}
 }
 async function addAction(a){
- if(['stock','logos','png','shapes','borders','backgrounds','special'].includes(a)&&!window.ASSET_DEFS_V24){busy(true,'Loading…');await ensureRegistries();await ensureAssetsV24();busy(false)}
+ if(['stock','logos','png','shapes','borders','backgrounds','special'].includes(a)){busy(true,'Loading…');await ensureRegistries();await ensureAlbumAssets(a);busy(false)}
  const map={gallery:()=>{imgPurpose='add';$('#imgInput').click()},stock:()=>albumSheet('Stock Images',[...assetItems('stock'),...STOCK_DEFS.map(s=>({name:s[0],cat:s[1],kind:'stock'}))],i=>i.kind==='asset'?addAsset(i):addStock(i)),
  myfolder:myFolderSheet,addtext:()=>addTextSheet(null),tools:toolsSheet,borders:bordersSheet,table:tableSheet,draw:drawSheet,pen:penSheet,
  logos:()=>albumSheet('Logos',[...assetItems('logos'),...LOGO_DEFS.map(s=>({name:s[0],cat:s[1],kind:'logo'}))],i=>i.kind==='asset'?addAsset(i):addLogo(i)),
@@ -1911,7 +2581,7 @@ function objectMenu(o){
   ['selectmultiple','group','Select Multiple'],['copyobj','copy','Copy Object'],['pasteobj','paste','Paste'],['convert','image','Convert to Image'],['fliph','flipH','Flip Horizontal'],['flipv','flipV','Flip Vertical'],
   ['skew','skew','Skew'],['pivot','pivot','Pivot Point'],['mask','mask','Mask / Clip to Shape'],['shaping','shapes','Shaping — Round Corners'],
   ...(isText(o)?[['break','ungroup','Break Apart — Text to Paths'],['convertshape','path','Convert to Shape']]:[]),
-  ...(o.type==='group'?[['ungroup','ungroup','Ungroup'],['break','ungroup','Break Apart']]:[['groupsel','group','Group (all selected)']]),
+  ...((o.type==='group'||o._svg)?[['ungroup','ungroup','Ungroup'],['break','ungroup','Break Apart']]:[['groupsel','group','Group (all selected)']]),
   ['join','join','Join Paths'],['eraser','eraser','Vector Eraser'],['shapepath','path','Shape Path — Edit Nodes'],
    ...(o._table||/^ٹیبل/.test(o._name||'')?[['edittable','table','Edit Table Cells']]:[]),['convert3d','cube','Convert to 3D'],['front','front','Bring to Front'],['back','back2','Send to Back']];
  openSheet('Object Menu',`<div class="om-top">
@@ -2051,6 +2721,8 @@ function showDrawBar(onDone){
 }
 /* ungroup nested */
 function ungroupObject(group,deep){
+ if(group&&group._svg&&group.type!=='group'&&group.type!=='activeSelection'){
+  toast('This SVG is a single part — it already moves and recolours on its own');return}
  if(!group||(group.type!=='group'&&group.type!=='activeSelection')){toast('This is not a group');return}
  let items=group.getObjects().slice();
  if(group.type==='activeSelection'){const g=group.toGroup();items=g.getObjects().slice();group=g}
@@ -2172,6 +2844,7 @@ function renderLayers(){
    <button class="layer-grip" data-grip title="Drag to reorder" aria-label="Drag to reorder">${ic('grip')}</button>
    <span class="layer-thumb" data-lthumb="${i}">${_layerThumbCache.has(o)?layerThumb(o):esc(layerType(o).slice(0,2))}</span>
    <span class="layer-name">${esc(layerType(o))}</span>
+   ${(o.type==='group'||o._svg)?`<button class="layer-ic" data-act="ungroup" title="Ungroup">${ic('ungroup')}</button>`:''}
    <button class="layer-ic ${o._locked?'on':''}" data-act="lock" title="${o._locked?'Unlock':'Lock'}">${ic(o._locked?'lock':'unlock')}</button>
    <button class="layer-ic ${o.visible?'':'on'}" data-act="eye" title="${o.visible?'Hide':'Show'}">${ic(o.visible?'eye':'eyeOff')}</button>
    <button class="layer-check ${active?'on':''}" data-act="check" title="Select" aria-label="Select layer">${active?ic('check'):''}</button></div>`}).join('')||'<p class="sub" style="padding:14px">No layers.</p>'}
@@ -2212,7 +2885,8 @@ function renderLayers(){
   row.onclick=e=>{
    const act=e.target.closest('[data-act]')?.dataset.act;
    if(e.target.closest('[data-grip]'))return;
-   if(act==='eye'){o.visible=!o.visible;if(!o.visible&&sel()===o)canvas.discardActiveObject()}
+   if(act==='ungroup'){canvas.setActiveObject(o);ungroupObject(o,false);renderLayers();return}
+   else if(act==='eye'){o.visible=!o.visible;if(!o.visible&&sel()===o)canvas.discardActiveObject()}
    else if(act==='lock'){o._locked=!o._locked;o.set({lockMovementX:o._locked,lockMovementY:o._locked,lockScalingX:o._locked,lockScalingY:o._locked,lockRotation:o._locked})}
    else if(act==='check'){
      const cur=sel();
@@ -2903,6 +3577,6 @@ function init(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAutosave()});
  window.__SD={get canvas(){return canvas},get pages(){return pages},get W(){return W},get H(){return H},
   newDesign,openTemplate,importFile,addAction,toolAction,objectAction,ungroupObject,applyEffect,
-  textEffectsSheet,editTableSheet,drawSheet,penSheet,myFolderSheet,alignSheet,convert3D,renderEffects,fxStack,copyEffects,pasteEffects,saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,renderExactBlob,makePdfBlob,exportExact,saveSheet,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,assetItems,addAsset,applyBgImage,ensureAssetsV24,get ASSET_DEFS(){return ASSET_DEFS},TEMPLATES,SHAPES};
+  textEffectsSheet,editTableSheet,drawSheet,penSheet,myFolderSheet,alignSheet,convert3D,renderEffects,fxStack,copyEffects,pasteEffects,saveToMyDesigns,flushAutosave,persistCurrentDesign,exportDataURL,renderExactBlob,makePdfBlob,exportExact,saveSheet,serialize,buildUdxz,exportUdxz,showView,layersPanel,fontSheet,addNewSheet,assetItems,addAsset,prepareSvgText,svgObjectFromText,applyBgImage,ensureAssetsV24,ensureAlbumAssets,get ASSET_DEFS(){return ASSET_DEFS},TEMPLATES,SHAPES};
 }
 document.addEventListener('DOMContentLoaded',init);

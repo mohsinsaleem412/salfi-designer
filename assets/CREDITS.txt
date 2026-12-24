@@ -427,3 +427,1129 @@ Colorized &amp; optimized: Mdktb, via Wikimedia Commons: https://commons.wikimed
 - Dome Outline (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh, via Iconify: https://icon-sets.iconify.design/uix/dome/
 - Eight Point Star Solid (shapes) — MIT — Boxicons by Boxicons, via Iconify: https://icon-sets.iconify.design/boxicons/seal-filled/
 - Badge Flower Line (shapes) — ISC — Lucide by Lucide Contributors, via Iconify: https://icon-sets.iconify.design/lucide/badge/
+
+
+===== v25 additions =====
+Urdu Editor v25 — free asset credits
+Licences: CC0/Public Domain/MIT/Apache/CC-BY/OFL only. Own-generated marked CC0.
+
+- 5 Point Star Gold Solid (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 5 Point Star Emerald Outline (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 5 Point Star Navy Inner (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 6 Point Star Maroon Gradient (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 6 Point Star Teal Dotted (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 6 Point Star Black Double (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 7 Point Star Purple Solid (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 7 Point Star Copper Outline (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 7 Point Star Royal Blue Inner (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 8 Point Star Olive Gradient (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 8 Point Star Rose Dotted (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 8 Point Star Slate Double (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 9 Point Star Gold Solid (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 9 Point Star Emerald Outline (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 9 Point Star Navy Inner (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 10 Point Star Maroon Gradient (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 10 Point Star Teal Dotted (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 10 Point Star Black Double (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 11 Point Star Purple Solid (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 11 Point Star Royal Blue Inner (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 12 Point Star Olive Gradient (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 12 Point Star Rose Dotted (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 12 Point Star Slate Double (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 14 Point Star Gold Solid (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 14 Point Star Emerald Outline (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 14 Point Star Navy Inner (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 16 Point Star Maroon Gradient (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 16 Point Star Teal Dotted (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- 16 Point Star Black Double (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Star 8 Maroon 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star 8 Teal 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Rub El Hizb 6 Black 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Star 12 Purple 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tipped Star 10 Copper 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Layered Star 16 Royal Blue 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Star 8 Olive 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star 5 Rose 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Star 14 Gold 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tipped Star 7 Emerald 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Layered Star 11 Navy 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Star 13 Maroon 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star 15 Teal 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Star 12 Purple 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tipped Star 6 Copper 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Layered Star 10 Royal Blue 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 8 Petal Gold 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 10 Petal Black 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 12 Petal Rose 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 16 Petal Maroon 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 20 Petal Royal Blue 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 9 Petal Emerald 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 14 Petal Purple 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 8 Petal Slate 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 10 Petal Teal 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 12 Petal Olive 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 16 Petal Navy 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 20 Petal Copper 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 9 Petal Gold 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 14 Petal Black 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 8 Petal Rose 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 10 Petal Maroon 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 12 Petal Royal Blue 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 16 Petal Emerald 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 20 Petal Purple 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 9 Petal Slate 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 14 Petal Teal 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 8 Petal Olive 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 10 Petal Navy 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 12 Petal Copper 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 16 Petal Gold 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 20 Petal Black 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 9 Petal Rose 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 14 Petal Maroon 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 8 Petal Royal Blue 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 10 Petal Emerald 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 12 Petal Purple 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 16 Petal Slate 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 9 Petal Olive 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 14 Petal Navy 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 8 Petal Copper 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 10 Petal Gold 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ring Medallion 12 Petal Black 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dotted Medallion 16 Petal Rose 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Medallion 20 Petal Maroon 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scallop Medallion 9 Petal Royal Blue 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Pattern Gold 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Steps Pattern Teal 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Quatrefoil Pattern Slate 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scale Pattern Purple 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Chevron Pattern Emerald 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pinwheel Pattern Maroon 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cross Tile Pattern Rose 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Girih Decagon Pattern Black 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Pattern Gold 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Octagon Square Pattern Copper 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Steps Pattern Teal 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Quatrefoil Pattern Slate 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scale Pattern Purple 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Chevron Pattern Emerald 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Concentric Diamond Pattern Royal Blue 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pinwheel Pattern Maroon 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cross Tile Pattern Rose 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Pattern Gold 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Lattice Pattern Olive 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Steps Pattern Teal 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Quatrefoil Pattern Slate 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scale Pattern Purple 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Chevron Pattern Emerald 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Concentric Diamond Pattern Royal Blue 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pinwheel Pattern Maroon 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cross Tile Pattern Rose 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Girih Decagon Pattern Black 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pointed Arch Gold 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Round Arch Maroon 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ogee Arch Purple 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Horseshoe Arch Olive 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Trefoil Arch Gold 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Keyhole Arch Maroon 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pointed Arch Purple 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Round Arch Olive 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ogee Arch Gold 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Horseshoe Arch Maroon 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Trefoil Arch Purple 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Keyhole Arch Olive 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pointed Arch Gold 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ogee Arch Purple 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Trefoil Arch Gold 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pointed Arch Purple 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Round Arch Olive 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ogee Arch Gold 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Horseshoe Arch Maroon 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Trefoil Arch Purple 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Keyhole Arch Olive 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Pointed Arch Gold 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Round Arch Maroon 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ogee Arch Purple 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Horseshoe Arch Olive 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Trefoil Arch Gold 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Keyhole Arch Maroon 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 7 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 8 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 9 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 10 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 11 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 12 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 13 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 14 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 15 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 16 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 17 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 18 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 19 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 20 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 21 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 22 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 23 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Royal Blue 24 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Gold 25 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arabesque Flourish Teal 26 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Emerald 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Purple 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Slate 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Teal 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Olive 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Navy 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Copper 7 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Gold 8 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Black 9 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Silhouette Rose 10 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Navy 1 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Olive 2 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Teal 3 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Slate 4 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Purple 5 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Emerald 6 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Royal Blue 7 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shape Maroon 8 (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 8 3 Gold (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 9 4 Maroon (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 10 3 Purple (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 11 4 Olive (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 12 5 Gold (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 7 3 Maroon (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 9 2 Purple (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 10 4 Olive (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 12 4 Gold (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 14 5 Maroon (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 16 7 Purple (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Polygon 15 4 Olive (shapes) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Plain Frame Portrait Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Diamond Chain Frame Square Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Scallop Frame Landscape Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Dotted Frame Square Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Zigzag Frame Landscape Royal Blue (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Plain Frame Portrait Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Diamond Chain Frame Landscape Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Scallop Frame Portrait Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Dotted Frame Square Teal (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Zigzag Frame Portrait Olive (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Plain Frame Square Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Diamond Chain Frame Landscape Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Scallop Frame Square Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Dotted Frame Landscape Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Zigzag Frame Portrait Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Plain Frame Landscape Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Diamond Chain Frame Portrait Royal Blue (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Scallop Frame Square Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Dotted Frame Portrait Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Zigzag Frame Square Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Plain Frame Landscape Teal (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Diamond Chain Frame Square Olive (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Scallop Frame Landscape Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Dotted Frame Portrait Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Zigzag Frame Landscape Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Plain Frame Portrait Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Diamond Chain Frame Square Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Dotted Frame Square Royal Blue (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Zigzag Frame Landscape Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Dotted Frame Square Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Zigzag Frame Landscape Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Plain Frame Portrait Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Diamond Chain Frame Landscape Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Scallop Frame Portrait Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Dotted Frame Square Royal Blue (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Zigzag Frame Portrait Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Plain Frame Square Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Diamond Chain Frame Landscape Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Scallop Frame Square Teal (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Dotted Frame Landscape Olive (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Zigzag Frame Portrait Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Plain Frame Landscape Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Diamond Chain Frame Portrait Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Scallop Frame Square Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Dotted Frame Portrait Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Zigzag Frame Square Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Plain Frame Landscape Royal Blue (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Diamond Chain Frame Square Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Scallop Frame Landscape Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Dotted Frame Portrait Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Zigzag Frame Landscape Teal (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Plain Frame Portrait Olive (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Diamond Chain Frame Square Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Scallop Frame Portrait Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Dotted Frame Square Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Zigzag Frame Landscape Black (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Plain Frame Square Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Diamond Chain Frame Landscape Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Diamond Chain Frame Landscape Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Scallop Frame Portrait Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Dotted Frame Square Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Plain Frame Square Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Diamond Chain Frame Landscape Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Dotted Frame Landscape Emerald (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Zigzag Frame Portrait Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Plain Frame Landscape Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Dotted Frame Portrait Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Zigzag Frame Square Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Plain Frame Landscape Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Scallop Frame Landscape Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Dotted Frame Portrait Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Diamond Chain Frame Square Purple (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Scallop Frame Portrait Slate (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Dotted Frame Square Teal (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Zigzag Frame Landscape Olive (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Plain Frame Square Navy (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Diamond Chain Frame Landscape Copper (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Scallop Frame Portrait Gold (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Zigzag Frame Portrait Rose (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Plain Frame Square Maroon (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Corner Gold 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Corner Copper 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Corner Navy 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Corner Olive 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Corner Teal 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Corner Slate 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Corner Purple 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Corner Emerald 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Corner Royal Blue 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Corner Maroon 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Corner Rose 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Corner Black 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Corner Gold 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Corner Copper 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Corner Navy 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Corner Olive 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Corner Teal 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Corner Slate 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Corner Purple 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Corner Emerald 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Scroll Corner Royal Blue 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Petal Fan Corner Maroon 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kufic Step Corner Rose 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Diamond Cluster Corner Black 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Leaf Pair Corner Gold 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Star Corner Copper 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Arch Band Corner Navy 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Double Scroll Corner Olive 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Triangle Lace Corner Teal 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Dot Corner Slate 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 1 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 2 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 3 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 4 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 5 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 6 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 7 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 8 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 9 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 10 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 11 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 12 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 13 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 14 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 15 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 17 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 18 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 19 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 21 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 23 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 24 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 25 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Teal 26 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 27 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 28 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 29 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Copper 31 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Rose 32 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ornamental Divider Emerald 33 (borders) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Scallop Seal Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Scallop Seal Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Scallop Seal Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Scallop Seal Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Scallop Seal Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Scallop Seal Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Scallop Seal Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Scallop Seal Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Scallop Seal Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Scallop Seal Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Shield Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Shield Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Shield Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Shield Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Shield Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Shield Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Shield Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Shield Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Shield Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Shield Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Arch Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Arch Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Arch Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Arch Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Arch Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Arch Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Arch Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Arch Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Arch Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Arch Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Ring Medallion Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Ring Medallion Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Ring Medallion Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Ring Medallion Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Ring Medallion Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Ring Medallion Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Ring Medallion Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Ring Medallion Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Ring Medallion Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Ring Medallion Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Octagon Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Octagon Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Octagon Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Octagon Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Octagon Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Octagon Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Octagon Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Octagon Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Octagon Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Octagon Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Diamond Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Diamond Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Diamond Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Diamond Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Diamond Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Diamond Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Diamond Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Diamond Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Diamond Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Diamond Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Rosette Ribbon Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Rosette Ribbon Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Rosette Ribbon Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Rosette Ribbon Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Rosette Ribbon Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Rosette Ribbon Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Rosette Ribbon Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Rosette Ribbon Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Rosette Ribbon Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Rosette Ribbon Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Sunburst Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Sunburst Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Sunburst Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Sunburst Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Sunburst Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Sunburst Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Sunburst Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Sunburst Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Sunburst Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Sunburst Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Laurel Wreath Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Laurel Wreath Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Laurel Wreath Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Laurel Wreath Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Laurel Wreath Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Laurel Wreath Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Laurel Wreath Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Laurel Wreath Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Laurel Wreath Badge Royal Blue (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Laurel Wreath Badge Emerald (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Banner Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Banner Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Banner Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Banner Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Banner Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Banner Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Banner Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Banner Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Banner Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Banner Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Navy 1 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Copper 2 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Gold 3 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Black 4 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Rose 5 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Royal Blue 7 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Slate 10 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Skyline Night Teal 11 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Emerald (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Royal Blue (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Maroon (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Rose (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Black (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Gold (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Copper (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Olive (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Teal (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Slate (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Halo Purple (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Halo Emerald (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Halo Maroon (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Halo Rose (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Halo Black (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Halo Gold (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Halo Copper (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Halo Navy (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Arch Backdrop Slate (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Arch Backdrop Purple (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Arch Backdrop Emerald (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Arch Backdrop Royal Blue (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Arch Backdrop Maroon (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Arch Backdrop Rose (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Arch Backdrop Black (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Arch Backdrop Gold (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Arch Backdrop Copper (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Arch Backdrop Navy (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Arch Backdrop Olive (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Scallop Frame Teal (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Scallop Frame Slate (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Scallop Frame Purple (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Scallop Frame Emerald (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Scallop Frame Royal Blue (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Scallop Frame Maroon (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Scallop Frame Rose (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Scallop Frame Black (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Scallop Frame Gold (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Prayer Mat Scallop Frame Copper (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dates Bowl Scallop Frame Navy (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Gold 1 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Maroon 2 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Purple 3 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Olive 4 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Gold 5 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Maroon 6 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Purple 7 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Olive 8 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Gold 9 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Maroon 10 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Purple 11 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Olive 12 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Gold 13 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ramadan Lantern String Maroon 14 (png) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ar Rahman Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Ar Rahman Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Ar Raheem Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Ar Raheem Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Malik Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Malik Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Al Quddus Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Quddus Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- As Salam Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- As Salam Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Mumin Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Mumin Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Muhaimin El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Al Muhaimin Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Al Aziz Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Al Aziz Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Jabbar Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Al Jabbar El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Al Khaliq Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Khaliq Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Al Ghaffar Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Al Ghaffar Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Ar Razzaq Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Ar Razzaq Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Fattah Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Fattah Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Al Aleem Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Aleem Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- As Sami Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- As Sami Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Baseer Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Baseer Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Lateef El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Al Lateef Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Al Haleem Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Al Haleem Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Azeem Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Al Azeem El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Al Ghafoor Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Ghafoor Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Ash Shakoor Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Ash Shakoor Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Al Hafeez Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Al Hafeez Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Kareem Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Kareem Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Al Mujeeb Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Mujeeb Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Al Hakeem Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Al Hakeem Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Wadood Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Wadood Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Al Hayy Al Qayyum El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Al Hayy Al Qayyum Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- An Noor Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- An Noor Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Hadi Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Al Hadi El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- As Saboor Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- As Saboor Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Al Wakeel Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Al Wakeel Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Al Qawiyy Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Al Qawiyy Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Al Mateen Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Mateen Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Ar Raoof Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Ar Raoof Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- At Tawwab Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- At Tawwab Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Al Afuww Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Al Afuww Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Astaghfirullah El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Astaghfirullah Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Hasbunallah Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Hasbunallah Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- La Hawla Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- La Hawla El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Allahumma Salli Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Allahumma Salli Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Eid Ul Adha Mubarak Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Eid Ul Adha Mubarak Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Hajj Mubarak Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Hajj Mubarak Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Umrah Mubarakah Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Umrah Mubarakah Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Laylatul Qadr Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Laylatul Qadr Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Labbaik Allahumma Labbaik Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Labbaik Allahumma Labbaik Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Subhanallahi Wa Bihamdihi Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Subhanallahi Wa Bihamdihi Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Alhamdu Lillahi Rabbil Aalameen El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Alhamdu Lillahi Rabbil Aalameen Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Ya Rasoolallah Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Ya Rasoolallah Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Assalamu Alaika Ya Rasoolallah Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Assalamu Alaika Ya Rasoolallah El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Barakallahu Lakum Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Barakallahu Lakum Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Mashallah Tabarakallah Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Mashallah Tabarakallah Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Inshaallah Taala Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Inshaallah Taala Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Jazakallahu Khairan Katheera Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Jazakallahu Khairan Katheera Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Ahsanallahu Ilaik Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Ahsanallahu Ilaik Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Rahimakallah Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Rahimakallah Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Hafizakallah Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Hafizakallah Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Waffaqakallah El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Waffaqakallah Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Nafaallahu Bik Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Nafaallahu Bik Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Ahlan Wa Sahlan Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Ahlan Wa Sahlan El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Marhaban Bikum Alkalami Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Marhaban Bikum Amiri Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Hayyakumullah Aref Ruqaa Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Hayyakumullah Reem Kufi Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Sabahul Khair Rakkas Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Sabahul Khair Alkalami White (special) — OFL font rendering (own) — Rendered with bundled OFL font Alkalami for Urdu Editor
+- Masaul Khair Lateef Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Masaul Khair Aref Ruqaa Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Aref Ruqaa for Urdu Editor
+- Taqabbalallahu Siyamakum Markazi Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Taqabbalallahu Siyamakum Rakkas Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Rakkas for Urdu Editor
+- Eid Ul Fitr Mubarak Scheherazade Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Eid Ul Fitr Mubarak Lateef Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Lateef for Urdu Editor
+- Shahru Ramadan Mirza Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Shahru Ramadan Markazi Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Markazi for Urdu Editor
+- Zikrullah El Messiri White (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Zikrullah Scheherazade Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Scheherazade for Urdu Editor
+- Tilawatul Quran Amiri Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Amiri for Urdu Editor
+- Tilawatul Quran Mirza Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Mirza for Urdu Editor
+- Khatmul Quran Reem Kufi Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Reem Kufi for Urdu Editor
+- Khatmul Quran El Messiri Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font El Messiri for Urdu Editor
+- Shab E Barat Gulzar Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Shab E Barat Nastaliq Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mehfil E Milad Nastaliq Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mehfil E Milad Gulzar Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Dars E Hadith Gulzar Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Dars E Hadith Nastaliq White (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mah E Ramadan Nastaliq Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mah E Ramadan Gulzar Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Youm E Arafah Gulzar Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Youm E Arafah Nastaliq Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Muharram Ul Haram Nastaliq Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Muharram Ul Haram Gulzar Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Rabi Ul Awwal Gulzar Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Rabi Ul Awwal Nastaliq Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Zikr E Ilahi Nastaliq White (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Zikr E Ilahi Gulzar Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Tilawat E Quran Urdu Gulzar Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Tilawat E Quran Urdu Nastaliq Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Naat E Rasool Nastaliq Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Naat E Rasool Gulzar Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Hamd E Bari Taala Gulzar Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Hamd E Bari Taala Nastaliq Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Allah Hafiz Nastaliq Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Allah Hafiz Gulzar Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Fi Amanillah Urdu Gulzar Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Fi Amanillah Urdu Nastaliq White (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Dua Ki Darkhwast Nastaliq Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Dua Ki Darkhwast Gulzar Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Majlis E Zikr Gulzar Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Majlis E Zikr Nastaliq Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mehfil E Naat Urdu Nastaliq Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Mehfil E Naat Urdu Gulzar Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Jalsa Dastar Bandi Gulzar Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Jalsa Dastar Bandi Nastaliq Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Khatm E Bukhari Nastaliq White (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Khatm E Bukhari Gulzar Maroon (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Youm E Jummah Gulzar Emerald (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Youm E Jummah Nastaliq Teal (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Namaz E Taraweeh Nastaliq Emerald Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Namaz E Taraweeh Gulzar Copper Gradient (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Seerat Un Nabi Gulzar Purple (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Seerat Un Nabi Nastaliq Navy (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Azan E Fajr Nastaliq Gold (special) — OFL font rendering (own) — Rendered with bundled OFL font Nastaliq for Urdu Editor
+- Azan E Fajr Gulzar Black (special) — OFL font rendering (own) — Rendered with bundled OFL font Gulzar for Urdu Editor
+- Emerald Night Eight-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Navy Night Octagon Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Maroon Dusk Hex-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Teal Deep Eight-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Purple Night Octagon Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Black Gold Hex-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Royal Blue Eight-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Olive Dark Octagon Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Rose Dark Hex-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cream Light Eight-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ivory Emerald Octagon Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Sand Light Hex-Star Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Emerald Night Quatrefoil Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Navy Night Ring Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Maroon Dusk Diamond Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Teal Deep Quatrefoil Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Purple Night Ring Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Black Gold Diamond Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Royal Blue Quatrefoil Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Olive Dark Ring Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Rose Dark Diamond Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cream Light Quatrefoil Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ivory Emerald Ring Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Sand Light Diamond Arch Frame Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Emerald Night Eight-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Navy Night Octagon Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Maroon Dusk Hex-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Teal Deep Eight-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Purple Night Octagon Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Black Gold Hex-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Royal Blue Eight-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Olive Dark Octagon Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Rose Dark Hex-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cream Light Eight-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ivory Emerald Octagon Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Sand Light Hex-Star Lanterns Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Emerald Night Quatrefoil Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Navy Night Ring Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Maroon Dusk Diamond Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Teal Deep Quatrefoil Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Purple Night Ring Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Black Gold Diamond Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Royal Blue Quatrefoil Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Olive Dark Ring Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Rose Dark Diamond Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Cream Light Quatrefoil Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Ivory Emerald Ring Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Sand Light Diamond Medallion Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Emerald Night Eight-Star Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Navy Night Octagon Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Maroon Dusk Hex-Star Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Teal Deep Eight-Star Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Purple Night Octagon Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Black Gold Hex-Star Crescent Skyline Background (backgrounds) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Decorative Floral Corner (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/310423/decorative-floral-corner
+- Corner Ornament 2 By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/281798/corner-ornament-2-by-rebeccaread
+- Decorative Corner Ornament Line Art (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/280583/decorative-corner-ornament-line-art
+- Decorative Corner Ornament Line Art 2 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/280584/decorative-corner-ornament-line-art-2
+- Corner Ornament By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/281797/corner-ornament-by-rebeccaread
+- Corner Ornament 3 By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/281799/corner-ornament-3-by-rebeccaread
+- Corner Ornament 4 By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/281800/corner-ornament-4-by-rebeccaread
+- Corner Ornament 5 By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/282416/corner-ornament-5-by-rebeccaread
+- Corner Ornament 6 By Rebeccaread (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/282417/corner-ornament-6-by-rebeccaread
+- Flourishy Corner (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294543/flourishy-corner
+- Flourishy Corner 2 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294544/flourishy-corner-2
+- Corner Decoration Expanded (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255375/corner-decoration-expanded
+- Corner Decoration Expanded 2 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255376/corner-decoration-expanded-2
+- Corner Decoration Expanded 3 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255377/corner-decoration-expanded-3
+- Corner Decoration Expanded 4 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255378/corner-decoration-expanded-4
+- Corner Decoration Expanded 7 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255381/corner-decoration-expanded-7
+- Corner Decoration Expanded 8 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255382/corner-decoration-expanded-8
+- Corner Decoration Expanded 9 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255383/corner-decoration-expanded-9
+- Corner Decoration Expanded 10 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255384/corner-decoration-expanded-10
+- Corner Decoration Expanded 12 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255386/corner-decoration-expanded-12
+- Corner Decoration Expanded 13 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255387/corner-decoration-expanded-13
+- Corner Decoration Expanded 16 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255390/corner-decoration-expanded-16
+- Corner Decoration Expanded 19 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255393/corner-decoration-expanded-19
+- Corner Decoration Expanded 20 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/255394/corner-decoration-expanded-20
+- Decorative Flourish Ornament 4 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/299360/decorative-flourish-ornament-4
+- Flourish Ornament Design 4 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/283434/flourish-ornament-design-4
+- Decorative Flourish Ornament 6 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/299362/decorative-flourish-ornament-6
+- Decorative Flourish Ornament 7 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/299363/decorative-flourish-ornament-7
+- Down Divider (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/226299/down-divider
+- Flourish Eleven Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/863/flourish-eleven
+- Flourish Ten Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/864/flourish-ten
+- Page Ornament 33 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/288583/page-ornament-33
+- Swash Ornament Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/531/swash-ornament
+- Flourish 4 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294836/flourish-4
+- Elegant Divider Line Art (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/315389/elegant-divider-line-art
+- Damask Divider Line Art (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/315398/damask-divider-line-art
+- Flourish 1 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/286945/flourish-1
+- Flourish 2 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/286946/flourish-2
+- Flourish 3 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/286947/flourish-3
+- Flourish 6 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/304453/flourish-6
+- Decorative Divider 230 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/290544/decorative-divider-230
+- Decorative Divider 278 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/298891/decorative-divider-278
+- Decorative Divider 279 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/300093/decorative-divider-279
+- Decorative Divider 288 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/302346/decorative-divider-288
+- Decorative Divider 300 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/306014/decorative-divider-300
+- Ornate Picture Frame Simplified (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/295515/ornate-picture-frame-simplified
+- Art Deco Border Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/211586/art-deco-border
+- Art Deco Border 2 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/233557/art-deco-border-2
+- Art Deco Border 4 Ornament (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/248397/art-deco-border-4
+- Art Deco Frame (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247029/art-deco-frame
+- Art Deco Frame 3 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247031/art-deco-frame-3
+- Art Deco Frame 5 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247033/art-deco-frame-5
+- Art Deco Frame 9 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247037/art-deco-frame-9
+- Art Deco Frame 10 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247038/art-deco-frame-10
+- Art Deco Frame 11 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247039/art-deco-frame-11
+- Art Deco Frame 12 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247040/art-deco-frame-12
+- Art Deco Frame 14 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247042/art-deco-frame-14
+- Art Deco Frame 15 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247043/art-deco-frame-15
+- Art Deco Frame 17 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247045/art-deco-frame-17
+- Art Deco Frame 18 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247046/art-deco-frame-18
+- Art Deco Frame 18 Rotated (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247047/art-deco-frame-18-rotated
+- Art Deco Frame 22 (borders) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/247051/art-deco-frame-22
+- Gold Ribbon Banner Simple (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/349290/gold-ribbon-banner-simple
+- Simple Curved Banner In Gold (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/349289/simple-curved-banner-in-gold
+- Banner (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/129007/banner
+- Banner 2 (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/128029/banner
+- Gold Banner (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/238085/gold-banner
+- Gold Laurel Wreath (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/305565/gold-laurel-wreath
+- Flourishy Floral Design (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/234734/flourishy-floral-design
+- Decoration (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294457/decoration
+- Decoration 2 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294458/decoration-2
+- Decoration 3 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294459/decoration-3
+- Decoration 4 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294460/decoration-4
+- Decoration 5 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294461/decoration-5
+- Decoration 6 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294462/decoration-6
+- Decorative Divider 257 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294730/decorative-divider-257
+- Frame 256 (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/294731/frame-256
+- Circular Flourish By M1981 Gold (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/351229/circular-flourish-by-m1981-gold
+- Circular Flourish By M1981 Gold No Bg (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/351230/circular-flourish-by-m1981-gold-no-bg
+- Two Hexagons 12 Points (shapes) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/260625/two-hexagons-12-points
+- Prayer Hands Silhouette (png) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/311163/prayer-hands-silhouette
+- Ramadan (png) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/319539/ramadan
+- Taj Mahal (png) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/23245/taj-mahal
+- Taj Mahal 2 (png) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/162985/taj-mahal
+- Fatimah Al Zahra Calligraphy Gold No Bg (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/310100/fatimah-al-zahra-calligraphy-gold-no-bg
+- Gold Hadith The Best Of People Is One Who Benefits People Ca (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/264216/gold-hadith-the-best-of-people-is-one-who-benefits-people-calligraphy-no-background
+- Allah Calligraphy With Stroke (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/308797/allah-calligraphy-with-stroke
+- Gold Divine Name Chinese Script No Background (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/264219/gold-divine-name-chinese-script-no-background
+- Subhanallah Gold No Background (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/280788/subhanallah-gold-no-background
+- Gold Bismallah In Kufic Style (special) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/264221/gold-bismallah-in-kufic-style
+- Award Badge Teal (logos) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/award-badge/
+- Rosette Purple (logos) — MIT — Fluent Emoji High Contrast by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-high-contrast/rosette/
+- Rosette (logos) — Apache-2.0 — Noto Emoji (v1) by Google Inc — https://icon-sets.iconify.design/noto-v1/rosette/
+- Rosette Asterisk Filled Gold (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-asterisk-filled/
+- Rosette Number 1 Black (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-1/
+- Rosette Number 1 Filled Purple (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-1-filled/
+- Rosette Number 2 Filled Gold (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-2-filled/
+- Rosette Number 3 Emerald (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-3/
+- Rosette Number 3 Filled Navy (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-3-filled/
+- Rosette Number 4 Maroon (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-4/
+- Rosette Number 7 Emerald (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-number-7/
+- Rosette Discount Check Gold (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-discount-check/
+- Rosette Discount Check Filled Emerald (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/rosette-discount-check-filled/
+- Blackrosette (logos) — Apache-2.0 — Firefox OS Emoji by Mozilla — https://icon-sets.iconify.design/fxemoji/blackrosette/
+- Award Medal Media Teal (logos) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/award-medal-media/
+- Award Medal Media Black (logos) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/award-medal-media/
+- Laurel Wreath Purple (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath/
+- Laurel Wreath Gold (logos) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/laurel-wreath/
+- Laurel Wreath Sharp Emerald (logos) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/laurel-wreath-sharp/
+- Laurel Wreath Navy (logos) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/laurel-wreath/
+- Laurel Wreath Fill Teal (logos) — Apache-2.0 — MingCute Icon by MingCute Design — https://icon-sets.iconify.design/mingcute/laurel-wreath-fill/
+- Laurel Wreath 1 Purple (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath-1/
+- Laurel Wreath 2 Gold (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath-2/
+- Laurel Wreath 2 Filled Emerald (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath-2-filled/
+- Laurel Wreath 3 Navy (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath-3/
+- Laurel Wreath 3 Filled Maroon (logos) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/laurel-wreath-3-filled/
+- Laurel Wreath 01 Teal (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-01/
+- Laurel Wreath 02 Black (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-02/
+- Laurel Wreath Left Purple (logos) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/laurel-wreath-left/
+- Laurel Wreath Right Gold (logos) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/laurel-wreath-right/
+- Laurel Wreath Left 01 Navy (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-left-01/
+- Laurel Wreath Left 02 Maroon (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-left-02/
+- Laurel Wreath Left 03 Teal (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-left-03/
+- Laurel Wreath First 01 Black (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-first-01/
+- Laurel Wreath First 02 Purple (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-first-02/
+- Laurel Wreath Right 02 Gold (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-right-02/
+- Laurel Wreath Right 03 Emerald (logos) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/laurel-wreath-right-03/
+- Crescent Moon Emerald (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/crescent-moon/
+- Moon Crescent Maroon (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/moon-crescent/
+- Crescent Moon Star Navy (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/crescent-moon-star/
+- Moon Star Gold (shapes) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/moon-star/
+- Moon Star Maroon (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/moon-star/
+- Prayer Mat Sharp Emerald (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-mat-sharp/
+- Prayer Times Black (shapes) — Apache-2.0 — Material Symbols by Google — https://icon-sets.iconify.design/material-symbols/prayer-times/
+- Prayer Times Outline Purple (shapes) — Apache-2.0 — Material Symbols by Google — https://icon-sets.iconify.design/material-symbols/prayer-times-outline/
+- Prayer Rug 02 Navy (shapes) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/prayer-rug-02/
+- Crescent Star Eid Maroon (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/crescent-star-eid/
+- Quran Open Sharp Gold (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/quran-open-sharp/
+- Quran Stand Sharp Emerald (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/quran-stand-sharp/
+- Book Open Gold (shapes) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/book-open/
+- Book Open Teal (shapes) — ISC — Lucide by Lucide Contributors — https://icon-sets.iconify.design/lucide/book-open/
+- Book Open Gold 2 (shapes) — MIT — Gravity UI Icons by YANDEX LLC — https://icon-sets.iconify.design/gravity-ui/book-open/
+- Book Open Black (shapes) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/book-open/
+- Palm Tree Teal (shapes) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/palm-tree/
+- Tree Palm Navy (shapes) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/tree-palm/
+- Palm Tree Coconut Navy (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/palm-tree-coconut/
+- Minaret Sharp Purple (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/minaret-sharp/
+- Moon Stars Emerald (shapes) — Apache-2.0 — Material Symbols by Google — https://icon-sets.iconify.design/material-symbols/moon-stars/
+- Moon Stars Bold Black (shapes) — CC-BY-4.0 — Solar by 480 Design — https://icon-sets.iconify.design/solar/moon-stars-bold/
+- Moon Stars Maroon (shapes) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/moon-stars/
+- Moon Stars Purple (shapes) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/moon-stars/
+- Moon Stars Fill Gold (shapes) — Apache-2.0 — MingCute Icon by MingCute Design — https://icon-sets.iconify.design/mingcute/moon-stars-fill/
+- Arabic Door Navy (shapes) — CC-BY-3.0 — Game Icons by GameIcons — https://icon-sets.iconify.design/game-icons/arabic-door/
+- Abjad Arabic Maroon (shapes) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/abjad-arabic/
+- Arabic Script Teal (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/arabic-script/
+- Alphabet Arabic Purple (shapes) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/alphabet-arabic/
+- Arabic Coffee Dallah Gold (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/arabic-coffee-dallah/
+- Arabic Calligraphy Pen Navy (shapes) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/arabic-calligraphy-pen/
+- Mosque Dome Gold (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/mosque-dome/
+- Mosque Dome Sharp Emerald (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/mosque-dome-sharp/
+- Crescentmoon (png) — Apache-2.0 — Firefox OS Emoji by Mozilla — https://icon-sets.iconify.design/fxemoji/crescentmoon/
+- Crescent Moon (png) — MIT — Fluent Emoji Flat by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-flat/crescent-moon/
+- Crescent Moon Purple (png) — MIT — Fluent Emoji High Contrast by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-high-contrast/crescent-moon/
+- Crescent Moon 2 (png) — Apache-2.0 — Noto Emoji (v1) by Google Inc — https://icon-sets.iconify.design/noto-v1/crescent-moon/
+- Crescent Star Moon Teal (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/crescent-star-moon/
+- Moon Waning Crescent Black (png) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/moon-waning-crescent/
+- Waning Crescent Moon (png) — Apache-2.0 — Noto Emoji by Google Inc — https://icon-sets.iconify.design/noto/waning-crescent-moon/
+- Waning Crescent Moon 2 (png) — MIT — Fluent Emoji Flat by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-flat/waning-crescent-moon/
+- Waning Crescent Moon 3 (png) — CC-BY-4.0 — Emoji One (Colored) by Emoji One — https://icon-sets.iconify.design/emojione/waning-crescent-moon/
+- Waxing Crescent Moon (png) — CC-BY-4.0 — Streamline Emojis by Streamline — https://icon-sets.iconify.design/streamline-emojis/waxing-crescent-moon/
+- Moon Star Filled Emerald (png) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/moon-star-filled/
+- Moon Star Teal (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/moon-star/
+- Moon Star Black (png) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/moon-star/
+- Hand Prayer Teal (png) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/hand-prayer/
+- Prayer Hands Navy (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-hands/
+- Prayer Wheel Teal (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-wheel/
+- Prayer Beads Purple (png) — MIT — Fluent Emoji High Contrast by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-high-contrast/prayer-beads/
+- Prayer Beads (png) — Apache-2.0 — Noto Emoji (v1) by Google Inc — https://icon-sets.iconify.design/noto-v1/prayer-beads/
+- Prayer Beads 2 (png) — CC-BY-4.0 — Emoji One (Colored) by Emoji One — https://icon-sets.iconify.design/emojione/prayer-beads/
+- Prayer Rug 01 Emerald (png) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/prayer-rug-01/
+- Prayer Book Small Maroon (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/prayer-book-small/
+- Prayer Book Small Teal (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/prayer-book-small/
+- Prayer Prostration Sharp Purple (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-prostration-sharp/
+- Ramadan Lantern Sharp Purple (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/ramadan-lantern-sharp/
+- Eid Calendar Gold (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/eid-calendar/
+- Eid Sweets Box Emerald (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/eid-sweets-box/
+- Crescent Star Eid Sharp Teal (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/crescent-star-eid-sharp/
+- Eid Greeting Card Black (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/eid-greeting-card/
+- Openbook (png) — Apache-2.0 — Firefox OS Emoji by Mozilla — https://icon-sets.iconify.design/fxemoji/openbook/
+- Book Open Black (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/book-open/
+- Book Open Sharp Purple (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/book-open-sharp/
+- Book Open Line Purple (png) — MIT — Majesticons by Gerrit Halfmann — https://icon-sets.iconify.design/majesticons/book-open-line/
+- Open Book Gold (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/open-book/
+- Book Open Duotone Navy (png) — CC-BY-4.0 — Lets Icons by Leonid Tsvetkov — https://icon-sets.iconify.design/lets-icons/book-open-duotone/
+- Book Open Light Teal (png) — CC-BY-4.0 — Lets Icons by Leonid Tsvetkov — https://icon-sets.iconify.design/lets-icons/book-open-light/
+- Book Open 24 Regular Purple (png) — MIT — Fluent UI System Icons by Microsoft Corporation — https://icon-sets.iconify.design/fluent/book-open-24-regular/
+- Book Open Bold Purple (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/book-open-bold/
+- Palmtree (png) — Apache-2.0 — Firefox OS Emoji by Mozilla — https://icon-sets.iconify.design/fxemoji/palmtree/
+- Palm Tree Sharp Purple (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/palm-tree-sharp/
+- Palm Tree Emerald (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/palm-tree/
+- Tree Palm Teal (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/tree-palm/
+- Tree Palm Duotone Purple (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/tree-palm-duotone/
+- Tree Palm Thin Emerald (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/tree-palm-thin/
+- Palm Tree (png) — CC-BY-4.0 — Twitter Emoji by Twitter — https://icon-sets.iconify.design/twemoji/palm-tree/
+- Palm Tree 2 (png) — Apache-2.0 — Noto Emoji by Google Inc — https://icon-sets.iconify.design/noto/palm-tree/
+- Palm Tree 3 (png) — Apache-2.0 — Noto Emoji (v1) by Google Inc — https://icon-sets.iconify.design/noto-v1/palm-tree/
+- Palm Tree 4 (png) — CC-BY-4.0 — Streamline Emojis by Streamline — https://icon-sets.iconify.design/streamline-emojis/palm-tree/
+- Palm Tree Emerald 2 (png) — CC-BY-3.0 — Game Icons by GameIcons — https://icon-sets.iconify.design/game-icons/palm-tree/
+- Moon Stars Outline Rounded Maroon (png) — Apache-2.0 — Material Symbols by Google — https://icon-sets.iconify.design/material-symbols/moon-stars-outline-rounded/
+- Moon Stars Linear Emerald (png) — CC-BY-4.0 — Solar by 480 Design — https://icon-sets.iconify.design/solar/moon-stars-linear/
+- Moon Stars Sharp Black (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/moon-stars-sharp/
+- Moon Stars Line Emerald (png) — Apache-2.0 — MingCute Icon by MingCute Design — https://icon-sets.iconify.design/mingcute/moon-stars-line/
+- Moon And Stars Maroon (png) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/moon-and-stars/
+- Arabic Calligraphy Pen Maroon (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/arabic-calligraphy-pen/
+- Kaaba (png) — Apache-2.0 — Noto Emoji (v1) by Google Inc — https://icon-sets.iconify.design/noto-v1/kaaba/
+- Iftar Plate Sharp Gold (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/iftar-plate-sharp/
+- Hijab Emerald (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/hijab/
+- Hijab Maroon (png) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/hijab/
+- Oil Lamp Black (png) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/oil-lamp/
+- Oil Lamp Purple (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/oil-lamp/
+- Brass Oil Lamp Gold (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/brass-oil-lamp/
+- Oil Lamp Bronze Teal (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/oil-lamp-bronze/
+- Interior of Sultan-Ahmed mosque in Zenica (stock) — CC0 — Emin Tarahija — https://commons.wikimedia.org/wiki/File:Interior_of_Sultan-Ahmed_mosque_in_Zenica.jpg
+- Mosque "Kul Sharif" (stock) — CC BY 2.0 — Ilya Tsvetkov — https://commons.wikimedia.org/wiki/File:Mosque_%22Kul_Sharif%22.jpg
+- Cristal Mosque in Kuala Terengganu (stock) — CC BY 2.0 — https://www.flickr.com/photos/emrank/ — https://commons.wikimedia.org/wiki/File:Cristal_Mosque_in_Kuala_Terengganu.jpg
+- Crystal Mosque Aerial Shot 1 (stock) — CC BY 3.0 — Saha 165 — https://commons.wikimedia.org/wiki/File:Crystal_Mosque_Aerial_Shot_1.jpg
+- Crystal Mosque Aerial Shot 2 (stock) — CC BY 3.0 — Saha 165 — https://commons.wikimedia.org/wiki/File:Crystal_Mosque_Aerial_Shot_2.jpg
+- Crystal Mosque Aerial Shot 3 (stock) — CC BY 3.0 — Saha 165 — https://commons.wikimedia.org/wiki/File:Crystal_Mosque_Aerial_Shot_3.jpg
+- Casablanca panorama (stock) — CC BY 4.0 — Sgroey — https://commons.wikimedia.org/wiki/File:Casablanca_panorama.jpg
+- فسيفساء مسجد الحسن الثاني (stock) — CC0 — Sakina Ben — https://commons.wikimedia.org/wiki/File:%D9%81%D8%B3%D9%8A%D9%81%D8%B3%D8%A7%D8%A1_%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B3%D9%86_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A.jpg
+- John Pannell - Morocco - 2005-04 - DSC 0196 (stock) — CC BY 2.0 — John Pannell from Watford, UK — https://commons.wikimedia.org/wiki/File:John_Pannell_-_Morocco_-_2005-04_-_DSC_0196_(33579775).jpg
+- Tasbih1924 (stock) — Public domain — No machine-readable author provided. Looi~commonswiki assumed (based on copyright claims). — https://commons.wikimedia.org/wiki/File:Tasbih1924.jpg
+- Qur'an and Janamaz (stock) — CC BY 4.0 — sayyed shahab-o- din vajedi — https://commons.wikimedia.org/wiki/File:Qur%27an_and_Janamaz.jpg
+- Blue mosque exterior Istanbul 2007 003 (stock) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Blue_mosque_exterior_Istanbul_2007_003.jpg
+- Blue mosque Istanbul exterior 2007 002 (stock) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Blue_mosque_Istanbul_exterior_2007_002.jpg
+- Blue mosque Istanbul exterior 2007 001 (stock) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Blue_mosque_Istanbul_exterior_2007_001.jpg
+- Exterior view of the Blue Mosque , Istanbul (stock) — CC BY 4.0 — Allen Lubitz — https://commons.wikimedia.org/wiki/File:Exterior_view_of_the_Blue_Mosque_(Sultan_Ahmed_Mosque),_Istanbul.jpg
+- Blue mosque exterior Istanbul 2007 004 (stock) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Blue_mosque_exterior_Istanbul_2007_004.jpg
+- Turkey Sultanahmet Mosque , having 6 minarets (stock) — CC BY 2.0 — Güldem Üstün from Istanbul, TURKEY — https://commons.wikimedia.org/wiki/File:Turkey_(Istanbul)_Sultanahmet_Mosque_(Blue_Mosque),_having_6_minarets_(25457308960).jpg
+- Blue Mosque - 4 (stock) — CC BY 2.0 — Pedro Szekely — https://commons.wikimedia.org/wiki/File:Blue_Mosque_-_4.jpg
+- Oman3-007 chandelier trimmed (stock) — CC BY 2.0 — Ajay Suresh from New York, NY, USA — https://commons.wikimedia.org/wiki/File:Oman3-007_(8481236324)_chandelier_trimmed.jpg
+- Gaddafi mosque in Uganda national mosque kampala mosque t (stock) — CC0 — Rebeccananonof — https://commons.wikimedia.org/wiki/File:Gaddafi_mosque_in_Uganda_national_mosque_kampala_mosque_t.jpg
+- Gaddafi mosque in Uganda national mosque kampala mosque es (stock) — CC0 — Rebeccananonof — https://commons.wikimedia.org/wiki/File:Gaddafi_mosque_in_Uganda_national_mosque_kampala_mosque_es.jpg
+- Gaddafi mosque in Uganda national mosque kampala mosque 34 (stock) — CC0 — Rebeccananonof — https://commons.wikimedia.org/wiki/File:Gaddafi_mosque_in_Uganda_national_mosque_kampala_mosque_34.jpg
+- Mahan10 (stock) — CC BY 2.0 — anaareh saaveh — https://commons.wikimedia.org/wiki/File:Mahan10.jpg
+- Antiquities of Samarkand. Tomb of the Saint (stock) — Public domain — Shostak, L. A. — https://commons.wikimedia.org/wiki/File:Antiquities_of_Samarkand._Tomb_of_the_Saint_Kusam-ibn-Abbas_(Shah-i_Zindah)_and_Adjacent_Mausoleums._Mausoleum_of_Sha_Arap._Section_of_Wall_Detail_inside_the_Mausoleum_WDL3917.png
+- Moorish Era Arch - Flickr - Me in ME (stock) — CC BY 2.0 — Paul VanDerWerf from Brunswick, Maine, USA — https://commons.wikimedia.org/wiki/File:Moorish_Era_Arch_-_Flickr_-_Me_in_ME.jpg
+- Puerta arabesca - Punta Umbría (stock) — CC BY 2.0 — Jose A. — https://commons.wikimedia.org/wiki/File:Puerta_arabesca_-_Punta_Umbr%C3%ADa.jpg
+- Almuñécar - Palacete de La Najarra 3 (stock) — CC0 — Zarateman — https://commons.wikimedia.org/wiki/File:Almu%C3%B1%C3%A9car_-_Palacete_de_La_Najarra_(Oficina_de_Turismo)_3.jpg
+- Ancient photo lab Granada (stock) — Public domain — Giorgiomonteforti — https://commons.wikimedia.org/wiki/File:Ancient_photo_lab_Granada.JPG
+- 1641 - Tile panel with blossoming prunus trees, Iznik, Background (backgrounds) — CC BY 2.0 — ralmonline alm — https://commons.wikimedia.org/wiki/File:1641_-_Tile_panel_with_blossoming_prunus_trees,_Iznik,_Ottoman_period.jpg
+- Tile panel mandorla Louvre OA3919-2-247e Background (backgrounds) — Public domain — Unknown artist Unknown artist — https://commons.wikimedia.org/wiki/File:Tile_panel_mandorla_Louvre_OA3919-2-247e.jpg
+- Tile panel flowers Louvre OA3919-2-297 Background (backgrounds) — Public domain — Marie-Lan Nguyen — https://commons.wikimedia.org/wiki/File:Tile_panel_flowers_Louvre_OA3919-2-297.jpg
+- Flötner Maureske Background (backgrounds) — Public domain — Peter Flötner — https://commons.wikimedia.org/wiki/File:Fl%C3%B6tner_Maureske.jpg
+- Tile Background (backgrounds) — CC BY 2.0 — Pedro Ribeiro Simões from Lisboa, Portugal — https://commons.wikimedia.org/wiki/File:Tile_(Eastern_Islamic_Art_Tile_Persia,_timurid_period,_14th_century)_(47532235571).jpg
+- Dc4C5052 Background (backgrounds) — Public domain — Google Gemini — https://commons.wikimedia.org/wiki/File:Image_dc4c5052.jpg
+- Iznik tiles in the Topkapı Palace Background (backgrounds) — Public domain — https://commons.wikimedia.org/wiki/File:Iznik_tiles_in_the_Topkap%C4%B1_Palace.jpg
+- Enderun library Topkapi 42 Background (backgrounds) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Enderun_library_Topkapi_42_(cropped).JPG
+- Enderun library Topkapi 42 Background 2 (backgrounds) — Public domain — Gryffindor — https://commons.wikimedia.org/wiki/File:Enderun_library_Topkapi_42.JPG
+- Mosque of Muhammad Ali, Cairo Citadel, 2020 (stock) — CC BY 4.0 — Middle East Minorities — https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Cairo_Citadel,_2020.jpg
+- Mosque of Muhammad Ali, Selah-Al-Din Citadel, Cairo (stock) — CC0 — Gary Todd from Xinzheng, China — https://commons.wikimedia.org/wiki/File:Mosque_of_Muhammad_Ali,_Selah-Al-Din_(Saladin)_Citadel,_Cairo_(9808231406).jpg
+- Mir-i-Arab Madrassah, Bukhara (stock) — CC BY 2.0 — upyernoz from Haverford, USA — https://commons.wikimedia.org/wiki/File:Mir-i-Arab_Madrassah,_Bukhara_(483407)_(2).jpg
+- Dôme de la médersa Mir-i-Arab (stock) — CC BY 2.0 — Jean-Pierre Dalbéra from Paris, France — https://commons.wikimedia.org/wiki/File:D%C3%B4me_de_la_m%C3%A9dersa_Mir-i-Arab_(Boukhara,_Ouzb%C3%A9kistan)_(5669991919).jpg
+- Kalan Minaret 02 (stock) — CC0 — Bgag — https://commons.wikimedia.org/wiki/File:Kalan_Minaret_02.jpg
+- Madrassa Mir-i-Arab - Flickr - AlphaTangoBravo - Adam (stock) — CC BY 2.0 — Adam Baker from Houston, TX — https://commons.wikimedia.org/wiki/File:Madrassa_Mir-i-Arab_-_Flickr_-_AlphaTangoBravo_-_Adam_Baker.jpg
+- Islam Khodja Minaret 01 (stock) — CC0 — Bgag — https://commons.wikimedia.org/wiki/File:Islam_Khodja_Minaret_01.jpg
+- Islom-Huja Minaret, Khiva, Uzbekistan (stock) — CC BY 2.0 — Fabio Achilli from Milano, Italy — https://commons.wikimedia.org/wiki/File:Islom-Huja_Minaret,_Khiva,_Uzbekistan_(6132629974).jpg
+- La médersa Islam-Khodja (stock) — CC BY 2.0 — Jean-Pierre Dalbéra from Paris, France — https://commons.wikimedia.org/wiki/File:La_m%C3%A9dersa_Islam-Khodja_(Khiva,_Ouzb%C3%A9kistan)_(5597516440).jpg
+- Imam Khoja Minaret, Khiva (stock) — CC BY 2.0 — upyernoz from Haverford, USA — https://commons.wikimedia.org/wiki/File:Imam_Khoja_Minaret,_Khiva_(480996).jpg
+- Kalta Minar Minaret. Old Khiva. Ichan Qala 02 (stock) — CC0 — Miss Kamola — https://commons.wikimedia.org/wiki/File:Kalta_Minar_Minaret._Old_Khiva._Ichan_Qala_02.jpg
+- The main courtyard of Jama Masjid in Delhi (stock) — CC BY 2.0 — Manjeet Bawa — https://commons.wikimedia.org/wiki/File:The_main_courtyard_of_Jama_Masjid_in_Delhi.jpg
+- Humayun's Tomb, New Delhi (stock) — CC BY 2.0 — Ankur Panchbudhe from Pune, India — https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb,_New_Delhi_(29140203703).jpg
+- Humayun's Tomb - 55332544730 (stock) — CC BY 4.0 — xiquinhosilva — https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_-_55332544730.jpg
+- Humayun's Tomb - 55332121946 (stock) — CC BY 4.0 — xiquinhosilva — https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_-_55332121946.jpg
+- Humayun's Tomb - 55331191012 (stock) — CC BY 4.0 — xiquinhosilva — https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_-_55331191012.jpg
+- Wazir Mosque, Lahore (stock) — CC BY 2.0 — Umair Khan — https://commons.wikimedia.org/wiki/File:Wazir_Mosque,_Lahore.jpg
+- National Mosque of Malaysia, Kuala Lumpur 2026 (stock) — CC BY 4.0 — Santaria Fi — https://commons.wikimedia.org/wiki/File:National_Mosque_of_Malaysia,_Kuala_Lumpur_2026.jpg
+- Minaret National Mosque Malaysia (stock) — CC BY 4.0 — Camera iPhone 15 — https://commons.wikimedia.org/wiki/File:Minaret_National_Mosque_Malaysia.jpg
+- 222a National Mosque Kuala Lumpur, Malaysia (stock) — CC BY 2.0 — wilford peloquin — https://commons.wikimedia.org/wiki/File:222a_National_Mosque_Kuala_Lumpur,_Malaysia_(51256435969).jpg
+- Kuala Lumpur Railway Station (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia — https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Railway_Station_(18358836263).jpg
+- לוח זכוכית מצויר משה בן יצחק מזרחי (stock) — Public domain — משה יצחק בן מזרחי (Transferred by Matanya /Originally uploaded by Talmoryair ) — https://commons.wikimedia.org/wiki/File:%D7%9C%D7%95%D7%97_%D7%96%D7%9B%D7%95%D7%9B%D7%99%D7%AA_%D7%9E%D7%A6%D7%95%D7%99%D7%A8_%D7%9E%D7%A9%D7%94_%D7%91%D7%9F_%D7%99%D7%A6%D7%97%D7%A7_%D7%9E%D7%96%D7%A8%D7%97%D7%99.jpg
+- Ben Youssef Madrasa, Marrakech (stock) — Public domain — Aangelo — https://commons.wikimedia.org/wiki/File:Ben_Youssef_Madrasa,_Marrakech.jpg
+- Marrakech medersa-ben-youssef (stock) — Public domain — Tom Neys — https://commons.wikimedia.org/wiki/File:Marrakech_medersa-ben-youssef.jpg
+- Blue Mosque cropped (stock) — CC BY 2.0 — Jorge Láscar from Australia — https://commons.wikimedia.org/wiki/File:Blue_Mosque_(The_Sultan_Ahmed_Mosque)_(8396648956)_cropped.jpg
+- Detail of the decorated domes and columns - Blue Mosque (stock) — CC BY 2.0 — Jorge Láscar from Australia — https://commons.wikimedia.org/wiki/File:Detail_of_the_decorated_domes_and_columns_-_Blue_Mosque_(11235391354).jpg
+- Detail of the domes - The New Mosque (stock) — CC BY 2.0 — Jorge Láscar from Australia — https://commons.wikimedia.org/wiki/File:Detail_of_the_domes_-_The_New_Mosque_(Yeni_Cami)_(8393800623).jpg
+- Courtyard - The Sultan Ahmed Mosque with people digitally (stock) — CC BY 2.0 — Jorge Láscar from Australia — https://commons.wikimedia.org/wiki/File:Courtyard_-_The_Sultan_Ahmed_Mosque_(Blue_Mosque)_with_people_digitally_removed_(8459612400).jpg
+- Sanctuary Dome (stock) — CC BY 2.0 — David Stanley from Nanaimo, Canada — https://commons.wikimedia.org/wiki/File:Sanctuary_Dome_(9217424800).jpg
+- Mosque of Cordoba3 (stock) — CC BY 2.0 — James (Jim) Gordon — https://commons.wikimedia.org/wiki/File:Mosque_of_Cordoba3.jpg
+- Facade Detail (stock) — CC BY 3.0 — Francisco Anzola — https://commons.wikimedia.org/wiki/File:Facade_Detail_(220522747).jpeg
+- Tilework Inside The Sher Dor Madrasa (stock) — CC BY 3.0 — Francisco Anzola — https://commons.wikimedia.org/wiki/File:Tilework_Inside_The_Sher_Dor_Madrasa_(220485057).jpeg
+- Flickr - Gaspa - Cairo, madrasa di Hasan (stock) — CC BY 2.0 — Francesco Gasparetti from Senigallia, Italy — https://commons.wikimedia.org/wiki/File:Flickr_-_Gaspa_-_Cairo,_madrasa_di_Hasan_(1).jpg
+- Islamic geometric patters at the Dataran Merdeka (stock) — CC BY 2.0 — Jorge Láscar from Melbourne, Australia — https://commons.wikimedia.org/wiki/File:Islamic_geometric_patters_at_the_Dataran_Merdeka_(18979919651).jpg
+- Soffit of arch with geometric stucco design, Mosque of (stock) — CC BY 2.0 — Richard Mortel — https://commons.wikimedia.org/wiki/File:Soffit_of_arch_with_geometric_stucco_design,_Mosque_of_Ibn_Tulun,_Cairo,_876-79_(1).jpg
+- Citadelle d'Alep - motif circulaire (stock) — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Citadelle_d%27Alep_-_motif_circulaire.jpg
+- Details of exterior of Momine Khatun mausoleum (stock) — Public domain — Самый древний — https://commons.wikimedia.org/wiki/File:Details_of_exterior_of_Momine_Khatun_mausoleum_(2).jpg
+- Al-Tabbakh Mosque, Cairo 05 (stock) — Public domain — ولاء — https://commons.wikimedia.org/wiki/File:Al-Tabbakh_Mosque,_Cairo_05.jpg
+- Mosque of Timraz al-Ahmadi, Sayeda Zeinab, Cairo 03 (stock) — Public domain — Hassan Hamdy wahidy — https://commons.wikimedia.org/wiki/File:Mosque_of_Timraz_al-Ahmadi,_Sayeda_Zeinab,_Cairo_03.jpg
+- Egypt, Cairo, Panorama of Islamic Cairo, also Medieval (stock) — CC BY 4.0 — Vyacheslav Argenberg — https://commons.wikimedia.org/wiki/File:Egypt,_Cairo,_Panorama_of_Islamic_Cairo,_also_Medieval_Cairo_or_Fatimid_Cairo.jpg
+- Central illumination of the Royal Terengganu Quran (stock) — Public domain — Unknown — https://commons.wikimedia.org/wiki/File:Central_illumination_of_the_Royal_Terengganu_Quran_(Islamic_Arts_Museum_Malaysia).jpg
+- Folio from a Qur'an Manuscript (stock) — Public domain — https://commons.wikimedia.org/wiki/File:Folio_from_a_Qur%27an_Manuscript_(IA_mma_folio_from_a_quran_manuscript_448281).jpg
+- Al Fatihah - naskh script-6inchx300dpi (stock) — Public domain — Unknown Calligrapher — https://commons.wikimedia.org/wiki/File:Al_Fatihah_-_naskh_script-6inchx300dpi.jpg
+- Ilkhanid Qur'an manuscritpt (stock) — Public domain — Muhammad ibn Aybak ibn 'Abdallah / Attributed to Ahmad al-Suhrawardi — https://commons.wikimedia.org/wiki/File:Ilkhanid_Qur%27an_manuscritpt_(TIEM_538,_ff.109b-110a).jpg
+- Tile Panel MET wb-12.34.3ac (stock) — CC0 — https://commons.wikimedia.org/wiki/File:Tile_Panel_MET_wb-12.34.3ac.jpeg
+- Tile with Undulating Vine Scrolls - Bursa - 15th century (stock) — CC0 — https://commons.wikimedia.org/wiki/File:Tile_with_Undulating_Vine_Scrolls_-_Bursa_(Turkey)_-_15th_century_-_MET_-_Inventory_number_1998.246.jpg
+- Nasride Palace - La Alhambra de Granada Spain Andalousia (stock) — CC BY 2.0 — Grand Parc - Bordeaux, France from France — https://commons.wikimedia.org/wiki/File:Nasride_Palace_-_La_Alhambra_de_Granada_Spain_Andalousia_-_Picture_Image_Photography_-_By_night_reflections_(14691494298).jpg
+- Night view from Alhambra de Granada, Andalousia Spain - (stock) — CC BY 2.0 — Grand Parc - Bordeaux, France from France — https://commons.wikimedia.org/wiki/File:Night_view_from_Alhambra_de_Granada,_Andalousia_Spain_-_Image_Picture_Photography_(14691952077).jpg
+- Al Aqsa (stock) — Public domain — Nikeman916 at English Wikipedia — https://commons.wikimedia.org/wiki/File:Al_Aqsa.jpg
+- Kuppel Kleine Hagia Sophia (stock) — Public domain — H005 — https://commons.wikimedia.org/wiki/File:Kuppel_Kleine_Hagia_Sophia.jpg
+- Dome Interior Hagia Sophia, Ayasofya Camii (stock) — CC BY 2.0 — Sonse — https://commons.wikimedia.org/wiki/File:Dome_Interior_Hagia_Sophia,_Ayasofya_Camii_(52366542215).jpg
+- Central nave - Hagia Sophia (stock) — CC BY 2.0 — Jorge Láscar from Australia — https://commons.wikimedia.org/wiki/File:Central_nave_-_Hagia_Sophia_(8291196158).jpg
+- Dome Interior Hagia Sophia, Ayasofya Camii 2 (stock) — CC BY 2.0 — Sonse — https://commons.wikimedia.org/wiki/File:Dome_Interior_Hagia_Sophia,_Ayasofya_Camii_(52366344113).jpg
+- Dome Interior Hagia Sophia, Ayasofya Camii 3 (stock) — CC BY 2.0 — Sonse — https://commons.wikimedia.org/wiki/File:Dome_Interior_Hagia_Sophia,_Ayasofya_Camii_(52366541965).jpg
+- Arches in the Mezquita, Cordoba, Spain (stock) — CC BY 2.0 — Frank Kovalchek from USA — https://commons.wikimedia.org/wiki/File:Arches_in_the_Mezquita,_Cordoba,_Spain_(3318182054).jpg
+- Ceiling arches in the Mezquita, Cordoba, Spain (stock) — CC BY 2.0 — Frank Kovalchek — https://commons.wikimedia.org/wiki/File:Ceiling_arches_in_the_Mezquita,_Cordoba,_Spain.jpg
+- Mezquita Arches (stock) — CC BY 2.0 — Paul VanDerWerf from Brunswick, Maine, USA — https://commons.wikimedia.org/wiki/File:Mezquita_Arches_(48941121106).jpg
+- Mezquita de Córdoba (stock) — CC BY 2.0 — Instant2010 — https://commons.wikimedia.org/wiki/File:Mezquita_de_C%C3%B3rdoba_(16695852721).jpg
+- Córdoba Spain - Mezquita de Córdoba - Cathedral of Our (stock) — CC BY 2.0 — Julia Kostecka — https://commons.wikimedia.org/wiki/File:C%C3%B3rdoba_Spain_-_Mezquita_de_C%C3%B3rdoba_-_Cathedral_of_Our_Lady_of_the_Assumption_-_Arches_and_Pillars.8_(18562559635).jpg
+- Arches, Cathedral of Cordoba (stock) — CC BY 2.0 — Sharon Mollerus from Minneapolis, United States — https://commons.wikimedia.org/wiki/File:Arches,_Cathedral_of_Cordoba_(5908920178).jpg
+- Pavillon Cour des Lions Alhambra Granada Spain (stock) — CC0 — Jebulon — https://commons.wikimedia.org/wiki/File:Pavillon_Cour_des_Lions_Alhambra_Granada_Spain.jpg
+- Alhambra, Granada (stock) — CC BY 2.0 — Michal Osmenda from Brussels, Belgium — https://commons.wikimedia.org/wiki/File:Alhambra,_Granada_(7076748527).jpg
+- Arcaded Terrace with Terracotta Jars (stock) — CC BY 4.0 — Michael Gaylard — https://commons.wikimedia.org/wiki/File:Arcaded_Terrace_with_Terracotta_Jars_(55701717668).jpg
+- Tile panel, Iznik, Turkey, 16th century AD, glazed Background (backgrounds) — Public domain — Daderot — https://commons.wikimedia.org/wiki/File:Tile_panel,_Iznik,_Turkey,_16th_century_AD,_glazed_ceramic_-_Cinquantenaire_Museum_-_Brussels,_Belgium_-_DSC09080.jpg
+- Panel of tiles from Iznik, V&A London Background (backgrounds) — CC0 — 14GTR — https://commons.wikimedia.org/wiki/File:Panel_of_tiles_from_Iznik,_V%26A_London.jpg
+- Tile Panel MET LC-17 190 2085 Background (backgrounds) — CC0 — https://commons.wikimedia.org/wiki/File:Tile_Panel_MET_LC-17_190_2085.jpg
+- 16th Century Turkish tile panel Background (backgrounds) — CC BY 2.0 — Sheila Thomson from London, England — https://commons.wikimedia.org/wiki/File:16th_Century_Turkish_tile_panel_(3578589560).jpg
+- Tile Panel MET LC-17 190 2084 Background (backgrounds) — CC0 — https://commons.wikimedia.org/wiki/File:Tile_Panel_MET_LC-17_190_2084.jpg
+- Tile Iznik Met 64.27.17 Background (backgrounds) — CC BY 2.5 — https://commons.wikimedia.org/wiki/File:Tile_Iznik_Met_64.27.17.jpg
+- Iznik tile depicting Mecca V&A 427-1900 Background (backgrounds) — Public domain — Aa77zz — https://commons.wikimedia.org/wiki/File:Iznik_tile_depicting_Mecca_V%26A_427-1900.jpg
+- Tile Panel with a Picture of the Ka'Ba - Ottoman Period Background (backgrounds) — Public domain — Anonymous ( Category:İznik ) Unknown author — https://commons.wikimedia.org/wiki/File:Tile_Panel_with_a_Picture_of_the_Ka%27Ba_-_Ottoman_Period.jpg
+- Panel of 80 tiles, V&A London Background (backgrounds) — CC0 — 14GTR — https://commons.wikimedia.org/wiki/File:Panel_of_80_tiles,_V%26A_London.jpg
+- Panel tile Mecca Louvre MAO3919-2-242 Background (backgrounds) — Public domain — Unknown artist Unknown artist — https://commons.wikimedia.org/wiki/File:Panel_tile_Mecca_Louvre_MAO3919-2-242.jpg
+- Tile panel Met 17.190.2083 Background (backgrounds) — Public domain — https://commons.wikimedia.org/wiki/File:Tile_panel_Met_17.190.2083.jpg
+- Tile Panel Background (backgrounds) — CC BY 2.0 — Pedro Ribeiro Simões from Lisboa, Portugal — https://commons.wikimedia.org/wiki/File:Tile_Panel_(2nd_quarter_16th_Century_-_Ottoman_Period)_(48996623096).jpg
+- Saz-style panel Louvre OA3919-2-287 Background (backgrounds) — Public domain — Unknown artist Unknown artist — https://commons.wikimedia.org/wiki/File:Saz-style_panel_Louvre_OA3919-2-287.jpg
+- Tympanum -Tiles Panel Background (backgrounds) — CC BY 2.0 — Pedro Ribeiro Simões from Lisboa, Portugal — https://commons.wikimedia.org/wiki/File:Tympanum_-Tiles_Panel-_(c._1578)_(48974479842).jpg
+- Panel of three tiles British Museum 1878,1230.534 Background (backgrounds) — Public domain — Aa77zz — https://commons.wikimedia.org/wiki/File:Panel_of_three_tiles_British_Museum_1878,1230.534.jpg
+- Turchia, periodo ottomano, pannello di mattonelle iznik, Background (backgrounds) — CC BY 3.0 — Sailko — https://commons.wikimedia.org/wiki/File:Turchia,_periodo_ottomano,_pannello_di_mattonelle_iznik,_1550-1600_ca.jpg
+- A Panel of Four Tiles LACMA M.85.237.86a-d Background (backgrounds) — Public domain — https://commons.wikimedia.org/wiki/File:A_Panel_of_Four_Tiles_LACMA_M.85.237.86a-d.jpg
+- Dates Bowl Scallop Seal Badge Maroon (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Crescent Star Shield Badge Rose (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Dome Arch Badge Black (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Mosque Ring Medallion Badge Gold (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Lantern Octagon Badge Copper (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Open Book Diamond Badge Navy (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Kaaba Rosette Ribbon Badge Olive (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Minaret Sunburst Badge Teal (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Eight Star Laurel Wreath Badge Slate (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Tasbeeh Banner Badge Purple (logos) — CC0 (own generated) — Own generated for Urdu Editor (CC0)
+- Banner Ribbon (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/127903/banner
+- Banner Ribbon 2 (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/127921/banner
+- Banner Ribbon 3 (logos) — CC0 1.0 — OpenClipart contributor — https://openclipart.org/detail/127927/banner
+- Crescent Moon (shapes) — CC-BY-4.0 — Emoji One (Colored) by Emoji One — https://icon-sets.iconify.design/emojione/crescent-moon/
+- Moon Waxing Crescent Purple (shapes) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/moon-waxing-crescent/
+- Moon Waning Crescent Copper (shapes) — MIT — Tabler Icons by Paweł Kuna — https://icon-sets.iconify.design/tabler/moon-waning-crescent/
+- Waningcrescentmoon (shapes) — Apache-2.0 — Firefox OS Emoji by Mozilla — https://icon-sets.iconify.design/fxemoji/waningcrescentmoon/
+- Moon Star Navy (shapes) — ISC — Lucide by Lucide Contributors — https://icon-sets.iconify.design/lucide/moon-star/
+- Moon Star Black (shapes) — MIT — Huge Icons by Hugeicons — https://icon-sets.iconify.design/hugeicons/moon-star/
+- Book Open Fill Navy (shapes) — Apache-2.0 — Remix Icon by Remix Design — https://icon-sets.iconify.design/ri/book-open-fill/
+- Book Open Black 2 (shapes) — MIT — Majesticons by Gerrit Halfmann — https://icon-sets.iconify.design/majesticons/book-open/
+- Book Open Fill Maroon (shapes) — CC-BY-4.0 — Lets Icons by Leonid Tsvetkov — https://icon-sets.iconify.design/lets-icons/book-open-fill/
+- Book Open Fill Gold (shapes) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/book-open-fill/
+- Palm Tree Black (shapes) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/palm-tree/
+- Palm Tree Maroon (shapes) — Apache-2.0 — Carbon by IBM — https://icon-sets.iconify.design/carbon/palm-tree/
+- Crescent Moon 3 (png) — CC-BY-4.0 — Streamline Emojis by Streamline — https://icon-sets.iconify.design/streamline-emojis/crescent-moon/
+- Waxing Crescent Moon 2 (png) — CC-BY-4.0 — Twitter Emoji by Twitter — https://icon-sets.iconify.design/twemoji/waxing-crescent-moon/
+- Prayer Gold (png) — CC-BY-3.0 — Game Icons by GameIcons — https://icon-sets.iconify.design/game-icons/prayer/
+- Prayer Hands Sharp Maroon (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-hands-sharp/
+- Prayer Prostration Black (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/prayer-prostration/
+- Eid Sweets Box Navy (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/eid-sweets-box/
+- Eid Greeting Card Purple (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/eid-greeting-card/
+- Book Open Maroon (png) — Apache-2.0 — Material Design Icons by Pictogrammers — https://icon-sets.iconify.design/mdi/book-open/
+- Book Open Filled Emerald (png) — MIT — Boxicons by Boxicons — https://icon-sets.iconify.design/boxicons/book-open-filled/
+- Book Open Emerald (png) — CC-BY-4.0 — Lets Icons by Leonid Tsvetkov — https://icon-sets.iconify.design/lets-icons/book-open/
+- Book Open Black 2 (png) — Apache-2.0 — IconPark Outline by ByteDance — https://icon-sets.iconify.design/icon-park-outline/book-open/
+- Book Open 16 Filled Emerald (png) — MIT — Fluent UI System Icons by Microsoft Corporation — https://icon-sets.iconify.design/fluent/book-open-16-filled/
+- Book Open Duotone Copper (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/book-open-duotone/
+- Palm Tree Gold (png) — MIT — UIX Icons Regular by MD Rakib Shekh — https://icon-sets.iconify.design/uix/palm-tree/
+- Tree Palm Bold Black (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/tree-palm-bold/
+- Tree Palm Light Gold (png) — MIT — Phosphor by Phosphor Icons — https://icon-sets.iconify.design/ph/tree-palm-light/
+- Palm Tree Black (png) — MIT — Fluent Emoji High Contrast by Microsoft Corporation — https://icon-sets.iconify.design/fluent-emoji-high-contrast/palm-tree/
+- Palm Tree 5 (png) — CC-BY-4.0 — Emoji One (Colored) by Emoji One — https://icon-sets.iconify.design/emojione/palm-tree/
+- Moon Stars Outline Navy (png) — Apache-2.0 — Material Symbols by Google — https://icon-sets.iconify.design/material-symbols/moon-stars-outline/
+- Moon Stars Line Duotone Gold (png) — CC-BY-4.0 — Solar by 480 Design — https://icon-sets.iconify.design/solar/moon-stars-line-duotone/
+- Moon Stars Teal (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/moon-stars/
+- Turban Pagri Navy (png) — MIT — IconOven by Appic Marketing — https://icon-sets.iconify.design/iconoven/turban-pagri/
+- Brass Oil Lamp Emerald (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/brass-oil-lamp/
+- Oil Lamp Bronze Black (png) — MIT — UIX Icons Solid by MD Rakib Shekh — https://icon-sets.iconify.design/uix-solid/oil-lamp-bronze/
