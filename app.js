@@ -11,12 +11,12 @@ function loadLib(src){if(!_libCache[src])_libCache[src]=new Promise((res,rej)=>{
 let GOOGLE_CATALOG=window.GOOGLE_FONTS||[],FONT_REGISTRY=window.FONT_REGISTRY||[],ASSET_DEFS=window.ASSET_DEFS||[];
 let _regPromise=null;
 function ensureRegistries(){if(FONT_REGISTRY.length&&GOOGLE_CATALOG.length&&ASSET_DEFS.length)return Promise.resolve();
- if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=26'),loadLib('lib/google-fonts.js?v=26'),loadLib('assets/assets.js?v=26')])
+ if(!_regPromise)_regPromise=Promise.all([loadLib('fonts-registry.js?v=27'),loadLib('lib/google-fonts.js?v=27'),loadLib('assets/assets.js?v=27')])
   .then(()=>{GOOGLE_CATALOG=window.GOOGLE_FONTS||[];FONT_REGISTRY=window.FONT_REGISTRY||[];ASSET_DEFS=(window.ASSET_DEFS||[]).concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
  return _regPromise}
 let _v24Promise=null;
 function ensureAssetsV24(){if(window.ASSET_DEFS_V24)return Promise.resolve();
- if(!_v24Promise)_v24Promise=loadLib('assets/assets-v24.js?v=26').then(()=>{ASSET_DEFS=ASSET_DEFS.concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
+ if(!_v24Promise)_v24Promise=loadLib('assets/assets-v24.js?v=27').then(()=>{ASSET_DEFS=ASSET_DEFS.concat(window.ASSET_DEFS_V24||[])}).catch(()=>{});
  return _v24Promise}
 /* v25: 1000+ new assets split per album; a registry file loads only when
    that album is first opened, never on home. */
@@ -24,14 +24,14 @@ const _v25Loaded={};
 function ensureAlbumAssets(album){
  if(_v25Loaded[album])return _v25Loaded[album];
  _v25Loaded[album]=ensureAssetsV24()
-  .then(()=>loadLib('assets/assets-v25-'+album+'.js?v=26'))
+  .then(()=>loadLib('assets/assets-v25-'+album+'.js?v=27'))
   .then(()=>{const key='ASSET_DEFS_V25_'+album.toUpperCase();
    const have=new Set(ASSET_DEFS.map(a=>a.album+'|'+a.file));
    ASSET_DEFS=ASSET_DEFS.concat((window[key]||[]).filter(a=>!have.has(a.album+'|'+a.file)))})
   .catch(()=>{});
  return _v25Loaded[album]}
-function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=26')}
-function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=26')}
+function ensureFabric(){return window.fabric?Promise.resolve():loadLib('lib/fabric.min.js?v=27')}
+function ensureJSZip(){return window.JSZip?Promise.resolve():loadLib('lib/jszip.min.js?v=27')}
 function idlePreload(){const run=()=>{ensureFabric();ensureRegistries()};
  /* wait until home has painted and first downloads settled, then preload */
  setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:3000});else run()},2500)}
@@ -388,7 +388,7 @@ function onSel(){closeObjectSheetIfStale();syncFloatTop();syncToolbar();syncObjT
 function serialize(){
  return{version:'salfi3',width:W,height:H,background:canvas.backgroundColor||'#ffffff',
   objects:canvas.getObjects().map(o=>{let j;
-   try{j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase','_svg','_maskClip','_shapingClip','_cornerR','_table'])}
+   try{j=o.toObject(['_name','_effect','_effects','_curve','_locked','_origFilters','objID','svg','zoomX','zoomY','_fxId','_fxOf','_fxDx','_fxDy','_fxBase','_svg','_maskClip','_shapingClip','_cornerR','_table','_3d','_3dSide','_3dFace'])}
    catch(e){/* Pattern-brush strokes hold a canvas pattern fabric cannot serialise;
      save the path with a plain colour instead of crashing autosave/history. */
     const f=o.fill,st=o.stroke;
@@ -747,7 +747,7 @@ function duplicateSel(){const o=sel();if(!o)return;o.clone(cl=>{
  cl._fxBase=o._fxBase?{...o._fxBase}:cl._fxBase;cl._fxId=cl._effects&&cl._effects.length?uid():null;
  canvas.add(cl);canvas.setActiveObject(cl);
  if(cl._fxId)renderEffects(cl);else afterChange();
-},['_name','_effect','_effects','_fxBase','_maskClip','_shapingClip','_cornerR','_table'])}
+},['_name','_effect','_effects','_fxBase','_maskClip','_shapingClip','_cornerR','_table','_3d','_3dSide','_3dFace'])}
 function bgRectObj(){return canvas?canvas.getObjects().find(o=>o._name==='Background'&&o.selectable===false):null}
 function bgImgObj(){return canvas?canvas.getObjects().find(o=>o._name==='Background Image'):null}
 function removeBgImage(){if(canvas)canvas.getObjects().filter(o=>o._name==='Background Image').forEach(o=>canvas.remove(o))}
@@ -1580,6 +1580,7 @@ function objVisibleForBounds(o){
 }
 function tightenGroup(g,clipToBox){
  if(!g||g.type!=='group'||!g.getObjects)return g;
+ if(g._3d)return g; /* v27: 3D bounds are the visible extrusion, already exact */
  if(clipToBox){/* drop zero-size degenerate SVG parts (invisible, pollute Ungroup) */
   g.getObjects().slice().forEach(k=>{
    if(k.type!=='group'&&(k.width||0)<=0.01&&(k.height||0)<=0.01&&!k.stroke)g.remove(k)})}
@@ -1611,11 +1612,12 @@ function tightenGroup(g,clipToBox){
 }
 function normalizeObjectTree(o){
  if(!o)return o;
+ if(o._3d)return o; /* v27: 3D group bounds/face/side alignment are exact already */
  if(o.type==='group'&&o.getObjects){
   o.getObjects().forEach(normalizeObjectTree);
   tightenGroup(o,!!o._svg);
  }else if(o.type==='image'){
-  normalizeImageObject(o,{trim:!(o._fxOf||o._name==='Background Image')});
+  normalizeImageObject(o,{trim:!(o._fxOf||o._3dSide||o._name==='Background Image')});
  }else if(o.type==='textbox'){
   hugTextbox(o);
  }
@@ -2789,7 +2791,7 @@ function objectMenu(o){
   ['skew','skew','Skew'],['pivot','pivot','Pivot Point'],['mask','mask','Mask / Clip to Shape'],['shaping','shapes','Shaping — Round Corners'],
   ...(isText(o)?[['break','ungroup','Break Apart — Text to Paths'],['convertshape','path','Convert to Shape']]:[]),
   ['join','join','Join Paths'],['eraser','eraser','Vector Eraser'],['shapepath','path','Shape Path — Edit Nodes'],
-   ...(o._table||/^ٹیبل/.test(o._name||'')?[['edittable','table','Edit Table Cells']]:[]),['convert3d','cube','Convert to 3D'],['front','front','Bring to Front'],['back','back2','Send to Back']];
+   ...(o._table||/^ٹیبل/.test(o._name||'')?[['edittable','table','Edit Table Cells']]:[]),['convert3d','cube',o._3d?'Edit 3D':'Convert to 3D'],['front','front','Bring to Front'],['back','back2','Send to Back']];
  openSheet('Object Menu',`<div class="om-top">
  <button id="omDelete">${ic('trash')}Delete</button><button id="omDup">${ic('copy')}Duplicate</button>
  <button id="omOpacity">${ic('opacity')}Opacity</button><button id="omBlend">${ic('blend')}Blend</button>
@@ -2815,7 +2817,7 @@ function objectAction(a,o){
   blur:()=>openSheet('Blur',sliderRow('blR','Blur',0,30,o._blur||0),el=>bindSlider(el,'blR',v=>{o._blur=v;
     if(o.type==='image'){o.filters=(o.filters||[]).filter(f=>f.type!=='Blur');if(v)o.filters.push(new fabric.Image.filters.Blur({blur:v/100}));o.applyFilters()}
     else o.set('shadow',v?new fabric.Shadow({color:typeof o.fill==='string'?o.fill:'#065f46',blur:v*2,offsetX:0,offsetY:0}):null);afterChange()}),()=>objectMenu(o)),
-  repeat:()=>{const objs=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){if(!r&&!c)continue;objs.push(new Promise(res=>o.clone(cl=>{cl.set({left:o.left+c*(o.getScaledWidth()+14),top:o.top+r*(o.getScaledHeight()+14)});cl._name=nameOf(o);canvas.add(cl);res()},['_name'])))}
+  repeat:()=>{const objs=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++){if(!r&&!c)continue;objs.push(new Promise(res=>o.clone(cl=>{cl.set({left:o.left+c*(o.getScaledWidth()+14),top:o.top+r*(o.getScaledHeight()+14)});cl._name=nameOf(o);canvas.add(cl);res()},['_name','_3d','_3dSide','_3dFace'])))}
     Promise.all(objs).then(()=>{closeSheet();afterChange();toast('Pattern created — 9 copies')})},
   lock:()=>{o._locked=!o._locked;o.set({lockMovementX:o._locked,lockMovementY:o._locked,lockScalingX:o._locked,lockScalingY:o._locked,lockRotation:o._locked});closeSheet();afterChange();toast(o._locked?'Movement locked':'Unlocked')},
   convert:()=>convertToImage(o),fliph:()=>{o.set('flipX',!o.flipX);closeSheet();afterChange()},
@@ -2843,7 +2845,7 @@ function objectAction(a,o){
    cl._fxBase=src._fxBase?{...src._fxBase}:null;cl._fxId=cl._effects&&cl._effects.length?uid():null;
    canvas.add(cl);canvas.setActiveObject(cl);closeSheet();
    if(cl._fxId)renderEffects(cl);else afterChange();toast('Pasted')},
-   ['_name','_effect','_effects','_fxBase','_maskClip','_shapingClip','_cornerR','_table'])},
+   ['_name','_effect','_effects','_fxBase','_maskClip','_shapingClip','_cornerR','_table','_3d','_3dSide','_3dFace'])},
   edittable:()=>editTableSheet(o),join:joinPaths,eraser:()=>vectorEraser(o),shapepath:()=>shapePathSheet(o),convert3d:()=>convert3D(o),
   front:()=>{canvas.bringToFront(o);closeSheet();afterChange()},back:()=>{canvas.sendToBack(o);const bg=canvas.getObjects().find(x=>x._name==='Background'&&x.selectable===false);if(bg)canvas.sendToBack(bg);closeSheet();afterChange()}};
  if(acts[a])acts[a]();
@@ -2880,26 +2882,178 @@ function convertToImage(o){
  fabric.Image.fromURL(url,img=>{placeReplacementImage(o,img);img._name=nameOf(o)+' تصویر';
   canvas.remove(o);canvas.add(img);canvas.setActiveObject(img);closeSheet();afterChange();toast('Converted to image')});
 }
-function convert3D(o){
- let depth=10,angle=45,side='#9ca3af',preset='Block';
- const presets={Gold:{depth:12,angle:45,side:'#92400e'},Glossy:{depth:8,angle:35,side:'#38bdf8'},Pop:{depth:16,angle:60,side:'#db2777'},Side:{depth:14,angle:0,side:'#475569'},Block:{depth:10,angle:45,side:'#9ca3af'}};
- const render=()=>openSheet('3D Studio',`<div class="preset-row">${Object.keys(presets).map(n=>`<button class="preset ${n===preset?'on':''}" data-3dp="${n}"><span class="pbox" style="background:${presets[n].side}">3D</span>${n}</button>`).join('')}</div>
- ${sliderRow('d3Depth','Depth',1,30,depth)}${sliderRow('d3Angle','Direction angle',0,360,angle,'°')}
- <div class="fx-colrow"><label>Side colour</label><input type="color" id="d3Side" value="${side}"></div>
- <button class="big-btn" id="d3Apply" style="width:100%">Apply 3D</button>`,el=>{
-  el.querySelectorAll('[data-3dp]').forEach(b=>b.onclick=()=>{preset=b.dataset['3dp'];({depth,angle,side}=presets[preset]);render()});
-  bindSlider(el,'d3Depth',v=>depth=v);bindSlider(el,'d3Angle',v=>angle=v,'°');
-  el.querySelector('#d3Side').oninput=e=>side=e.target.value;
-  el.querySelector('#d3Apply').onclick=()=>{
-   const rad=angle*Math.PI/180,dx=Math.cos(rad)*2.2,dy=Math.sin(rad)*2.2,layers=[];
-   for(let i=depth;i>=1;i--)layers.push(new Promise(res=>o.clone(cl=>{
-    cl.set({left:o.left+i*dx,top:o.top+i*dy,opacity:.92});if(typeof cl.fill==='string'||cl.fill)cl.set('fill',side);
-    cl.set({stroke:null,shadow:null});cl._name='3D side';res(cl)},['_name'])));
-   Promise.all(layers).then(clones=>{clones.forEach(c=>canvas.add(c));canvas.bringToFront(o);
-    const sel2=new fabric.ActiveSelection([...clones,o],{canvas});canvas.setActiveObject(sel2);
-    const g=sel2.toGroup();g._name='3D '+nameOf(o);closeSheet();afterChange();toast('3D created — Layers > UNGROUP separates layers')});};
- },()=>objectMenu(o));
- render();
+/* ---------- Convert to 3D (v27) ----------
+   Old engine cloned the object depth times and recoloured clone.fill.
+   That only worked for plain text/shapes: images and SVG/groups keep their
+   own colours, so the clones were same-colour ghosts and the side colour /
+   presets / sliders appeared dead (Mohsin: "Convert to 3D bhi work nahi
+   karta"). New engine extrudes the object's alpha silhouette in the chosen
+   side colour (shape respected, transparent PNG stays shaped), groups
+   [side, face, effect companions] so the box hugs the 3D result and
+   move/resize/rotate/duplicate/export carry it, and every control updates
+   live. Remove 3D ungroups and restores the original object. */
+const D3_PRESETS={Gold:{depth:12,angle:45,side:'#92400e'},Glossy:{depth:8,angle:35,side:'#0284c7'},
+ Pop:{depth:16,angle:60,side:'#db2777'},Side:{depth:14,angle:0,side:'#475569'},Block:{depth:10,angle:45,side:'#6b7280'}};
+function d3Shade(hex,f){const[r,g,b]=hexRgb(hex);const m=v=>clamp(Math.round(f<0?v*(1+f):v+(255-v)*f),0,255);
+ return '#'+[m(r),m(g),m(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
+async function d3Silhouette(face){
+ const bb=face.getBoundingRect(true,true);
+ const pad=clamp(Math.round(bb.height*.28),12,90);
+ const k=clamp(900/Math.max(bb.width+2*pad,bb.height+2*pad),.4,3);
+ const clone=await new Promise(res=>face.clone(res,['_name','_curve','_maskClip','_shapingClip','_cornerR','_table','_svg']));
+ if(face._curve)applyCurve(clone,face._curve);
+ clone.set({shadow:null});clone._fxOf=null;
+ clone.left+=-bb.left+pad;clone.top+=-bb.top+pad;
+ const tmp=new fabric.StaticCanvas(null,{width:Math.ceil((bb.width+2*pad)*k),
+  height:Math.ceil((bb.height+2*pad)*k),enableRetinaScaling:false});
+ tmp.setZoom(k);tmp.add(clone);tmp.renderAll();
+ const el=tmp.lowerCanvasEl;
+ const sil=document.createElement('canvas');sil.width=el.width;sil.height=el.height;
+ const x=sil.getContext('2d');x.drawImage(el,0,0);
+ x.globalCompositeOperation='source-in';x.fillStyle='#ffffff';x.fillRect(0,0,sil.width,sil.height);
+ tmp.dispose();
+ return{sil,w:bb.width,h:bb.height,pad,k,tints:{}};
+}
+function d3Tint(cache,color){
+ if(cache.tints[color])return cache.tints[color];
+ const c=document.createElement('canvas');c.width=cache.sil.width;c.height=cache.sil.height;
+ const x=c.getContext('2d');x.drawImage(cache.sil,0,0);
+ x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height);
+ cache.tints={};cache.tints[color]=c;return c;
+}
+function d3MakeSide(face,cache,p){
+ const bb=face.getBoundingRect(true,true);
+ const len=Math.max(2,(p.depth||10)*2.2),rad=(p.angle||0)*Math.PI/180;
+ const dx=Math.cos(rad)*len,dy=Math.sin(rad)*len,{pad,k}=cache;
+ const Wd=cache.w+2*pad+Math.abs(dx),Hd=cache.h+2*pad+Math.abs(dy);
+ const cv=document.createElement('canvas');
+ cv.width=Math.max(2,Math.ceil(Wd*k));cv.height=Math.max(2,Math.ceil(Hd*k));
+ const x=cv.getContext('2d');
+ const dark=d3Tint(cache,d3Shade(p.side,-.45)),base=d3Tint(cache,p.side),light=d3Tint(cache,d3Shade(p.side,.28));
+ const ox=Math.max(0,-dx),oy=Math.max(0,-dy);
+ const n=clamp(Math.round(len*k/1.4),4,90);
+ for(let i=n;i>=1;i--){const t=i/n;
+  x.drawImage(t>.66?dark:t>.3?base:light,(ox+dx*t)*k,(oy+dy*t)*k)}
+ /* alpha-trim so the side image rect = visible extrusion rect (tight box) */
+ const data=x.getImageData(0,0,cv.width,cv.height).data;
+ let x0=cv.width,y0=cv.height,x1=-1,y1=-1;
+ for(let yy=0;yy<cv.height;yy++)for(let xx=0;xx<cv.width;xx++)
+  if(data[(yy*cv.width+xx)*4+3]>8){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
+ if(x1<0){x0=0;y0=0;x1=cv.width-1;y1=cv.height-1}
+ const tw=x1-x0+1,th=y1-y0+1;
+ const out=document.createElement('canvas');out.width=tw;out.height=th;
+ out.getContext('2d').drawImage(cv,x0,y0,tw,th,0,0,tw,th);
+ const img=new fabric.Image(out);
+ img.set({left:bb.left-pad-ox+x0/k,top:bb.top-pad-oy+y0/k,scaleX:1/k,scaleY:1/k,
+  originX:'left',originY:'top',opacity:face.opacity==null?1:face.opacity});
+ img._3dSide=true;img._name='3D side';
+ return img;
+}
+function d3FitGroup(group,face,side,anchor){
+ /* Box = visible 3D extent (side rect), not the face's own rect: a textbox
+    or transparent PNG rect includes empty area the extrusion never reaches.
+    Effect companions that stick out (long shadow clones) count; the bevel
+    overlay image does not (its rect is the loose face rect again). */
+ const rects=[{left:side.left,top:side.top,width:side.getScaledWidth(),height:side.getScaledHeight()}];
+ group.getObjects().forEach(k=>{if(k!==side&&k!==face&&!(k.type==='image'&&k._name==='Effect'))
+  rects.push(k.getBoundingRect(true,true))});
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+ rects.forEach(r=>{x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);
+  x1=Math.max(x1,r.left+r.width);y1=Math.max(y1,r.top+r.height)});
+ const uw=x1-x0,uh=y1-y0;
+ group.getObjects().forEach(k=>{k.left+=-x0-uw/2;k.top+=-y0-uh/2;if(k.setCoords)k.setCoords()});
+ group.set({width:uw,height:uh});group.dirty=true;group.setCoords();
+ if(anchor){ /* face stays exactly where it was; only the box grows/shrinks */
+  const c=fabric.util.transformPoint(face.getCenterPoint(),group.calcTransformMatrix());
+  group.left+=anchor.x-c.x;group.top+=anchor.y-c.y;group.setCoords()}
+}
+function d3Remove(group){
+ if(!group||group.type!=='group')return null;
+ const items=group.getObjects().slice();
+ const idx=canvas.getObjects().indexOf(group);
+ const released=group.destroy()?items:items;
+ canvas.remove(group);
+ let face=null,at=Math.max(0,idx);
+ released.forEach(o=>{if(o._3dSide)return;
+  canvas.insertAt(o,at++,false);o.setCoords();
+  if(o._3dFace||!face)face=o;});
+ if(face){delete face._3dFace;canvas.setActiveObject(face);syncFxCompanions(face)}
+ return face;
+}
+async function convert3D(o){
+ if(!o)return;
+ if(o._name==='Background'||o._name==='Background Image'){toast('Select a text, image or shape first — not the background');return}
+ let group=null,face=o;
+ if(o.type==='activeSelection')face=o.toGroup();
+ if(face.type==='group'&&face._3d)group=face;
+ else if(face.type==='group'&&face.getObjects().some(x=>x._name==='3D side')){
+  /* repair a v26-made 3D group: strip the ghost clones, keep the real face */
+  const items=face.getObjects().slice(),idx=canvas.getObjects().indexOf(face);
+  const released=face.destroy()?items:items;canvas.remove(face);
+  const keep=released.filter(x=>x._name!=='3D side');
+  keep.forEach(x=>canvas.add(x));
+  face=keep.length===1?keep[0]:new fabric.Group(keep);
+  if(keep.length>1){keep.forEach(x=>canvas.remove(x));canvas.insertAt(face,Math.max(0,idx),false)}
+  canvas.setActiveObject(face);
+ }
+ if(group)face=group.getObjects().find(x=>x._3dFace)||group.getObjects().filter(x=>!x._3dSide).pop();
+ if(!face){toast('Select an object first');return}
+ let p=group&&group._3d?{...group._3d}:{preset:'Block',...D3_PRESETS.Block};
+ if(!p.preset)p.preset='Custom';
+ busy(true,'Making 3D…');
+ let cache;
+ try{cache=await d3Silhouette(face)}catch(e){console.error('3D silhouette',e);busy(false);toast('3D could not be made for this object');return}
+ busy(false);
+ let commitTimer=null,rafPending=false;
+ const commit=()=>{clearTimeout(commitTimer);commitTimer=setTimeout(()=>afterChange(),450)};
+ const applySide=()=>{
+  const side=d3MakeSide(face,cache,p);
+  if(group){
+   const anchor=fabric.util.transformPoint(face.getCenterPoint(),group.calcTransformMatrix());
+   group.getObjects().filter(x=>x._3dSide).slice().forEach(x=>group.remove(x));
+   group.insertAt(side,0,false);group._3d={...p};
+   d3FitGroup(group,face,side,anchor);
+  }else{
+   const companions=face._fxId?canvas.getObjects().filter(x=>x._fxOf===face._fxId):[];
+   const ordered=[...companions,face].sort((a,b)=>canvas.getObjects().indexOf(a)-canvas.getObjects().indexOf(b));
+   const idx=Math.min(...ordered.map(x=>canvas.getObjects().indexOf(x)));
+   const anchor=face.getCenterPoint();
+   ordered.forEach(x=>canvas.remove(x));
+   face._3dFace=true;
+   group=new fabric.Group([side,...ordered]);
+   group._name='3D '+nameOf(face);group._3d={...p};
+   canvas.insertAt(group,Math.max(0,idx),false);
+   d3FitGroup(group,face,side,anchor);
+   sheetOwner=group;canvas.setActiveObject(group);
+  }
+  canvas.requestRenderAll();syncObjTools();commit();
+ };
+ const update=()=>{if(rafPending)return;rafPending=true;
+  requestAnimationFrame(()=>{rafPending=false;applySide()})};
+ if(!group)applySide(); /* tap Convert to 3D = see 3D at once, controls refine it */
+ openSheet('3D Studio',`<div class="preset-row">${Object.keys(D3_PRESETS).map(n=>`<button class="preset ${n===p.preset?'on':''}" data-3dp="${n}"><span class="pbox" style="background:${D3_PRESETS[n].side}">3D</span>${n}</button>`).join('')}</div>
+ ${sliderRow('d3Depth','Depth',1,30,p.depth)}${sliderRow('d3Angle','Direction angle',0,360,p.angle,'°')}
+ <div class="fx-colrow"><label>Side colour</label><input type="color" id="d3Side" value="${p.side}"></div>
+ <button class="big-btn" id="d3Done" style="width:100%">✓ Done — 3D applied</button>
+ <button class="pill" id="d3Remove" style="width:100%;margin-top:8px">Remove 3D</button>`,el=>{
+  const syncControls=()=>{
+   el.querySelectorAll('[data-3dp]').forEach(b=>b.classList.toggle('on',b.dataset['3dp']===p.preset));
+   const d=el.querySelector('#d3Depth'),a=el.querySelector('#d3Angle'),s=el.querySelector('#d3Side');
+   if(d){d.value=p.depth;el.querySelector('#d3DepthOut').textContent=p.depth}
+   if(a){a.value=p.angle;el.querySelector('#d3AngleOut').textContent=p.angle+'°'}
+   if(s)s.value=p.side;
+  };
+  el.querySelectorAll('[data-3dp]').forEach(b=>b.onclick=()=>{
+   p={preset:b.dataset['3dp'],...D3_PRESETS[b.dataset['3dp']]};syncControls();update()});
+  bindSlider(el,'d3Depth',v=>{p.depth=v;p.preset='Custom';syncControls();update()});
+  bindSlider(el,'d3Angle',v=>{p.angle=v;p.preset='Custom';syncControls();update()},'°');
+  el.querySelector('#d3Side').oninput=e=>{p.side=e.target.value;p.preset='Custom';syncControls();update()};
+  el.querySelector('#d3Done').onclick=()=>{clearTimeout(commitTimer);afterChange();closeSheet();
+   toast('3D applied — Convert to 3D again to edit, Remove 3D restores the original')};
+  el.querySelector('#d3Remove').onclick=()=>{clearTimeout(commitTimer);
+   const f=d3Remove(group);group=null;closeSheet();afterChange();
+   toast(f?'3D removed — original restored':'3D removed')};
+ },()=>objectMenu(group||face));
 }
 function joinPaths(){
  const selPaths=sel()&&sel().type==='activeSelection'?sel().getObjects().filter(x=>x.type==='path'):[];
@@ -2959,6 +3113,7 @@ function ungroupObject(group,deep){
   toast('This SVG is a single part — it already moves and recolours on its own');return}
  if(!group||(group.type!=='group'&&group.type!=='activeSelection')){toast('This is not a group');return}
  let items=group.getObjects().slice();
+ if(group._3d)items.forEach(x=>{delete x._3dFace});
  if(group.type==='activeSelection'){const g=group.toGroup();items=g.getObjects().slice();group=g}
  const released=group.destroy()?items:items;
  canvas.remove(group);
