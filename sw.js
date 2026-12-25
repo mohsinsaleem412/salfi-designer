@@ -1,5 +1,5 @@
-const C='salfi-designer-v25';
-const SHELL=[".","index.html","styles.css?v=25","app.js?v=25","manifest.json?v=25","icons/icon-192.png","icons/icon-256.png","icons/icon-512.png","fonts/pdms-kalam.woff2","fonts/NotoNastaliqUrdu-Regular.woff2","fonts/Roboto-Regular.woff2","thumbs/design-1.webp","thumbs/design-2.webp","thumbs/design-3.webp","thumbs/design-4.webp","thumbs/design-5.webp","thumbs/design-6.webp","thumbs/design-7.webp","thumbs/design-8.webp","thumbs/design-9.webp","thumbs/design-10.webp"];
+const C='salfi-designer-v26';
+const SHELL=[".","index.html","styles.css?v=26","app.js?v=26","manifest.json?v=26","icons/icon-192.png","icons/icon-256.png","icons/icon-512.png","fonts/pdms-kalam.woff2","fonts/NotoNastaliqUrdu-Regular.woff2","fonts/Roboto-Regular.woff2","thumbs/design-1.webp","thumbs/design-2.webp","thumbs/design-3.webp","thumbs/design-4.webp","thumbs/design-5.webp","thumbs/design-6.webp","thumbs/design-7.webp","thumbs/design-8.webp","thumbs/design-9.webp","thumbs/design-10.webp"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
